@@ -1,0 +1,9 @@
+// Cloudflare Workers (static assets) тохиргоо — team-links хуудсыг Cloudflare дээр байршуулна.
+// GitHub Pages-тэй зэрэгцээ ажиллана; энэ файл GitHub Pages-т нөлөөлөхгүй.
+{
+  "name": "team-links",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

@@ -1,7 +1,7 @@
 name: weather
 on:
   schedule:
-    - cron: '7,37 * * * *'   # 30 мин тутам (UTC)
+    - cron: '17 */6 * * *'   # 6 цаг тутам (UTC; УБ 08:17, 14:17, 20:17, 02:17). Цаг агаарыг хөтөч Open-Meteo-оос шууд уншина
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,19 +14,16 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
-      - name: fetch weather.gov.mn
-        run: node tools/wx.mjs
-        continue-on-error: true
       - name: fetch mongolbank + mta.gov.mn
         run: node tools/feed.mjs
         continue-on-error: true
-      - name: commit wx.json
+      - name: commit feed.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in wx.json feed.json; do [ -f "$f" ] && git add "$f"; done
+          for f in feed.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "Өөрчлөлтгүй"; exit 0; fi
-          git commit -m "wx/feed: update"
+          git commit -m "feed: update"
           for i in 1 2 3; do
             git pull --rebase -X theirs -q && git push && exit 0
             sleep $((i * 5))
