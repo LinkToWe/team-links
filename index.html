@@ -2398,15 +2398,38 @@
   const bar = p => `<div class="tax-bar"><i style="width:${Math.min(p || 0, 100)}%;background:${col(p)}"></i></div>`;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let cache = null, sel = null;
+  // Ачаалах явц (ойролцоо %): татах 0–40%, нууц үгээр түлхүүр гаргах 40–90% (хугацаагаар тооцно), тайлах 90–100%
+  const prog = (p, msg = 'Ачаалж байна…') => { p = Math.round(p);
+    $t('taxErr').innerHTML = `<span style="color:inherit;opacity:.85">${msg} ${p}%</span><div class="tax-bar"><i style="width:${p}%;background:#1565c0;transition:width .15s"></i></div>`; };
   async function decrypt(pw) {
-    const e = await (await fetch('tax.enc.json?t=' + Date.now(), { cache: 'no-store' })).json();
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.salt), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.iv) }, key, b64(e.ct))));
+    prog(2, 'Тайлан татаж байна…');
+    const res = await fetch('tax.enc.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('fetch');
+    const total = +res.headers.get('content-length') || 0;
+    let txt = '';
+    if (res.body && res.body.getReader) {
+      const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; txt += dec.decode(value, { stream: true });
+        prog(total ? 2 + 38 * Math.min(got / total, 1) : Math.min(35, 2 + got / 20000), 'Тайлан татаж байна…'); }
+      txt += dec.decode();
+    } else txt = await res.text();
+    const e = JSON.parse(txt);
+    prog(40, 'Нууц үг шалгаж байна…');
+    const t0 = performance.now(), est = +(localStorage.getItem('taxKdfMs') || 1500);
+    const tm = setInterval(() => prog(40 + 50 * Math.min((performance.now() - t0) / est, 0.98), 'Нууц үг шалгаж байна…'), 100);
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.salt), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      localStorage.setItem('taxKdfMs', Math.round(performance.now() - t0));
+      clearInterval(tm); prog(92, 'Тайлж байна…');
+      const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.iv) }, key, b64(e.ct))));
+      prog(100, 'Бэлэн');
+      return d;
+    } finally { clearInterval(tm); }
   }
   function render(d) {
     const B = sel && d.budgets.find(b => b.name === sel);
-    const t = B ? { ...B, ytd_diff: Math.round((B.ytd_act - B.ytd_plan) * 100) / 100 } : d.total;
+    const t = B || d.total;
     const rows = B ? d.rows.filter(r => r.cat === sel) : d.rows;
     const L = d.layout || {}, W = L.widths || [16, 44, 14, 13, 13, 8, 14, 14, 8, 13, 13];
     const rh = Math.round((L.row_h || 15) * 4 / 3);
@@ -2438,11 +2461,11 @@
         <td class="tax-n"${bg}>${df(r.m_diff)}</td><td class="tax-n"${bg}>${df(r.ytd_diff)}</td></tr>`;
       prev = r.cat;
     }
-    h += `<tr class="tax-grand" style="height:${rh + 6}px"><td colspan="2">${B ? esc(B.name) + ' — ДҮН' : 'НИЙТ'}</td><td class="tax-n">${f1(t.plan_year)}</td><td colspan="3"></td><td class="tax-n">${f1(t.ytd_plan)}</td><td class="tax-n">${f1(t.ytd_act)}</td><td class="tax-n">${pc(t.ytd_pct)}</td><td></td><td class="tax-n">${f1(t.ytd_diff)}</td></tr></tbody></table>`;
+    h += `<tr class="tax-grand" style="height:${rh + 6}px"><td colspan="2">${B ? esc(B.name) + ' — ДҮН' : 'НИЙТ'}</td><td class="tax-n">${f1(t.plan_year)}</td><td class="tax-n">${f1(t.m_plan)}</td><td class="tax-n">${f1(t.m_act)}</td><td class="tax-n">${pc(t.m_pct)}</td><td class="tax-n">${f1(t.ytd_plan)}</td><td class="tax-n">${f1(t.ytd_act)}</td><td class="tax-n">${pc(t.ytd_pct)}</td><td class="tax-n">${df(t.m_diff)}</td><td class="tax-n">${df(t.ytd_diff)}</td></tr></tbody></table>`;
     const items = (B ? [B] : d.budgets).concat(B ? [] : [{ name: 'НИЙТ', ...d.total }]);
     const mx = Math.max(...items.map(x => Math.max(x.ytd_plan, x.ytd_act))) || 1;
     h += `<div class="tax-p2">${h.match(/<div class="tax-ptitle"[\s\S]*?<\/div>/)[0]}${h.slice(h.indexOf('<div class="tax-kpi">'), h.indexOf('<!--kpiend-->'))}
-      <div class="tax-chart"><div class="lg">Өссөн дүнгээр, ${esc(d.unit)}:<i style="background:#94a3b8"></i>Төлөвлөгөө<i style="background:linear-gradient(90deg,#16a34a,#d97706,#dc2626)"></i>Гүйцэтгэл (ногоон ≥100%, шар 90–100%, улаан <i style="background:#1565c0"></i>Гүйцэтгэл</div>lt;90%)</div>
+      <div class="tax-chart"><div class="lg">Өссөн дүнгээр, ${esc(d.unit)}:<i style="background:#94a3b8"></i>Төлөвлөгөө<i style="background:linear-gradient(90deg,#16a34a,#d97706,#dc2626)"></i>Гүйцэтгэл (ногоон ≥100%, шар 90–100%, улаан &lt;90%)</div>
       ${items.map(x => `<div class="r"><b>${esc(x.name)}</b><div class="bars"><i style="width:${(x.ytd_plan / mx * 100).toFixed(1)}%;background:#94a3b8">${big(x.ytd_plan)}</i><i style="width:${(x.ytd_act / mx * 100).toFixed(1)}%;background:${col(x.ytd_pct)}">${big(x.ytd_act)}</i></div><span class="pct ${cl(x.ytd_pct)}">${x.ytd_pct == null ? '—' : x.ytd_pct.toFixed(1) + '%'}</span></div>`).join('')}</div></div>`;
     $t('taxSheet').innerHTML = h; $t('taxSheet').hidden = false; $t('taxForm').hidden = true; $t('taxPrint').hidden = false;
   }
@@ -2455,15 +2478,20 @@
   const close = () => { $t('taxOv').hidden = true; document.body.style.overflow = ''; };
   $t('taxOpen').addEventListener('click', open);
   $t('taxSheet').addEventListener('click', e => { const b = e.target.closest('[data-sel]'); if (b) { sel = b.dataset.sel || null; render(cache); } });
-  $t('taxPrint').addEventListener('click', () => window.print());
+  // Хэвлэх/PDF файлын нэр = огноо цаг (жишээ: Орлогын гүйцэтгэл 2026-12-14_16-06)
+  let oldTitle = null;
+  const setName = () => { if (!cache || oldTitle !== null) return; oldTitle = document.title;
+    document.title = `Орлогын гүйцэтгэл ${cache.stamp || cache.generated_at.slice(0, 16).replace('T', '_').replace(':', '-')}${sel ? ' - ' + sel : ''}`; };
+  const resetName = () => { if (oldTitle !== null) { document.title = oldTitle; oldTitle = null; } };
+  $t('taxPrint').addEventListener('click', () => { setName(); window.print(); });
   // Хэвлэхэд 1 хуудсанд багтаах (A4 хэвтээ ≈ 1060×720px)
-  window.addEventListener('beforeprint', () => { const el = $t('taxSheet'); if (!el || el.hidden) return; el.style.removeProperty('--tax-zoom');
+  window.addEventListener('beforeprint', () => { const el = $t('taxSheet'); if (!el || el.hidden) return; setName(); el.style.removeProperty('--tax-zoom');
     const rows = el.querySelectorAll('tbody tr').length; const est = 95 + rows * 12.5; el.style.setProperty('--tax-zoom', Math.min(1, 700 / est).toFixed(3)); });
-  window.addEventListener('afterprint', () => $t('taxSheet')?.style.removeProperty('--tax-zoom'));
+  window.addEventListener('afterprint', () => { $t('taxSheet')?.style.removeProperty('--tax-zoom'); resetName(); });
   $t('taxOv').addEventListener('click', e => { if (e.target.id === 'taxOv' || e.target.closest('.tax-close')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$t('taxOv').hidden) close(); });
   $t('taxForm').addEventListener('submit', async e => {
-    e.preventDefault(); $t('taxErr').textContent = 'Тайлж байна…';
+    e.preventDefault(); prog(0);
     try { cache = await decrypt($t('taxPw').value); $t('taxErr').textContent = ''; render(cache); }
     catch { $t('taxErr').textContent = 'Нууц үг буруу эсвэл тайлан олдсонгүй'; $t('taxPw').select(); }
   });
