@@ -604,6 +604,8 @@
   .tax-kpi .main { box-shadow: 0 4px 14px rgba(22,53,128,.35); }
   .tax-bud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
   .tax-bud b { font-size: 18px; } .tax-bud em { font-style: normal; font-size: 12px; color: var(--mute, #64748b); float: right; margin-top: 4px; }
+  .tax-st { font-size: 12px; margin-top: 6px; opacity: .9; line-height: 1.35; }
+  .tax-st .tax-bar { margin-top: 3px; }
   .tax-bar { height: 7px; background: rgba(100,116,139,.2); border-radius: 9px; overflow: hidden; margin-top: 6px; }
   .tax-bar i { display: block; height: 100%; border-radius: 9px; }
   .tax-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -770,6 +772,7 @@
 <!--tax:sec--><section class="widget box" data-box="tax" aria-label="Татварын гүйцэтгэл">
   <h4>📊 Татварын гүйцэтгэл</h4>
   <button type="button" class="primary" id="taxOpen" style="width:100%">🔒 Тайлан харах</button>
+  <div id="taxStatus" class="tax-st"></div>
 </section><!--/tax:sec-->
 </aside>
  </div>
@@ -2496,6 +2499,28 @@
     catch { $t('taxErr').textContent = 'Нууц үг буруу эсвэл тайлан олдсонгүй'; $t('taxPw').select(); }
   });
   window.__taxRender = d => { cache = d; open(); };
+  // Шинэчлэлтийн явц (tax.status.json): 30 сек тутам шалгана, хувийг үе шатны хооронд хугацаагаар ойролцоолно
+  let st = null;
+  const hm = iso => iso ? new Date(iso).toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+  function showSt() {
+    const el = $t('taxStatus'); if (!el || !st) return;
+    const age = (Date.now() - new Date(st.at)) / 1000;
+    if (st.state === 'running' && age < 900) {
+      const span = st.pct < 60 ? [st.pct, 55, 150] : [st.pct, 95, 60];  // [эхлэх %, дээд %, ойролцоо секунд]
+      const p = Math.round(span[0] + (span[1] - span[0]) * Math.min(age / span[2], 1));
+      el.innerHTML = `🔄 Шинэчилж байна… <b>${p}%</b><br><small>${esc(st.msg)}</small><div class="tax-bar"><i style="width:${p}%;background:#1565c0;transition:width 1s"></i></div>`;
+    } else if (st.state === 'running') {
+      el.innerHTML = `⚠️ ${hm(st.at)}-с хойш шинэчлэл дуусаагүй (гацсан байж магадгүй)`;
+    } else if (st.state === 'error') {
+      el.innerHTML = `<span class="tax-r">❌ ${esc(st.msg)}</span><br><small>${hm(st.at)}${st.next ? ' · дараагийн оролдлого ' + hm(st.next) : ''}</small>`;
+    } else {
+      el.innerHTML = `✅ Шинэчилсэн <b>${hm(st.at)}</b>${st.next ? `<br><small>Дараагийн шинэчлэл ${hm(st.next)}</small>` : ''}`;
+    }
+  }
+  async function pollSt() {
+    try { st = await (await fetch('tax.status.json?t=' + Date.now(), { cache: 'no-store' })).json(); showSt(); } catch {}
+  }
+  pollSt(); setInterval(pollSt, 30000); setInterval(showSt, 1000);
 })();
 </script><!--/tax:js-->
 </body>
