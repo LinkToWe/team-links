@@ -295,6 +295,7 @@ async function loadLinks(){
     .sort((a,b)=>(+a.order||0)-(+b.order||0));
   links();
 }
+window.__loadLinks=loadLinks;
 function icon(l){
   let h='';try{h=new URL(l.url).hostname}catch{}
   const lg=String(l.logo||'').trim(),src=(/^https:\/\//i.test(lg)||(/^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(lg)&&lg.length<60000))?lg:(h?'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(h):'');
@@ -306,12 +307,18 @@ const lname=l=>{const n=String(l.name||'').trim();if(n)return n;try{return new U
 function links(){
   if(!LINKS)return;const q=$('q').value.trim().toLowerCase();
   const m=l=>!q||(l.name+' '+(l.note||'')+' '+l.url).toLowerCase().includes(q);
-  let n=0;const html=CATS.map(([id,nm])=>{const f=LINKS.filter(l=>(CATS.some(c=>c[0]===l.cat)?l.cat:'oth')===id&&m(l));n+=f.length;
-    return f.length?`<div class="cat">${esc(nm)}</div><div class="lg2">${f.map(l=>l.enc
-      ?`<a class="lk" href="index.html" title="${esc(l.name)} — нууцлагдсан линк (хуучин хуудаснаас нээнэ)">${icon(l)}<span class="lt"><b>🔒 ${esc(lname(l))}</b><small>нууцлагдсан линк</small></span></a>`
-      :`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.name+(l.note?' — '+l.note:''))}">${icon(l)}<span class="lt"><b>${esc(lname(l))}</b>${l.note?`<small>${esc(l.note)}</small>`:''}</span></a>`).join('')}</div>`:''}).join('');
+  let FAV=[];try{FAV=JSON.parse(localStorage.getItem('v2fav')||'[]')}catch{}
+  const nu=u=>String(u||'').trim().replace(/\/+$/,'').toLowerCase(),isF=l=>FAV.includes(nu(l.url));
+  const card=l=>{let h='',pth='';try{const U=new URL(l.url);h=U.hostname.replace(/^www\./,'');pth=(U.pathname+U.search+U.hash).replace(/^\/$/,'')}catch{}
+    const href=l.enc?'old.html':l.url,tgt=l.enc?'':' target="_blank" rel="noopener noreferrer"';
+    return `<div class="lkw"><a class="lk" href="${esc(href)}"${tgt} title="${esc(lname(l)+(l.note?' — '+l.note:''))}">${icon(l)}<span class="lt"><b>${l.enc?'🔒 ':''}${esc(lname(l))}</b>${l.note?`<em class="tag">${esc(l.note)}</em>`:''}<small><strong>${esc(h)}</strong>${esc(pth)}${l.enc?' <i class="pw">· нууц үгтэй</i>':''}</small></span></a><button type="button" class="fav${isF(l)?' on':''}" data-u="${esc(nu(l.url))}" title="Дуртай">${isF(l)?'★':'☆'}</button></div>`};
+  const COL=['#1557a0','#0e7490','#15803d','#7e22ce','#c2410c','#b91c1c','#0f766e','#4338ca'];
+  const sec=(nm,f,i)=>`<div class="cat" style="--cc:${COL[i%COL.length]}"><i></i>${esc(nm)}<span class="cnt">${f.length}</span></div><div class="lg2">${f.map(card).join('')}</div>`;
+  let n=0;const fav=LINKS.filter(l=>isF(l)&&m(l));
+  const html=(fav.length?sec('⭐ Дуртай',fav,7):'')+CATS.map(([id,nm],i)=>{const f=LINKS.filter(l=>(CATS.some(c=>c[0]===l.cat)?l.cat:'oth')===id&&m(l));n+=f.length;return f.length?sec(nm,f,i):''}).join('');
   $('ll').innerHTML=html||'<div class="empty">Олдсонгүй</div>';$('lc').textContent=n+' линк';
   $('ll').querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{const s=i.parentNode;s.style.background=i.dataset.c;s.textContent=i.dataset.l},{once:true}));
+  $('ll').querySelectorAll('.fav').forEach(b=>b.onclick=()=>{const u=b.dataset.u,k=FAV.indexOf(u);k>=0?FAV.splice(k,1):FAV.push(u);try{localStorage.setItem('v2fav',JSON.stringify(FAV))}catch{}links()});
 }
 
 /* ---- Татварын үзүүлэлт ---- */
@@ -867,13 +874,13 @@ header .meta{opacity:1!important}header .meta #who,header .meta #out{display:non
 .umL button:hover{background:#eef4ff}.umL hr{border:0;border-top:1px solid #e3e8f0;margin:4px 0}.umE{font-size:12px;color:#64748b;padding:6px 10px 8px;border-bottom:1px solid #e3e8f0;margin-bottom:4px;word-break:break-all}
 .umM{font:700 12.5px Arial;color:#b45309;background:#fff7e0;border-radius:7px;padding:6px 10px;margin:4px 0}
 #zarlal{margin-top:6px}
-#zlOv{position:fixed;inset:0;background:rgba(10,30,70,.45);z-index:200;display:flex;align-items:center;justify-content:center}
-#zlOv .bx{background:#fff;border-radius:14px;padding:18px 20px;width:min(560px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.3);color:#0b2f5e}
-#zlOv h3{margin:0 0 6px;font-size:18px}#zlOv p{margin:0 0 10px;font-size:13px;color:#64748b}
+#zlOv,.zlov{position:fixed;inset:0;background:rgba(10,30,70,.45);z-index:200;display:flex;align-items:center;justify-content:center}
+#zlOv .bx,.zlov .bx{background:#fff;border-radius:14px;padding:18px 20px;width:min(560px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.3);color:#0b2f5e}
+#zlOv h3,.zlov h3{margin:0 0 6px;font-size:18px}#zlOv p{margin:0 0 10px;font-size:13px;color:#64748b}
 #zlOv textarea{width:100%;box-sizing:border-box;min-height:130px;font:15px/1.5 Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
-#zlOv input{width:100%;box-sizing:border-box;font:15px Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:8px 0 0}
-#zlOv .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}#zlOv .act span{flex:1;font-size:13px;font-weight:700}
-#zlOv button{font:700 14px Arial;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff}#zlOv button.pr{background:#1557a0;color:#fff;border-color:#1557a0}
+#zlOv input,.zlov input,.zlov select{width:100%;box-sizing:border-box;font:15px Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:8px 0 0}
+#zlOv .act,.zlov .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}#zlOv .act span,.zlov .act span{flex:1;font-size:13px;font-weight:700}
+#zlOv button,.zlov button{font:700 14px Arial;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff}#zlOv button.pr,.zlov button.pr{background:#1557a0;color:#fff;border-color:#1557a0}
 /* Линк: хуучин хуудас шиг том карт (зүүн талд том дүрс, нэр бүтэн, тайлбар) */
 #ll .cat{font-size:15px!important;font-weight:800!important;color:#0b2f5e!important;margin:18px 0 8px!important}
 #ll .lg2{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;gap:10px!important}
@@ -902,6 +909,27 @@ header .meta{opacity:1!important}header .meta #who,header .meta #out{display:non
 #ll .lk .ic{width:76px!important;min-height:76px!important;padding:0!important;background:#f6f9fe!important;border-right:1px solid #dbe5f4!important}
 #ll .lk .ic{display:grid!important;place-items:center!important}#ll .lk .ic img{width:60px!important;height:60px!important;max-width:60px;max-height:60px;object-fit:cover;object-position:center;padding:0;border-radius:8px}
 #ll .lk .lt small{font-size:13px!important;font-weight:600!important;color:#475569!important}
+.zlov .lkbx{width:min(860px,95vw);max-height:90vh;display:flex;flex-direction:column}#lkBody{display:flex;flex-direction:column;min-height:0;flex:1}
+.lk-tools{display:flex;gap:10px;align-items:center;margin-bottom:8px}.lk-tools input{margin:0!important;max-width:260px}.lk-tools span{font-size:13px;color:#64748b}
+.lk-list{overflow:auto;flex:1;min-height:120px;max-height:60vh;border:1px solid #e3e8f0;border-radius:10px;padding:4px 8px}
+.lk-cat{font:800 14px Arial;color:#0b2f5e;margin:10px 0 4px}.lk-row{display:grid;grid-template-columns:30px 30px minmax(120px,1fr) minmax(0,1.3fr) auto 40px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #f1f4f9;font-size:13.5px}
+.lk-row small{color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zlov .lk-row button{padding:4px 8px!important;font-size:12.5px!important}.zlov .lk-row .rm{color:#b91c1c}
+.lk-f{display:grid;gap:8px}.lk-f label{display:grid;gap:3px;font:700 13px Arial;color:#0b2f5e}.lk-f input,.lk-f select{margin:0!important}.lk-n{font-size:12.5px;color:#8a5a00}
+.zlov button:disabled{opacity:.5;cursor:default}
+/* Линк карт v3: хуучин хуудасны харьцаа */
+#ll .cat{display:flex!important;align-items:center;gap:9px;font:800 19px Arial!important;color:var(--cc)!important;margin:18px 0 10px!important;padding-bottom:7px;border-bottom:2px solid var(--cc);border-image:linear-gradient(90deg,var(--cc),rgba(255,255,255,0)) 1}
+#ll .cat>i{width:10px;height:10px;border-radius:3px;background:var(--cc)}#ll .cat .cnt{font-size:12.5px;font-weight:800;color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,#fff);border-radius:10px;padding:1px 8px}
+#ll .lg2{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important;gap:8px 10px!important}
+#ll .lkw{position:relative}
+#ll .lk{min-height:80px!important;height:100%;box-sizing:border-box;border:2px solid #b9cdee!important;background:#fff!important;border-radius:10px!important;box-shadow:none!important}
+#ll .lk:hover{border-color:#5b8fe0!important;background:#f7fbff!important;box-shadow:0 4px 12px rgba(15,40,80,.12)!important;transform:none!important}
+#ll .lk .ic{width:78px!important;min-height:76px!important;height:auto!important;align-self:stretch;padding:0!important;background:#fff!important;border-right:1px solid #dbe5f4!important;display:block!important;position:relative;overflow:hidden}
+#ll .lk .ic img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;border-radius:0!important}
+#ll .lk .lt{gap:4px!important;padding:6px 28px 6px 10px!important}
+#ll .lk .lt b{font-size:17px!important;font-weight:800;color:#0b2f5e}
+#ll .lk .lt .tag{font-style:normal;font-size:11.5px;font-weight:600;color:#475569;background:#f1f5fb;border:1px solid #dbe3ef;border-radius:6px;padding:1px 7px;align-self:flex-start;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ll .lk .lt small{font-size:12.5px!important;font-weight:400!important;color:#64748b!important}#ll .lk .lt small strong{color:#0b2f5e;font-weight:700}#ll .lk .lt small .pw{font-style:normal;color:#15803d}
+#ll .fav{position:absolute;top:6px;right:8px;border:0;background:none;color:#94a3b8;font-size:15px;cursor:pointer;padding:0;line-height:1}#ll .fav.on{color:#e0a82c}#ll .fav:hover{color:#e0a82c}
 @media print{#zarlal{display:none!important}}
 .sfoot{text-align:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);padding:14px 20px 18px;line-height:1.7}.sfoot a{color:#fff;text-decoration:underline}.sfoot .off{opacity:.7}
 @media print{.bsnow,#hdrSnow,.sfoot{display:none!important}}
@@ -940,7 +968,7 @@ const f=(await r.json()).files?.['links_shared.json'];const d=JSON.parse(f?.cont
 for(const k of (d.keys||[])){if(k.role==='member')continue;try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:fb(k.salt),iterations:IT,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
 return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:fb(k.iv)},key,fb(k.ct)))}catch{}}throw new Error('Нууц үг буруу эсвэл админ эрхгүй')}
-function editor(){if($('zlOv'))return;const tok=sessionStorage.getItem(TK);const ov=document.createElement('div');ov.id='zlOv';
+function editor(){if($('zlOv'))return;const tok=sessionStorage.getItem(TK);const ov=document.createElement('div');ov.id='zlOv';ov.className='zlov';
 ov.innerHTML=`<div class="bx"><h3>📢 Зарлал засах</h3><p>Мөр бүрт нэг зарлал. # -ээр эхэлсэн мөр харагдахгүй. Бүгдийг арилгавал тууз нуугдана. Нууц болон татвар төлөгчийн мэдээлэл бичихгүй.</p><textarea id="zlTx"></textarea>${tok?'':'<input id="zlPw" type="password" placeholder="Админ нууц үг (линк засдагтай ижил)" autocomplete="current-password">'}<div class="act"><span id="zlMsg"></span><button type="button" id="zlNo">Болих</button><button type="button" class="pr" id="zlOk">Хадгалах</button></div></div>`;
 document.body.append(ov);$('zlTx').value=RAWT.replace(/^# зарлал алга\s*$/m,'').trim();$('zlTx').focus();$('zlNo').onclick=()=>ov.remove();
 $('zlOk').onclick=async()=>{const m=$('zlMsg');m.style.color='#1557a0';$('zlOk').disabled=true;try{let t=sessionStorage.getItem(TK);if(!t){m.textContent='Нууц үг шалгаж байна…';t=await unlock($('zlPw').value);sessionStorage.setItem(TK,t)}
@@ -948,6 +976,46 @@ m.textContent='Хадгалж байна…';const v=$('zlTx').value.replace(/\r
 const r=await fetch(GA,{method:'PATCH',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({files:{[FN]:{content:body}}})});
 if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error('Эрх хүрэхгүй ('+r.status+'), дахин нэвтэрнэ үү')}if(!r.ok)throw new Error('Хадгалахад алдаа ('+r.status+')');
 RAWT=body;last=a.join('\n');setItems(a);m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа';setTimeout(()=>ov.remove(),900)}catch(e){m.style.color='#b91c1c';m.textContent=e.message;$('zlOk').disabled=false}}}
+/* ---- Линк нэмэх, засах (v2 дотор). Gist links_shared.json-ийг old.html-тэй ижил бүтцээр хадгална ---- */
+const nurl=u=>String(u||'').trim().replace(/\/+$/,'').toLowerCase();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function getTok(pwEl){let t=sessionStorage.getItem(TK);if(!t){t=await unlock(pwEl.value);sessionStorage.setItem(TK,t)}return t}
+async function lkEditor(){if($('lkOv'))return;const ov=document.createElement('div');ov.id='lkOv';ov.className='zlov';
+ov.innerHTML='<div class="bx lkbx"><h3>🔗 Линк нэмэх, засах</h3><div id="lkBody">Ачаалж байна…</div></div>';document.body.append(ov);
+let D0;try{const r=await fetch(GA,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});const f=r.ok?(await r.json()).files?.['links_shared.json']:null;if(!f||f.truncated)throw 0;D0=JSON.parse(f.content||'{}')}catch{$('lkBody').innerHTML='<p>Линкийн жагсаалтыг уншиж чадсангүй.</p><div class="act"><button type="button" onclick="this.closest(\'.zlov\').remove()">Хаах</button></div>';return}
+const cats=(Array.isArray(D0.cats)?D0.cats:[]).map(c=>Array.isArray(c)?c:[c.id,c.name]);if(!cats.some(c=>c[0]==='oth'))cats.push(['oth','Бусад']);
+const del=new Set((D0.deleted||[]).map(nurl));
+let L=(D0.links||[]).filter(l=>l&&l.url&&!del.has(nurl(l.url))).sort((a,b)=>(+a.order||0)-(+b.order||0)).map(l=>({...l}));const removed=[],logs=[];let dirty=false;
+const cn=id=>(cats.find(c=>c[0]===id)||['','Бусад'])[1],ck=l=>cats.some(c=>c[0]===l.cat)?l.cat:'oth';
+function list(){const tok=sessionStorage.getItem(TK);
+ $('lkBody').innerHTML=`<div class="lk-tools"><button type="button" class="pr" data-x="add">+ Линк нэмэх</button><input id="lkQ" placeholder="Хайх…"><span>${L.length} линк${dirty?' · <b style="color:#c2410c">хадгалаагүй өөрчлөлттэй</b>':''}</span></div><div class="lk-list">${cats.map(([id,nm])=>{const f=L.filter(l=>ck(l)===id);return f.length?`<div class="lk-cat">${esc(nm)}</div>`+f.map(l=>{const i=L.indexOf(l);return `<div class="lk-row" data-i="${i}" data-s="${esc((l.name+' '+l.url).toLowerCase())}"><button type="button" data-x="up" title="Дээш">▲</button><button type="button" data-x="dn" title="Доош">▼</button><b>${l.enc?'🔒 ':''}${esc(l.name||l.url)}</b><small>${esc(l.url)}</small><button type="button" data-x="ed">✏ Засах</button><button type="button" data-x="rm" class="rm">🗑</button></div>`}).join(''):''}).join('')}</div>${tok?'':'<input id="lkPw" type="password" placeholder="Админ нууц үг (хадгалахад)" autocomplete="current-password">'}<div class="act"><span id="lkMsg"></span><button type="button" data-x="close">Хаах</button><button type="button" class="pr" data-x="save"${dirty?'':' disabled'}>Хадгалах</button></div>`;
+ $('lkQ').oninput=e=>{const q=e.target.value.trim().toLowerCase();ov.querySelectorAll('.lk-row').forEach(r=>r.hidden=q&&!r.dataset.s.includes(q))}}
+function form(i){const l=i==null?{cat:cats[0][0],name:'',url:'https://',note:'',logo:''}:L[i];const enc=!!l.enc;
+ $('lkBody').innerHTML=`<div class="lk-f"><label>Нэр<input id="fN" maxlength="80" value="${esc(l.name||'')}"></label><label>Хаяг (URL)<input id="fU" maxlength="2000" value="${esc(l.url||'')}"${enc?' disabled':''}></label><label>Ангилал<select id="fC">${cats.map(([id,nm])=>`<option value="${esc(id)}"${ck(l)===id?' selected':''}>${esc(nm)}</option>`).join('')}</select></label><label>Тайлбар<input id="fT" maxlength="160" value="${esc(l.note||'')}"></label><label>Лого (зургийн https:// хаяг, хоосон бол автоматаар)<input id="fL" maxlength="2000" value="${esc(/^https:/i.test(l.logo||'')?l.logo:'')}"${/^data:/i.test(l.logo||'')?' placeholder="(файлаас оруулсан лого хэвээр үлдэнэ)"':''}></label>${enc?'<p class="lk-n">🔒 Нууцлагдсан линк: хаягийг хуучин хуудаснаас л засна.</p>':''}</div><div class="act"><span id="lkMsg"></span><button type="button" data-x="back">Буцах</button><button type="button" class="pr" data-x="ok">${i==null?'Нэмэх':'Болох'}</button></div>`;
+ ov.dataset.fi=i==null?'':i}
+ov.addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,row=b.closest('.lk-row'),i=row?+row.dataset.i:null,m=$('lkMsg');
+ if(x==='close'){if(dirty&&!confirm('Хадгалаагүй өөрчлөлт алга болно. Хаах уу?'))return;return ov.remove()}
+ if(x==='add')return form(null);if(x==='ed')return form(i);if(x==='back')return list();
+ if(x==='up'||x==='dn'){const c=ck(L[i]),same=L.map((l,j)=>[l,j]).filter(([l])=>ck(l)===c).map(([,j])=>j),p=same.indexOf(i),q=x==='up'?p-1:p+1;if(q<0||q>=same.length)return;const j=same[q];[L[i],L[j]]=[L[j],L[i]];dirty=true;return list()}
+ if(x==='rm'){if(!confirm(`"${L[i].name||L[i].url}" линкийг устгах уу?`))return;removed.push(nurl(L[i].url));logs.push('Линк устгав: '+(L[i].name||L[i].url));L.splice(i,1);dirty=true;return list()}
+ if(x==='ok'){const fi=ov.dataset.fi,isNew=fi==='',o=isNew?{}:L[+fi],u=$('fU').value.trim(),lg=$('fL').value.trim(),n=$('fN').value.trim();
+  if(!o.enc&&!/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)){m.style.color='#b91c1c';m.textContent='URL буруу (https://… байх ёстой)';return}
+  if(lg&&!/^https:\/\/\S+$/i.test(lg)){m.style.color='#b91c1c';m.textContent='Лого https:// хаяг байх ёстой';return}
+  if(!n){m.style.color='#b91c1c';m.textContent='Нэр оруулна уу';return}
+  if(!o.enc&&L.some((l,j)=>j!==(isNew?-1:+fi)&&nurl(l.url)===nurl(u))){m.style.color='#b91c1c';m.textContent='Энэ хаяг аль хэдийн байна';return}
+  Object.assign(o,{name:n,cat:$('fC').value,note:$('fT').value.trim()});if(!o.enc)o.url=u;if(lg)o.logo=lg;else if(!/^data:/i.test(o.logo||''))delete o.logo;
+  if(isNew){L.push(o);logs.push('Линк нэмэв: '+n)}else logs.push('Линк засав: '+n);const k=removed.indexOf(nurl(o.url));if(k>=0)removed.splice(k,1);dirty=true;return list()}
+ if(x==='save'){m.style.color='#1557a0';b.disabled=true;try{m.textContent='Нууц үг шалгаж байна…';const t=await getTok($('lkPw')||{value:''});m.textContent='Хадгалж байна…';
+  const r0=await fetch(GA,{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t},cache:'no-store'});const f0=r0.ok?(await r0.json()).files?.['links_shared.json']:null;const cur=f0&&!f0.truncated?JSON.parse(f0.content||'{}'):D0;
+  const order=cats.map(c=>c[0]);const out=L.slice().sort((a,b)=>order.indexOf(ck(a))-order.indexOf(ck(b))).map((l,j)=>({...l,order:j}));
+  const dl=[...new Set([...(cur.deleted||[]).map(nurl),...removed])].filter(u=>!out.some(l=>nurl(l.url)===u)).slice(-3000);
+  const who=(document.getElementById('umB')?.title)||'v2';const lg2=[...(Array.isArray(cur.log)?cur.log:[]),...logs.map(msg=>({at:new Date().toISOString(),who,msg:msg.slice(0,160)}))].slice(-200);
+  const body={...cur,updated:new Date().toISOString(),links:out,deleted:dl,log:lg2};
+  const r=await fetch(GA,{method:'PATCH',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({description:'Сүүлд засварласан: '+who,files:{'links_shared.json':{content:JSON.stringify(body,null,2)}}})});
+  if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error('Эрх хүрэхгүй ('+r.status+'), дахин оролдоно уу')}if(!r.ok)throw new Error('Хадгалахад алдаа ('+r.status+')');
+  dirty=false;removed.length=0;logs.length=0;m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа';if(window.__loadLinks)window.__loadLinks();setTimeout(()=>ov.remove(),900)}catch(er){m.style.color='#b91c1c';m.textContent=er.message;b.disabled=false}}});
+list()}
+window.__lkEditor=lkEditor;
 /* 👤 хэрэглэгчийн цэс: бүгдэд харагдана; засах нь зөвхөн EDITOR_HASH (+ админ нууц үг) */
 (async()=>{const meta=document.querySelector('header .meta');if(!meta)return;const loc=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);let email='',name='';
 try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store',credentials:'include'});if(r.ok){const j=await r.json();email=String(j.email||j.user_email||(j.idp&&j.idp.email)||'').trim().toLowerCase();name=String(j.name||'').trim()}}catch{}
@@ -962,7 +1030,7 @@ $('umB').addEventListener('click',e=>{e.stopPropagation();tg(L.hidden)});documen
 L.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
 if(a==='out'){tg(false);return $('out').click()}
 if(!ok){$('umM').hidden=false;return}
-tg(false);if(a==='zl')editor();if(a==='lk')window.open('old.html','_blank','noopener')})})();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.zl-ed2'))editor()});
+tg(false);if(a==='zl')editor();if(a==='lk')lkEditor()})})();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.zl-ed2'))editor()});
 })();
 /* ---- Хөл хэсэг: байгууллагын нэрийг ЭНД засна ---- */
 const ORG_NAME='СХДТХ';
