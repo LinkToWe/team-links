@@ -2457,7 +2457,8 @@
     const t = { name }; KEYS.forEach(k => t[k] = r1(list.reduce((s, b) => s + (b[k] || 0), 0)));
     // ХБГ (хүлээгдэж буй гүйцэтгэл): бүх сонгосон төсөвт байвал нийлбэрлэнэ
     const ex = list.every(b => b.m_exp != null) && list.length ? r1(list.reduce((s, b) => s + b.m_exp, 0)) : null;
-    return Object.assign(t, { m_exp: ex, m_exp_pct: ex == null ? null : pp(ex, t.m_plan), m_pct: pp(t.m_act, t.m_plan), ytd_pct: pp(t.ytd_act, t.ytd_plan), m_diff: r1(t.m_act - t.m_plan), ytd_diff: r1(t.ytd_act - t.ytd_plan) });
+    const ye = list.every(b => b.y_exp != null) && list.length ? r1(list.reduce((s, b) => s + b.y_exp, 0)) : null;
+    return Object.assign(t, { y_exp: ye, y_exp_pct: ye == null ? null : pp(ye, t.plan_year), m_exp: ex, m_exp_pct: ex == null ? null : pp(ex, t.m_plan), m_pct: pp(t.m_act, t.m_plan), ytd_pct: pp(t.ytd_act, t.ytd_plan), m_diff: r1(t.m_act - t.m_plan), ytd_diff: r1(t.ytd_act - t.ytd_plan) });
   }
   // 2025 vs 2026 сар бүрийн гүйцэтгэл (d.hist = shifr_tuuh.csv-ийн өссөн дүн); энэ сарыг хамгийн сүүлийн татлагаас авна
   function yoy(d, bs, t, mon) {
@@ -2508,7 +2509,7 @@
         ${d.budgets.map(chip).join('')}<span style="flex:1"></span>
         <button type="button" data-chart class="${chart ? 'on' : ''}">${chart ? '📋 Хүснэгт' : '📈 График'}</button></div>
       <div class="tax-ptitle" style="display:none">📊 ${ttl}${all ? '' : ' — ' + esc(t.name)}<br><small style="font-weight:400">${sub}</small></div>
-      ${kpi(`${who} биелэлт (өссөн дүнгээр)`, t.ytd_pct, ['Жилийн төлөвлөгөө', t.plan_year], ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Давалт (+) / тасралт (−)', t.ytd_diff], '')}
+      ${kpi(`${who} биелэлт (өссөн дүнгээр)${t.y_exp_pct == null ? '' : `<small title="Жилийн хүлээгдэж буй гүйцэтгэл: өссөн гүйцэтгэл + энэ сарын ХБГ (+ өнгөрсөн оны үлдсэн саруудын харьцаа), жилийн төлөвлөгөөнд" style="display:block;font-weight:600;margin-top:2px">Жилийн хүлээгдэж буй: ~${t.y_exp_pct.toFixed(1)}% (${big(t.y_exp)})</small>`}`, t.ytd_pct, ['Жилийн төлөвлөгөө', t.plan_year], ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Давалт (+) / тасралт (−)', t.ytd_diff], '')}
       ${kpi(`${mon} сарын биелэлт${t.m_exp_pct == null ? '' : `<small title="Хүлээгдэж буй гүйцэтгэл (ХБГ): өмнөх саруудын өссөн гүйцэтгэл × өнгөрсөн оны энэ сарын харьцаа" style="display:block;font-weight:600;margin-top:2px">Хүлээгдэж буй: ~${t.m_exp_pct.toFixed(1)}% (${big(t.m_exp)})</small>`}`, t.m_pct, ['Сарын төлөвлөгөө', t.m_plan], ['Сарын гүйцэтгэл', t.m_act], ['Сард үлдсэн (төлөвлөгөөнд хүрэх)', Math.max(t.m_plan - t.m_act, 0)], ['Сарын давалт / тасралт', t.m_diff], 'tax-kpim')}<!--kpiend-->
       <div class="tax-note">Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></div>`;
     if (chart) {
