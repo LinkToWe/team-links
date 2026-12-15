@@ -296,6 +296,13 @@ async function loadLinks(){
   links();
 }
 window.__loadLinks=loadLinks;
+function unlockLink(l){if(!l||!l.enc||document.getElementById('ulOv'))return;const ov=document.createElement('div');ov.id='ulOv';ov.className='zlov';
+  ov.innerHTML=`<form class="bx" style="width:min(420px,92vw)"><h3>🔒 ${esc(lname(l))}</h3><p>Энэ линк нууц үгтэй. Нууц үгээ оруулна уу.</p><input type="password" id="ulPw" autocomplete="off"><div class="act"><span id="ulMsg"></span><button type="button" id="ulNo">Болих</button><a class="pr" id="ulGo" target="_blank" rel="noopener noreferrer" hidden>➜ Нээх</a><button type="submit" class="pr" id="ulOk">Тайлах</button></div></form>`;
+  document.body.append(ov);$('ulPw').focus();$('ulNo').onclick=()=>ov.remove();
+  ov.querySelector('form').onsubmit=async e=>{e.preventDefault();const m=$('ulMsg');m.style.color='#1557a0';m.textContent='Шалгаж байна…';
+    try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('ulPw').value),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(l.enc.salt),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      const u=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(l.enc.iv)},key,b64(l.enc.ct)));if(!/^https?:\/\//i.test(u))throw 0;
+      m.textContent='';$('ulOk').hidden=true;const g=$('ulGo');g.href=u;g.hidden=false;g.onclick=()=>setTimeout(()=>ov.remove(),100)}catch{m.style.color='#b91c1c';m.textContent='Нууц үг буруу'}}}
 function icon(l){
   let h='';try{h=new URL(l.url).hostname}catch{}
   const lg=String(l.logo||'').trim(),src=(/^https:\/\//i.test(lg)||(/^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(lg)&&lg.length<60000))?lg:(h?'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(h):'');
@@ -310,7 +317,7 @@ function links(){
   let FAV=[];try{FAV=JSON.parse(localStorage.getItem('v2fav')||'[]')}catch{}
   const nu=u=>String(u||'').trim().replace(/\/+$/,'').toLowerCase(),isF=l=>FAV.includes(nu(l.url));
   const card=l=>{let h='',pth='';try{const U=new URL(l.url);h=U.hostname.replace(/^www\./,'');pth=(U.pathname+U.search+U.hash).replace(/^\/$/,'')}catch{}
-    const href=l.enc?'old.html':l.url,tgt=l.enc?'':' target="_blank" rel="noopener noreferrer"';
+    const href=l.enc?'#':l.url,tgt=l.enc?` data-lock="${LINKS.indexOf(l)}"`:' target="_blank" rel="noopener noreferrer"';
     return `<div class="lkw"><a class="lk" href="${esc(href)}"${tgt} title="${esc(lname(l)+(l.note?' — '+l.note:''))}">${icon(l)}<span class="lt"><b>${l.enc?'🔒 ':''}${esc(lname(l))}</b>${l.note?`<em class="tag">${esc(l.note)}</em>`:''}<small><strong>${esc(h)}</strong>${esc(pth)}${l.enc?' <i class="pw">· нууц үгтэй</i>':''}</small></span></a><button type="button" class="fav${isF(l)?' on':''}" data-u="${esc(nu(l.url))}" title="Дуртай">${isF(l)?'★':'☆'}</button></div>`};
   const COL=['#1557a0','#0e7490','#15803d','#7e22ce','#c2410c','#b91c1c','#0f766e','#4338ca'];
   const sec=(nm,f,i)=>`<div class="cat" style="--cc:${COL[i%COL.length]}"><i></i>${esc(nm)}<span class="cnt">${f.length}</span></div><div class="lg2">${f.map(card).join('')}</div>`;
@@ -318,6 +325,7 @@ function links(){
   const html=(fav.length?sec('⭐ Дуртай',fav,7):'')+CATS.map(([id,nm],i)=>{const f=LINKS.filter(l=>(CATS.some(c=>c[0]===l.cat)?l.cat:'oth')===id&&m(l));n+=f.length;return f.length?sec(nm,f,i):''}).join('');
   $('ll').innerHTML=html||'<div class="empty">Олдсонгүй</div>';$('lc').textContent=n+' линк';
   $('ll').querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{const s=i.parentNode;s.style.background=i.dataset.c;s.textContent=i.dataset.l},{once:true}));
+  $('ll').querySelectorAll('[data-lock]').forEach(a=>a.onclick=e=>{e.preventDefault();unlockLink(LINKS[+a.dataset.lock])});
   $('ll').querySelectorAll('.fav').forEach(b=>b.onclick=()=>{const u=b.dataset.u,k=FAV.indexOf(u);k>=0?FAV.splice(k,1):FAV.push(u);try{localStorage.setItem('v2fav',JSON.stringify(FAV))}catch{}links()});
 }
 
@@ -913,7 +921,7 @@ header .meta{opacity:1!important}header .meta #who,header .meta #out{display:non
 .lk-tools{display:flex;gap:10px;align-items:center;margin-bottom:8px}.lk-tools input{margin:0!important;max-width:260px}.lk-tools span{font-size:13px;color:#64748b}
 .lk-list{overflow:auto;flex:1;min-height:120px;max-height:60vh;border:1px solid #e3e8f0;border-radius:10px;padding:4px 8px}
 .lk-cat{font:800 14px Arial;color:#0b2f5e;margin:10px 0 4px}.lk-row{display:grid;grid-template-columns:30px 30px minmax(120px,1fr) minmax(0,1.3fr) auto 40px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #f1f4f9;font-size:13.5px}
-.lk-row small{color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zlov .lk-row button{padding:4px 8px!important;font-size:12.5px!important}.zlov .lk-row .rm{color:#b91c1c}
+.lk-row small{color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zlov .lk-row button{padding:4px 8px!important;font-size:12.5px!important}.zlov .lk-row .rm,.zlov .lk-crow .rm{color:#b91c1c}.lk-crow{display:grid;grid-template-columns:30px 30px 1fr 70px 40px;gap:6px;align-items:center;padding:4px 0}.zlov .lk-crow input{margin:0!important}.lk-crow span{font-size:12.5px;color:#64748b}.zlov .lk-crow button{padding:4px 8px!important}.lk-ck{display:flex!important;align-items:center;gap:6px}.lk-ck input{width:auto!important;margin:0!important}.zlov a.pr{font:700 14px Arial;border-radius:8px;padding:7px 14px;background:#15803d;color:#fff;text-decoration:none}
 .lk-f{display:grid;gap:8px}.lk-f label{display:grid;gap:3px;font:700 13px Arial;color:#0b2f5e}.lk-f input,.lk-f select{margin:0!important}.lk-n{font-size:12.5px;color:#8a5a00}
 .zlov button:disabled{opacity:.5;cursor:default}
 /* Линк карт v3: хуучин хуудасны харьцаа */
@@ -985,32 +993,45 @@ ov.innerHTML='<div class="bx lkbx"><h3>🔗 Линк нэмэх, засах</h3>
 let D0;try{const r=await fetch(GA,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});const f=r.ok?(await r.json()).files?.['links_shared.json']:null;if(!f||f.truncated)throw 0;D0=JSON.parse(f.content||'{}')}catch{$('lkBody').innerHTML='<p>Линкийн жагсаалтыг уншиж чадсангүй.</p><div class="act"><button type="button" onclick="this.closest(\'.zlov\').remove()">Хаах</button></div>';return}
 const cats=(Array.isArray(D0.cats)?D0.cats:[]).map(c=>Array.isArray(c)?c:[c.id,c.name]);if(!cats.some(c=>c[0]==='oth'))cats.push(['oth','Бусад']);
 const del=new Set((D0.deleted||[]).map(nurl));
+let CT=cats.map(c=>c.slice());
 let L=(D0.links||[]).filter(l=>l&&l.url&&!del.has(nurl(l.url))).sort((a,b)=>(+a.order||0)-(+b.order||0)).map(l=>({...l}));const removed=[],logs=[];let dirty=false;
-const cn=id=>(cats.find(c=>c[0]===id)||['','Бусад'])[1],ck=l=>cats.some(c=>c[0]===l.cat)?l.cat:'oth';
+const ck=l=>CT.some(c=>c[0]===l.cat)?l.cat:'oth',uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const b64=u8=>btoa(String.fromCharCode(...u8));
+async function encUrl(url,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:IT,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);return{salt:b64(salt),iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(url))))}}
+function catv(){$('lkBody').innerHTML=`<p class="lk-n" style="color:#64748b">Нэрийг шууд засна. ▲▼ — дараалал. "Бусад"-ыг устгахгүй.</p><div class="lk-list">${CT.map(([id,nm],j)=>`<div class="lk-crow" data-j="${j}"><button type="button" data-x="cup">▲</button><button type="button" data-x="cdn">▼</button><input value="${esc(nm)}" maxlength="40" data-j="${j}"><span>${L.filter(l=>ck(l)===id).length} линк</span>${id==='oth'?'<i></i>':'<button type="button" data-x="crm" class="rm">🗑</button>'}</div>`).join('')}</div><div class="lk-tools" style="margin-top:8px"><input id="cN" placeholder="Шинэ ангиллын нэр" maxlength="40"><button type="button" data-x="cadd">+ Ангилал нэмэх</button></div><div class="act"><span id="lkMsg"></span><button type="button" class="pr" data-x="back">Болох</button></div>`;
+ ov.querySelectorAll('.lk-crow input').forEach(inp=>inp.onchange=()=>{const v=inp.value.trim().slice(0,40);if(v&&v!==CT[+inp.dataset.j][1]){logs.push('Ангилал нэр: '+v);CT[+inp.dataset.j][1]=v;dirty=true}})}
 function list(){const tok=sessionStorage.getItem(TK);
- $('lkBody').innerHTML=`<div class="lk-tools"><button type="button" class="pr" data-x="add">+ Линк нэмэх</button><input id="lkQ" placeholder="Хайх…"><span>${L.length} линк${dirty?' · <b style="color:#c2410c">хадгалаагүй өөрчлөлттэй</b>':''}</span></div><div class="lk-list">${cats.map(([id,nm])=>{const f=L.filter(l=>ck(l)===id);return f.length?`<div class="lk-cat">${esc(nm)}</div>`+f.map(l=>{const i=L.indexOf(l);return `<div class="lk-row" data-i="${i}" data-s="${esc((l.name+' '+l.url).toLowerCase())}"><button type="button" data-x="up" title="Дээш">▲</button><button type="button" data-x="dn" title="Доош">▼</button><b>${l.enc?'🔒 ':''}${esc(l.name||l.url)}</b><small>${esc(l.url)}</small><button type="button" data-x="ed">✏ Засах</button><button type="button" data-x="rm" class="rm">🗑</button></div>`}).join(''):''}).join('')}</div>${tok?'':'<input id="lkPw" type="password" placeholder="Админ нууц үг (хадгалахад)" autocomplete="current-password">'}<div class="act"><span id="lkMsg"></span><button type="button" data-x="close">Хаах</button><button type="button" class="pr" data-x="save"${dirty?'':' disabled'}>Хадгалах</button></div>`;
+ $('lkBody').innerHTML=`<div class="lk-tools"><button type="button" class="pr" data-x="add">+ Линк нэмэх</button><button type="button" data-x="cats">🗂 Ангилал</button><input id="lkQ" placeholder="Хайх…"><span>${L.length} линк${dirty?' · <b style="color:#c2410c">хадгалаагүй өөрчлөлттэй</b>':''}</span></div><div class="lk-list">${CT.map(([id,nm])=>{const f=L.filter(l=>ck(l)===id);return f.length?`<div class="lk-cat">${esc(nm)}</div>`+f.map(l=>{const i=L.indexOf(l);return `<div class="lk-row" data-i="${i}" data-s="${esc((l.name+' '+l.url).toLowerCase())}"><button type="button" data-x="up" title="Дээш">▲</button><button type="button" data-x="dn" title="Доош">▼</button><b>${l.enc?'🔒 ':''}${esc(l.name||l.url)}</b><small>${esc(l.url)}</small><button type="button" data-x="ed">✏ Засах</button><button type="button" data-x="rm" class="rm">🗑</button></div>`}).join(''):''}).join('')}</div>${tok?'':'<input id="lkPw" type="password" placeholder="Админ нууц үг (хадгалахад)" autocomplete="current-password">'}<div class="act"><span id="lkMsg"></span><button type="button" data-x="close">Хаах</button><button type="button" class="pr" data-x="save"${dirty?'':' disabled'}>Хадгалах</button></div>`;
  $('lkQ').oninput=e=>{const q=e.target.value.trim().toLowerCase();ov.querySelectorAll('.lk-row').forEach(r=>r.hidden=q&&!r.dataset.s.includes(q))}}
-function form(i){const l=i==null?{cat:cats[0][0],name:'',url:'https://',note:'',logo:''}:L[i];const enc=!!l.enc;
- $('lkBody').innerHTML=`<div class="lk-f"><label>Нэр<input id="fN" maxlength="80" value="${esc(l.name||'')}"></label><label>Хаяг (URL)<input id="fU" maxlength="2000" value="${esc(l.url||'')}"${enc?' disabled':''}></label><label>Ангилал<select id="fC">${cats.map(([id,nm])=>`<option value="${esc(id)}"${ck(l)===id?' selected':''}>${esc(nm)}</option>`).join('')}</select></label><label>Тайлбар<input id="fT" maxlength="160" value="${esc(l.note||'')}"></label><label>Лого (зургийн https:// хаяг, хоосон бол автоматаар)<input id="fL" maxlength="2000" value="${esc(/^https:/i.test(l.logo||'')?l.logo:'')}"${/^data:/i.test(l.logo||'')?' placeholder="(файлаас оруулсан лого хэвээр үлдэнэ)"':''}></label>${enc?'<p class="lk-n">🔒 Нууцлагдсан линк: хаягийг хуучин хуудаснаас л засна.</p>':''}</div><div class="act"><span id="lkMsg"></span><button type="button" data-x="back">Буцах</button><button type="button" class="pr" data-x="ok">${i==null?'Нэмэх':'Болох'}</button></div>`;
- ov.dataset.fi=i==null?'':i}
+function form(i){const l=i==null?{cat:CT[0][0],name:'',url:'https://',note:'',logo:''}:L[i];const enc=!!l.enc;
+ $('lkBody').innerHTML=`<div class="lk-f"><label>Нэр<input id="fN" maxlength="80" value="${esc(l.name||'')}"></label><label>Хаяг (URL)<input id="fU" maxlength="2000" value="${enc?'':esc(l.url||'')}"${enc?' placeholder="Шифрлэгдсэн — солих бол шинэ URL оруулна"':''}></label><label>Ангилал<select id="fC">${CT.map(([id,nm])=>`<option value="${esc(id)}"${ck(l)===id?' selected':''}>${esc(nm)}</option>`).join('')}</select></label><label>Тайлбар<input id="fT" maxlength="160" value="${esc(l.note||'')}"></label><label>Лого (зургийн https:// хаяг, хоосон бол автоматаар)<input id="fL" maxlength="2000" value="${esc(/^https:/i.test(l.logo||'')?l.logo:'')}"${/^data:/i.test(l.logo||'')?' placeholder="(файлаас оруулсан лого хэвээр үлдэнэ)"':''}></label><label class="lk-ck"><input type="checkbox" id="fK"${enc?' checked':''}> 🔒 Нууц үгтэй линк (нээхэд нууц үг асууна)</label><label id="fKp"${enc?'':' hidden'}>Линкийн нууц үг (4+ тэмдэгт${enc?', хоосон бол хэвээр':''})<input id="fP" type="password" autocomplete="new-password"></label></div><div class="act"><span id="lkMsg"></span><button type="button" data-x="back">Буцах</button><button type="button" class="pr" data-x="ok">${i==null?'Нэмэх':'Болох'}</button></div>`;
+ ov.dataset.fi=i==null?'':i;$('fK').onchange=e=>{$('fKp').hidden=!e.target.checked}}
 ov.addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,row=b.closest('.lk-row'),i=row?+row.dataset.i:null,m=$('lkMsg');
  if(x==='close'){if(dirty&&!confirm('Хадгалаагүй өөрчлөлт алга болно. Хаах уу?'))return;return ov.remove()}
  if(x==='add')return form(null);if(x==='ed')return form(i);if(x==='back')return list();
  if(x==='up'||x==='dn'){const c=ck(L[i]),same=L.map((l,j)=>[l,j]).filter(([l])=>ck(l)===c).map(([,j])=>j),p=same.indexOf(i),q=x==='up'?p-1:p+1;if(q<0||q>=same.length)return;const j=same[q];[L[i],L[j]]=[L[j],L[i]];dirty=true;return list()}
  if(x==='rm'){if(!confirm(`"${L[i].name||L[i].url}" линкийг устгах уу?`))return;removed.push(nurl(L[i].url));logs.push('Линк устгав: '+(L[i].name||L[i].url));L.splice(i,1);dirty=true;return list()}
- if(x==='ok'){const fi=ov.dataset.fi,isNew=fi==='',o=isNew?{}:L[+fi],u=$('fU').value.trim(),lg=$('fL').value.trim(),n=$('fN').value.trim();
-  if(!o.enc&&!/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)){m.style.color='#b91c1c';m.textContent='URL буруу (https://… байх ёстой)';return}
-  if(lg&&!/^https:\/\/\S+$/i.test(lg)){m.style.color='#b91c1c';m.textContent='Лого https:// хаяг байх ёстой';return}
-  if(!n){m.style.color='#b91c1c';m.textContent='Нэр оруулна уу';return}
-  if(!o.enc&&L.some((l,j)=>j!==(isNew?-1:+fi)&&nurl(l.url)===nurl(u))){m.style.color='#b91c1c';m.textContent='Энэ хаяг аль хэдийн байна';return}
-  Object.assign(o,{name:n,cat:$('fC').value,note:$('fT').value.trim()});if(!o.enc)o.url=u;if(lg)o.logo=lg;else if(!/^data:/i.test(o.logo||''))delete o.logo;
+ if(x==='ok'){const fi=ov.dataset.fi,isNew=fi==='',o=isNew?{id:uid()}:L[+fi],lg=$('fL').value.trim(),n=$('fN').value.trim(),lock=$('fK').checked,lpw=$('fP').value,old=o.enc;let raw=$('fU').value.trim();if(raw&&!/^[a-z]+:/i.test(raw))raw='https://'+raw;
+  const er=t=>{m.style.color='#b91c1c';m.textContent=t};const keep=lock&&old&&!raw;
+  if(keep&&lpw)return er('Нууц үг солихын тулд URL-ийг дахин оруулна уу');if(!lock&&old&&!raw)return er('Нууцлалыг болиулахын тулд URL-ийг дахин оруулна уу');
+  if(!keep&&!/^https?:\/\/[^\s]+\.[^\s]+/i.test(raw))return er('URL буруу (https://… байх ёстой)');
+  if(lock&&!keep&&lpw.length<4)return er('Линкийн нууц үг хамгийн багадаа 4 тэмдэгт');
+  if(lg&&!/^https:\/\/\S+$/i.test(lg))return er('Лого https:// хаяг байх ёстой');if(!n)return er('Нэр оруулна уу');
+  if(!o.id)o.id=uid();let url=keep?o.url:raw,enc=keep?old:null;
+  if(lock&&!keep){m.style.color='#1557a0';m.textContent='Шифрлэж байна…';try{enc=await encUrl(raw,lpw)}catch{return er('Шифрлэж чадсангүй')}url=new URL(raw).origin+'/#lock-'+o.id}
+  if(L.some((l,j)=>j!==(isNew?-1:+fi)&&nurl(l.url)===nurl(url)))return er('Энэ хаяг аль хэдийн байна');
+  Object.assign(o,{name:n,cat:$('fC').value,note:$('fT').value.trim(),url});if(enc)o.enc=enc;else delete o.enc;if(lg)o.logo=lg;else if(!/^data:/i.test(o.logo||''))delete o.logo;
   if(isNew){L.push(o);logs.push('Линк нэмэв: '+n)}else logs.push('Линк засав: '+n);const k=removed.indexOf(nurl(o.url));if(k>=0)removed.splice(k,1);dirty=true;return list()}
+ if(x==='cats')return catv();
+ if(x==='cadd'){const nm=$('cN').value.trim().slice(0,40);if(!nm)return;CT.splice(CT.length-1,0,['c'+uid().slice(0,8),nm]);logs.push('Ангилал нэмэв: '+nm);dirty=true;return catv()}
+ if(x==='cup'||x==='cdn'){const j=+b.closest('.lk-crow').dataset.j,q=x==='cup'?j-1:j+1;if(q<0||q>=CT.length)return;[CT[j],CT[q]]=[CT[q],CT[j]];dirty=true;return catv()}
+ if(x==='crm'){const j=+b.closest('.lk-crow').dataset.j,c=CT[j];if(c[0]==='oth')return;const k=L.filter(l=>ck(l)===c[0]).length;if(!confirm(`"${c[1]}" ангиллыг устгах уу?${k?` Доторх ${k} линк "Бусад" руу шилжинэ.`:''}`))return;L.forEach(l=>{if(l.cat===c[0])l.cat='oth'});CT.splice(j,1);logs.push('Ангилал устгав: '+c[1]);dirty=true;return catv()}
  if(x==='save'){m.style.color='#1557a0';b.disabled=true;try{m.textContent='Нууц үг шалгаж байна…';const t=await getTok($('lkPw')||{value:''});m.textContent='Хадгалж байна…';
   const r0=await fetch(GA,{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t},cache:'no-store'});const f0=r0.ok?(await r0.json()).files?.['links_shared.json']:null;const cur=f0&&!f0.truncated?JSON.parse(f0.content||'{}'):D0;
-  const order=cats.map(c=>c[0]);const out=L.slice().sort((a,b)=>order.indexOf(ck(a))-order.indexOf(ck(b))).map((l,j)=>({...l,order:j}));
+  const order=CT.map(c=>c[0]);const out=L.slice().sort((a,b)=>order.indexOf(ck(a))-order.indexOf(ck(b))).map((l,j)=>({...l,order:j}));
   const dl=[...new Set([...(cur.deleted||[]).map(nurl),...removed])].filter(u=>!out.some(l=>nurl(l.url)===u)).slice(-3000);
   const who=(document.getElementById('umB')?.title)||'v2';const lg2=[...(Array.isArray(cur.log)?cur.log:[]),...logs.map(msg=>({at:new Date().toISOString(),who,msg:msg.slice(0,160)}))].slice(-200);
-  const body={...cur,updated:new Date().toISOString(),links:out,deleted:dl,log:lg2};
+  const body={...cur,updated:new Date().toISOString(),cats:CT,links:out,deleted:dl,log:lg2};
   const r=await fetch(GA,{method:'PATCH',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({description:'Сүүлд засварласан: '+who,files:{'links_shared.json':{content:JSON.stringify(body,null,2)}}})});
   if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error('Эрх хүрэхгүй ('+r.status+'), дахин оролдоно уу')}if(!r.ok)throw new Error('Хадгалахад алдаа ('+r.status+')');
   dirty=false;removed.length=0;logs.length=0;m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа';if(window.__loadLinks)window.__loadLinks();setTimeout(()=>ov.remove(),900)}catch(er){m.style.color='#b91c1c';m.textContent=er.message;b.disabled=false}}});
