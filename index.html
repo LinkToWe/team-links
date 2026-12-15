@@ -950,7 +950,7 @@ if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error
 RAWT=body;last=a.join('\n');setItems(a);m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа';setTimeout(()=>ov.remove(),900)}catch(e){m.style.color='#b91c1c';m.textContent=e.message;$('zlOk').disabled=false}}}
 /* 👤 хэрэглэгчийн цэс: бүгдэд харагдана; засах нь зөвхөн EDITOR_HASH (+ админ нууц үг) */
 (async()=>{const meta=document.querySelector('header .meta');if(!meta)return;const loc=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);let email='',name='';
-try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store',credentials:'include'});if(r.ok){const j=await r.json();email=String(j.email||j.user_email||(j.idp&&j.idp.email)||'').toLowerCase();name=String(j.name||'').trim()}}catch{}
+try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store',credentials:'include'});if(r.ok){const j=await r.json();email=String(j.email||j.user_email||(j.idp&&j.idp.email)||'').trim().toLowerCase();name=String(j.name||'').trim()}}catch{}
 /* нөөц: CF_Authorization cookie (JWT) уншигдах боломжтой бол түүний email */
 if(!email)try{const c=document.cookie.split(/;\s*/).find(x=>x.startsWith('CF_Authorization='));if(c){const b=c.split('=')[1].split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const j=JSON.parse(decodeURIComponent(escape(atob(b+'='.repeat((4-b.length%4)%4)))));email=String(j.email||'').toLowerCase()}}catch{}
 let hx='';if(email)try{hx=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{}
