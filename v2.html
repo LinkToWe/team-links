@@ -14,7 +14,7 @@ header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;lette
 .tabs button.on{background:#fff;color:var(--ac)}.tabs .mi{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;min-height:38px;background:none;color:#fff;cursor:pointer}.tabs .mi.on{background:#fff;color:var(--ac)}
 header .lkbtn{font:inherit;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 16px;min-height:40px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}header .lkbtn.on{background:#fff;color:var(--ac)}
 header .meta{font-size:12px;opacity:.9;text-align:right}
-header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:10px}header .meta button#rf{margin-left:0}
+header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:10px}header .meta button#rf{margin-left:0}.meta{font-size:13px;opacity:1;display:flex;gap:14px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.meta #st small{font-size:11px;opacity:.85}.meta #who{font-weight:700;padding-left:14px;border-left:1px solid rgba(255,255,255,.45)}.meta button#out{margin-left:0;font-weight:700;border:1px solid rgba(255,255,255,.6)!important;border-radius:8px;padding:4px 12px!important;text-decoration:none!important}.meta button#out:hover{background:rgba(255,255,255,.18)!important}
 .wrap{display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:16px;padding:0 20px 20px}
 .wrap{grid-template-columns:max-content minmax(0,1fr)!important}.pn.side{padding:0;background:none;box-shadow:none;border-radius:10px;position:sticky;top:12px;border-radius:16px}.side .mi{width:100%;display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:13.5px;padding:6px 10px;min-height:32px}
 .fb{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:var(--ac);border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer}.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ph h2{margin:0}.wrap:not(.fold) #unf{display:none}
@@ -101,6 +101,16 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 #bhHost .bh-lead{margin:4px 0 8px;font-size:13.5px;color:#334155}#bhHost .bh-tbl{width:100%;table-layout:fixed;font-size:13.5px}#bhHost .bh-tbl td[title]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bhHost td.hb-in{background:#fff8d6;padding:0 3px}#bhHost td.hb-in input{width:100%;box-sizing:border-box;border:1px solid #e2c766;border-radius:4px;padding:2px 4px;text-align:right;font:inherit;background:transparent}#bhHost .bh-empty{text-align:center;color:#64748b;padding:18px!important;white-space:normal}#bhHost .bh-act{display:flex;gap:14px;align-items:center;justify-content:flex-end;padding:10px 0}#bhHost .bh-act button{font:inherit;font-weight:700;background:#163580;color:#fff;border:0;border-radius:8px;padding:8px 18px;opacity:.5}
 #bhHost .bh-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:6px 0 10px}#bhHost .bh-kpi>div{border:1px solid #cbd5e1;border-left:4px solid #1565c0;border-radius:8px;padding:5px 10px}#bhHost .bh-kpi span{display:block;font-size:12px;font-weight:600;color:#475569}#bhHost .bh-kpi b{font-size:22px}
 @media print{#bhHost[hidden]{display:none!important}}
+#sarHost .hb-top{display:flex;align-items:center;justify-content:center;background:#163580;color:#fff;border-radius:12px 12px 0 0;min-height:46px}#sarHost .hb-top h3{margin:0;font-size:16px}
+#sarHost .sr-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 8px}#sarHost .sr-bar label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;color:#1e3a8a}#sarHost .sr-bar select{width:auto;min-width:150px;font-weight:700;color:#1e3a8a;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:7px 8px}
+#sarHost .hb-seg{display:inline-flex;border:1px solid #c7d2fe;border-radius:10px;overflow:hidden}#sarHost .hb-seg button{font:inherit;font-weight:700;border:0;background:#eef2ff;color:#1e3a8a;padding:7px 14px;cursor:pointer}#sarHost .hb-seg button.on{background:#163580;color:#fff}#sarHost .tax-unit{margin-left:auto;font-size:13px}
+#sarHost .sr-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}@media(max-width:1100px){#sarHost .sr-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}#sarHost .sr-kpi>div{border:1px solid #cbd5e1;border-left:5px solid #1565c0;border-radius:10px;padding:8px 12px;background:#fff}#sarHost .sr-kpi h4{margin:0 0 6px;font-size:15px;font-weight:700;color:#0b2f5e}#sarHost .sr-kpi dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;align-items:baseline}#sarHost .sr-kpi dt{font-size:14px;font-weight:600;color:#1e293b}#sarHost .sr-kpi dd{margin:0;text-align:right;font-size:16px;font-weight:700;color:#0b2f5e}#sarHost .sr-kpi dd.a{font-size:20px;font-weight:800}#sarHost .sr-kpi .na{margin:6px 0;color:#94a3b8}
+#sarHost .sr-ch{border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-bottom:10px}#sarHost .sr-ch h5{margin:0 0 6px;font-size:16.5px;color:#0b2f5e}#sarHost .sr-ch h5{display:flex;justify-content:space-between;align-items:baseline}#sarHost .sr-ch h5 small{font-weight:700;font-size:13px;color:#475569}#sarHost .sr-ch .lg{display:flex;flex-direction:column;gap:3px;font-size:14.5px;font-weight:700;color:#0b2f5e;margin:2px 0 4px}#sarHost .sr-ch .lg>div{gap:6px 26px!important}#sarHost .sr-ch .lg i{width:15px!important;height:15px!important}#sarHost .sr-ch .lg i.ln{width:22px!important;height:0!important;border-top-width:3px!important}#sarHost .sr-ch .lg b.pc{font-size:15px}#sarHost .sr-ch .lg>div{display:flex;flex-wrap:wrap;gap:4px 18px}#sarHost .sr-ch .lg b.pc{color:#15803d}#sarHost .sr-ch .lg small{color:#64748b}#sarHost .sr-ch .lg i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px}#sarHost .sr-ch .lg i.ln{width:18px;height:0;border-top:2px dashed #0b2f5e;border-radius:0;vertical-align:3px}#sarHost .sr-warn{background:#fff7e0;border:1px solid #f3d27a;color:#7a5800;border-radius:8px;padding:6px 10px;margin:0 0 8px;font-size:13px}#sarHost .sr-bar{flex-wrap:nowrap;gap:20px}#sarHost .sr-bar select{min-width:0;padding:7px 6px;font-size:13.5px}#sarHost .w-b{width:150px!important}#sarHost .w-t{width:230px!important}#sarHost .w-m{width:100px!important}#sarHost .sr-tw{display:table;margin:0 auto}#sarHost .sr-unit{text-align:right;font-weight:700;font-size:13px;color:#0b2f5e;margin:0 0 3px}#sarHost .sr-kd>summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#1e3a8a;margin:0 0 6px;width:max-content}#sarHost .sr-bar .tax-unit{white-space:nowrap}#sarHost .hb-seg button{padding:7px 10px;font-size:13.5px}#sarHost .ysel{position:relative;flex:none}#sarHost .ysel summary{list-style:none;cursor:pointer;border:1px solid #c7d2fe;background:#eef2ff;color:#1e3a8a;border-radius:10px;padding:7px 10px;font-weight:700;font-size:13.5px;white-space:nowrap}#sarHost .ysel summary::-webkit-details-marker{display:none}#sarHost .ysel[open] summary{background:#163580;color:#fff}#sarHost .ysel .lst{position:absolute;z-index:30;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:170px}#sarHost .ysel label{display:flex;gap:8px;align-items:center;font-weight:600;color:#0b2f5e;cursor:pointer}#sarHost .ysel button{font:inherit;font-size:12.5px;border:1px solid #c7d2fe;background:#fff;color:#1e3a8a;border-radius:8px;padding:4px 8px;cursor:pointer}#sarHost svg{width:100%;height:auto;display:block}#sarHost svg g.m{cursor:pointer}#sarHost svg text{font-family:Arial,Helvetica,sans-serif}
+#sarHost .sr-tbl{width:auto;font-size:14px;table-layout:fixed}#sarHost .sr-tbl td{overflow:visible;padding:5px 6px;font-size:14.5px}#sarHost .sr-tbl thead th{font-size:14.5px;padding:6px 5px}#sarHost .sr-tbl tfoot td{font-size:14.5px;border-top:2px solid #64748b}#sarHost .sr-tbl tfoot small{font-weight:400;font-size:12px}#sarHost .sr-tbl td.fl{white-space:nowrap;font-size:13px!important;padding-left:3px;padding-right:3px}#sarHost .sr-tbl td{text-align:right}#sarHost .sr-tbl td:first-child{text-align:center;font-weight:700}#sarHost .sr-tbl tbody tr{cursor:pointer}#sarHost .sr-tbl tbody tr:hover td{background:#f1f5fb}#sarHost .sr-tbl tr.sel td{background:#fff3c4!important;font-weight:700}#sarHost .sr-tbl tr.tax-tot td{background:#e5e7eb!important;font-weight:700;cursor:default}#sarHost .sr-tbl .g{color:#15803d}#sarHost .sr-tbl .rd{color:#b91c1c}#sarHost .sr-tbl .y{color:#b45309}#sarHost .sr-note{font-size:12px;color:#64748b;margin-top:6px}
+#sarHost .hb-top{position:relative}#srPrint{position:absolute;right:16px;font:inherit;font-weight:600;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}#sarHost .sr-pt,#sarHost .sr-pf{display:none}
+@media print{#sarHost[hidden]{display:none!important}#sarHost .sr-bar,#sarHost .hb-top{display:none!important}#sarHost .sr-pt{display:block;position:relative;text-align:center;font:13px Arial;margin:0 0 5px;color:#000}#sarHost .sr-pt>b{display:block;font-size:14.5px}#sarHost .sr-pm{display:flex;justify-content:center;gap:0;font-size:10.5px;margin-top:2px}#sarHost .sr-pm span+span:before{content:'|';margin:0 8px;color:#94a3b8}#sarHost .sr-pt>i{position:absolute;right:0;bottom:0;font-style:normal;font-weight:700;font-size:10px}#sarHost .sr-pf{display:none!important;text-align:right;font-size:8px;color:#475569;margin-top:2px}#sarHost .sr-kpi{grid-template-columns:repeat(4,1fr)!important;gap:4px!important;margin:0 0 4px!important}#sarHost .sr-kpi>div{padding:3px 7px!important;border-left-width:3px!important;break-inside:avoid}#sarHost .sr-kpi h4{font-size:10px!important;margin:0 0 2px!important}#sarHost .sr-kpi dt{font-size:9px!important}#sarHost .sr-kpi dd{font-size:10px!important}#sarHost .sr-kpi dd.a{font-size:11.5px!important}#sarHost .sr-ch{padding:3px 6px!important;margin:0 0 4px!important;break-inside:avoid}#sarHost .sr-ch h5{font-size:10px!important}#sarHost .sr-ch .lg{font-size:8.5px!important}#sarHost svg{max-height:42mm;width:auto!important;margin:0 auto}#sarHost .sr-tbl{font-size:10.5px!important;table-layout:auto!important;width:100%!important}#sarHost .sr-tbl col{width:auto!important}#sarHost .sr-tbl td{white-space:nowrap}#sarHost .sr-tbl thead th,#sarHost .sr-tbl tfoot td{font-size:10.5px!important;padding:1px 3px!important}#sarHost .sr-tbl td{padding:1.5px 5px!important;font-size:10.5px!important}#sarHost .sr-ch .lg{gap:2px 10px!important}#sarHost .sr-warn{display:none}#sarHost .sr-kd>summary{display:none}#sarHost .sr-tw{display:block!important}#sarHost .sr-unit{font-size:9.5px!important;margin:0 0 1px!important}#sarHost .sr-ch h5 small{font-size:9px!important}#sarHost .sr-tbl td.fl{font-size:10px!important}#sarHost.v-ch svg{max-height:125mm!important}#sarHost .sr-tbl tfoot small{font-size:8px!important}#sarHost .sr-tbl tr.sel td{background:#fff3c4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#sarHost .sr-note{font-size:8px!important;margin-top:2px}#sarHost *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Зүүн цэс: тод, идэвхтэй нь цагаан дэвсгэр */.side .mi{font-size:14.5px!important;font-weight:700!important;background:rgba(255,255,255,.2)!important;border-color:rgba(255,255,255,.75)!important;text-shadow:0 1px 1px rgba(0,0,0,.25)}.side .mi.on{background:#fff!important;color:#123f8c!important;border-color:#fff!important;text-shadow:none}.side .mi:hover{background:rgba(255,255,255,.32)!important}.side .mg .mi:not(summary){font-size:14px!important;font-weight:700!important;opacity:1!important;background:none!important;border:0!important;margin-top:5px!important}.side .mg .mi:not(summary).on{background:#fff!important;color:#123f8c!important;border-radius:8px!important;text-decoration:none!important}
+#phHost .hb-top{display:flex;align-items:center;justify-content:center;background:#163580;color:#fff;border-radius:12px 12px 0 0;min-height:46px}#phHost .hb-top h3{margin:0;font-size:16px}#phHost .ph-empty{display:flex;flex-direction:column;gap:6px;align-items:center;padding:60px 10px;color:#475569}#phHost .ph-empty b{font-size:18px;color:#0b2f5e}#phHost .tm-h{font-weight:700;font-size:15px;color:#0b2f5e;margin:14px 0 8px}#phHost .tm-h small{font-weight:400;font-size:12.5px;color:#64748b;margin-left:8px}#phHost .tm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}#phHost .tm-c{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid #cbd5e1;border-left:5px solid #1565c0;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}#phHost .tm-c:hover{border-color:#1557a0;background:#f5f8ff}#phHost .tm-c span{font-size:13.5px;font-weight:700;color:#334155}#phHost .tm-c b{font-size:26px}#phHost .tm-c i{font-style:normal;font-size:12.5px;color:#64748b}#phHost .tm-c.na{border-left-color:#cbd5e1}#phHost .tm-c.na b{color:#b6c2d3}
 </style><style id="taxCss">
   .tax-ov { position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, .55); backdrop-filter: blur(3px); padding: 12px; }
   .tax-win { background: var(--panel, #fff); color: var(--ink, #0f172a); border-radius: 14px; height: 100%; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
@@ -228,13 +238,13 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 </head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
 <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
-<div id="app" hidden>
-<header><div class="hlogo"><img src="logo.png" alt="" onerror="this.remove()"></div><div class="ttl"><h1>Мэдээлэл</h1></div>
+<div class="bsnow" id="bsnow" aria-hidden="true"></div><div id="app" hidden>
+<header><canvas id="hdrSnow" aria-hidden="true"></canvas><div class="hlogo"><img src="logo.png" alt="" onerror="this.remove()"></div><div class="ttl"><h1>Мэдээлэл</h1></div>
 <nav class="tabs" role="tablist" hidden><button id="tK" hidden></button></nav>
-<div class="meta"><span id="st"></span><span id="per"></span><button id="out" type="button">Гарах</button></div></header>
-<div class="wrap" id="wrap"><aside class="pn side" id="side"><div id="sgap"></div><button id="tL" class="lkbtn mi" type="button">🔗 Линкүүд</button><nav class="menu" id="menu" aria-label="Цэс"></nav></aside>
+<div class="meta"><span id="st"></span><span id="per"></span><span id="who" hidden></span><button id="out" type="button">Гарах</button></div></header>
+<div class="wrap" id="wrap"><aside class="pn side" id="side"><div id="sgap"></div><button id="tL" class="lkbtn mi" type="button">🔗 Линк</button><nav class="menu" id="menu" aria-label="Цэс"></nav></aside>
 
-<main class="pn" id="kpi"><div class="ph" hidden><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div id="taxHost"></div><div id="hbgHost" hidden></div><div id="bhHost" hidden></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
+<main class="pn" id="kpi"><div id="zarlal" hidden><span class="zl-ic">📢 Зарлал</span><div class="zl-win"><div class="zl-run" id="zlRun"></div></div><span class="zl-n" id="zlN"></span></div><div class="ph" hidden><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div id="taxHost"></div><div id="phHost" hidden></div><div id="sarHost" hidden></div><div id="hbgHost" hidden></div><div id="bhHost" hidden></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
 <main class="pn" id="lnk" hidden><div class="lhead"><input id="q" placeholder="Линк хайх…" aria-label="Линк хайх"><span class="note" id="lc" style="margin:0"></span></div><div id="ll"></div></main>
 </div></div>
 <div id="tip"></div>
@@ -246,7 +256,7 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const nf=(v,d=1)=>v==null||!isFinite(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const k5=s=>String(s).replace(/\s+/g,'').toLowerCase().slice(0,5);
 let PW='',D=null,LINKS=null,CATS=[];
-const S={sec:'tol',office:'shd',pick:new Set(),iv:'m',cum:1,unit:1e6,sel:0,m1:1,m2:12,tab:localStorage.getItem('v2tab')||'k'};
+const S={sec:'tm',office:'shd',pick:new Set(),iv:'m',cum:1,unit:1e6,sel:0,m1:1,m2:12,tab:'k'};
 const prog=p=>{$('pb').style.width=Math.round(p)+'%'};
 
 async function decrypt(pw){
@@ -260,8 +270,20 @@ async function decrypt(pw){
     prog(100);return JSON.parse(new TextDecoder().decode(pt));
   }finally{clearInterval(tm)}
 }
-async function status(){try{const s=await (await fetch('tax.status.json?t='+Date.now(),{cache:'no-store'})).json();
-  $('st').textContent=s.state==='done'?'':s.state==='error'?'⚠ Шинэчлэхэд алдаа гарлаа · ':'⏳ Шинэ өгөгдөл татаж байна'+(s.pct!=null?' '+s.pct+'%':'')+' · ';}catch{}}
+// Шинэчлэлтийн явц хэсэг бүрт өөрийн эх файлтай (одоогоор зөвхөн Орлогын гүйцэтгэл). Бусад хэсэгт харагдахгүй.
+const STAT={og:'tax.status.json'},ST={};
+const secGroup=id=>{for(const [i,,,ch] of SEC){if(i===id)return i;if((ch||[]).some(x=>x[0]===id))return i}return id};
+async function status(){for(const [g,f] of Object.entries(STAT)){try{ST[g]=await (await fetch(f+'?t='+Date.now(),{cache:'no-store'})).json()}catch{}}stShow()}
+function stShow(){const s=S.tab==='k'?ST[secGroup(S.sec)]:null;let t='';
+  // Өгөгдлийн огноо (хэсгийн өгөгдлөөс): одоогоор зөвхөн Орлогын гүйцэтгэл
+  const g=S.tab==='k'?secGroup(S.sec):'',pm=(g==='og'||g==='tm')&&D?String(D.period||'').match(/\d{4}\.(\d{2}\.\d{2})(?:\s+(\d{1,2}:\d{2}))?/):null,when=pm?pm[1]+(pm[2]?' '+pm[2]:''):'';
+  if(s&&s.state!=='done'){const at=s.at?new Date(s.at):null,old=at&&Date.now()-at>60*60*1000,hm=at?at.toTimeString().slice(0,5):'';
+    t=s.state==='error'?'⚠ Шинэчлэхэд алдаа гарлаа':old?'':`⏳ Шинэчилж байна…${s.pct!=null?` <small>${s.pct}%</small>`:''}`}
+  const parts=[];if(when)parts.push(`🕒 Шинэчилсэн: <b>${esc(when)}</b>`);if(t)parts.push(t);
+  $('st').innerHTML=parts.join(' · ')}
+/* Нэвтэрсэн хэрэглэгч: linktome.org дээр Cloudflare Access-ээс и-мэйл; дотоод туршилтад байхгүй бол нуугдана */
+let WHO=null;async function who(){try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store'});if(!r.ok)return;const j=await r.json();WHO=j.email||j.name||null;if(WHO){const sh=String(j.name||'').trim()||String(WHO).split('@')[0];$('who').textContent='👤 '+sh;$('who').title=WHO;$('who').hidden=false}}catch{}}
+who();
 async function loadLinks(){
   let d=null;
   try{const r=await fetch(`https://api.github.com/gists/${GIST_ID}`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});const f=r.ok?(await r.json()).files?.[GIST_FILE]:null;if(f&&!f.truncated)d=JSON.parse(f.content||'{}')}catch{}
@@ -324,7 +346,9 @@ function kpis(){
 // Цэс: [id, нэр, тэмдэг, [дэд цэс: [id, нэр], ...]] — дэд цэстэй бол эвхэгддэг бүлэг болно
 // Алба/хэлтэс: дараа нэмэгдэнэ (одоогоор зөвхөн СХД)
 const OFFICES=[['shd','СХД']];
-const SEC=[['og','Орлогын гүйцэтгэл','📊',[['tol','Гүйцэтгэл'],['hbg','ХБГ тооцоолуур'],['bhbg','Байцаагчийн ХБГ']]]];
+const SEC=[['tm','Товч мэдээ','🏠'],['og','Орлогын гүйцэтгэл','📊',[['tol','Орлогын мэдээ'],['sar','Сарын гүйцэтгэл'],['hbg','ХБГ тооцоолуур'],['bhbg','Байцаагчийн ХБГ']]],
+  ['bur','Бүртгэл','🗂'],['tai','Тайлагнал','📝'],['ham','Хамрагдалт','👥'],['or','Өр барагдуулалт','💰'],['bus','Бусад','📁']];
+const PH={bur:'Татвар төлөгчийн бүртгэлийн тоо, шинээр бүртгэгдсэн, хасагдсан',tai:'Тайлан хугацаандаа ирүүлсэн, хоцорсон, ирүүлээгүй',ham:'Татварт хамрагдалт, идэвхтэй татвар төлөгч',or:'Өрийн үлдэгдэл, барагдуулалт, өрийн харьцаа',bus:'Бусад үзүүлэлт'};
 const secName=id=>{for(const [i,n,,ch] of SEC){if(i===id)return [n];for(const [j,m] of ch||[])if(j===id)return [n,m]}return []};
 function crumb(){const p=secName(S.sec);window.__secTitle=p.join(' › ');const t=document.getElementById('taxTitle');if(t&&p.length)t.textContent=window.__secTitle}
 const NA={};
@@ -344,15 +368,118 @@ function draw(){
   if(!D)return;const{t}=cur(),[cy,mon]=per();
   const pm=String(D.period||'').match(/\d{4}\.(\d{2}\.\d{2})(?:\s+(\d{1,2}:\d{2}))?/),at=pm?pm[1]+(pm[2]?' '+pm[2]:''):String(D.period||'');
   const mb=(id,n,ic)=>`<button class="mi${S.tab==='k'&&id===S.sec?' on':''}" data-s="${id}">${ic?ic+' ':''}${esc(n)}</button>`;
-  $('menu').innerHTML=SEC.map(([id,n,ic,ch])=>ch&&ch.length?`<details class="mg"${ch.some(x=>x[0]===S.sec)?' open':''}><summary class="mi">${ic?ic+' ':''}${esc(n)}</summary>${ch.map(([j,m])=>mb(j,m,'')).join('')}</details>`:mb(id,n,ic)).join('');crumb();
+  stShow();$('menu').innerHTML=SEC.map(([id,n,ic,ch])=>ch&&ch.length?`<details class="mg"${ch.some(x=>x[0]===S.sec)?' open':''}><summary class="mi">${ic?ic+' ':''}${esc(n)}</summary>${ch.map(([j,m])=>mb(j,m,'')).join('')}</details>`:mb(id,n,ic)).join('');crumb();
   $('ctx').innerHTML=`· 🕒 <b>${esc(at)}</b> · мянган ₮`;
   const yp=pp(t.ytd_act,t.ytd_plan),mp=pp(t.m_act,t.m_plan),ep=t.m_exp==null?null:pp(t.m_exp,t.m_plan);
   const K=[{n:'Орлогын гүйцэтгэл (өссөн)',v:pctTxt(yp),s:`${nf(t.ytd_act)} / ${nf(t.ytd_plan)}`,p:yp},
     {n:`ХБГ (${mon} сар)`,v:pctTxt(ep),s:t.m_exp==null?'өмнөх оны өгөгдөл удахгүй':`${nf(t.m_exp)} / ${nf(t.m_plan)}`,p:ep}];
   if(0)K.map(k=>`<div class="t"><small>${esc(k.n)}</small><b>${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${colr(k.p)}"></div>`}</div><em class="at">🕒 ${esc(at)}</em></div>`).join('');
-  {const hb=S.sec==='hbg',bh=S.sec==='bhbg';$('taxHost').hidden=hb||bh;$('hbgHost').hidden=!hb;$('bhHost').hidden=!bh;if(bh)bhg();if(hb){try{HB.mode=(JSON.parse(localStorage.getItem(hbKey())||'{}').__mode)||HB.mode}catch{}hbg()}}
-  const ov=$('taxOv');if(ov&&window.__taxRender){if(ov.parentNode!==$('taxHost'))$('taxHost').append(ov);window.__taxRender(D);ov.hidden=false;document.body.style.overflow='';if(!ov._so){ov._so=new MutationObserver(()=>{wrapBud();alignSide()});ov._so.observe($('taxSheet'),{childList:true})}wrapBud();if(!ov._mo){ov._mo=new MutationObserver(()=>{if(ov.hidden&&PW)ov.hidden=false});ov._mo.observe(ov,{attributes:true,attributeFilter:['hidden']})}}
+  {const hb=S.sec==='hbg',bh=S.sec==='bhbg',sr=S.sec==='sar',ph=S.sec==='tm'||S.sec in PH;$('taxHost').hidden=hb||bh||sr||ph;$('phHost').hidden=!ph;if(ph)phg();$('hbgHost').hidden=!hb;$('bhHost').hidden=!bh;$('sarHost').hidden=!sr;if(sr)sar();if(bh)bhg();if(hb){try{HB.mode=(JSON.parse(localStorage.getItem(hbKey())||'{}').__mode)||HB.mode}catch{}hbg()}}
+  const ov=$('taxOv');if(ov&&window.__taxRender){if(ov.parentNode!==$('taxHost'))$('taxHost').append(ov);window.__taxRender(S.yr&&S.yr!==per()[0]?(pastD(S.yr)||emptyD(S.yr)):D);if(S.yr&&!pastD(S.yr)){const sh=$('taxSheet');sh.querySelectorAll('.tax-kpi,.tax-tbl,.tax-charts,.tax-note').forEach(x=>x.remove());const m=document.createElement('div');m.className='empty';m.textContent=`${S.yr} оны өгөгдөл хараахан ороогүй байна.`;sh.append(m)}ov.hidden=false;document.body.style.overflow='';if(!ov._so){ov._so=new MutationObserver(()=>{wrapBud();alignSide()});ov._so.observe($('taxSheet'),{childList:true})}wrapBud();if(!ov._mo){ov._mo=new MutationObserver(()=>{if(ov.hidden&&PW)ov.hidden=false});ov._mo.observe(ov,{attributes:true,attributeFilter:['hidden']})}}
 }
+/* ---- Сарын гүйцэтгэл: он, сар, төсөв, татварын төрөл сонгож өмнөх онтой харьцуулна. Эх: D.hist (төсвөөр), D.hist_t (төрлөөр) + сүүлийн татлага (энэ сар = явц) ---- */
+const SR={m:0,b:'',t:'',cum:0,ys:null,yOpen:false,vOpen:false,vt:1,vc:1};
+const srBs=()=>SR.b?(D.budgets||[]).filter(b=>b.name===SR.b):(D.budgets||[]);
+const srSum=k=>srBs().reduce((s,b)=>s+(+b[k]||0),0);
+const srRow=()=>{const[b,t]=SR.t.split('|');return(D.rows||[]).find(r=>!r.total_row&&k5(r.cat)===b&&r.type===t)};
+function srYtd(y,m){const[cy,mon]=per();if(y===cy&&m>mon)return null;
+  if(SR.t){if(y===cy&&m===mon){const r=srRow();return r?[+r.ytd_plan||0,+r.ytd_act||0]:null}const v=((D.hist_t||{})[`${y}-${String(m).padStart(2,'0')}`]||{})[SR.t];return v?[v[0],v[1]]:null}
+  if(y===cy&&m===mon)return[srSum('ytd_plan'),srSum('ytd_act')];return histYtd(y,m,srBs())}
+function srMon(y,m){const[cy,mon]=per();if(y===cy&&m===mon){if(SR.t){const r=srRow();return r?[+r.m_plan||0,+r.m_act||0]:null}return[srSum('m_plan'),srSum('m_act')]}const c=srYtd(y,m);if(!c||m===1)return c;const q=srYtd(y,m-1);return q?[c[0]-q[0],c[1]-q[1]]:null}
+function srYear(y){const[cy]=per();if(y!==cy)return srYtd(y,12);if(SR.t){const r=srRow();return r?[+r.plan_year||0,+r.ytd_act||0]:null}return[srSum('plan_year'),srSum('ytd_act')]}
+function sar(){const H=$('sarHost');if(!D){H.innerHTML='';return}
+  const[cy,mon]=per(),yrs=[...new Set([cy,...Object.keys(D.hist||{}).map(k=>+k.slice(0,4))])].sort((a,b)=>a-b);
+  if(!SR.ys||!SR.ys.length)SR.ys=yrs.slice(-2);SR.ys=SR.ys.filter(y=>yrs.includes(y)).sort((a,b)=>a-b);if(!SR.ys.length)SR.ys=[cy];
+  const YS=SR.ys,Y=YS[YS.length-1],P=YS.length>1?YS[YS.length-2]:null,hasC=YS.includes(cy),last=hasC&&YS.length===1?mon:12;
+  if(!SR.m||(SR.m>last&&SR.m!==13))SR.m=hasC?Math.max(1,mon-1):12;const yr=SR.m===13,m=yr?(hasC?mon:12):SR.m,part=hasC&&m===mon;
+  const opt=(v,n,on)=>`<option value="${esc(v)}"${on?' selected':''}>${esc(n)}</option>`;
+  const types=[];{const seen=new Set();for(const r of D.rows||[])if(!r.total_row&&(!SR.b||r.cat===SR.b)){const k=k5(r.cat)+'|'+r.type;if(!seen.has(k)){seen.add(k);types.push([k,r.cat,r.type])}}}
+  if(SR.t&&!types.some(x=>x[0]===SR.t))SR.t='';
+  const tsel=`<select id="srT" class="w-t" title="Татварын төрөл"><option value="">Бүх төрөл</option>${[...new Set(types.map(x=>x[1]))].map(c=>`<optgroup label="${esc(c)}">${types.filter(x=>x[1]===c).map(([k,,t])=>opt(k,t.length>60?t.slice(0,58)+'…':t,k===SR.t)).join('')}</optgroup>`).join('')}</select>`;
+  const ysel=`<details class="ysel"${SR.yOpen?' open':''}><summary>Он: ${YS.join(', ')} ▾</summary><div class="lst">${yrs.slice().reverse().map(y=>`<label><input type="checkbox" data-y="${y}"${YS.includes(y)?' checked':''}> ${y} он</label>`).join('')}<button type="button" data-yall>Бүгдийг сонгох</button></div></details>`;
+  const sel=`<span class="hb-seg" id="srCum"><button type="button" data-c="0" class="${SR.cum?'':'on'}">Сараар</button><button type="button" data-c="1" class="${SR.cum?'on':''}">Өссөн</button></span>
+    ${ysel}
+    <select id="srM" class="w-m" title="Сар">${opt(13,'Жилээр',yr)}${[...Array(12)].map((_,i)=>i+1).reverse().map(k=>opt(k,k+' сар'+(hasC&&k===mon?' (явц)':''),!yr&&k===m)).join('')}</select>
+    <select id="srB" class="w-b" title="Төсөв"><option value="">Бүх төсөв</option>${(D.budgets||[]).map(b=>opt(b.name,b.name,b.name===SR.b)).join('')}</select>
+    ${tsel}
+
+    <details class="ysel vsel"${SR.vOpen?' open':''}><summary>Харах: ${SR.vt&&SR.vc?'Хамт':SR.vt?'Хүснэгт':'График'} ▾</summary><div class="lst"><label><input type="checkbox" data-vw="vt"${SR.vt?' checked':''}> Хүснэгт</label><label><input type="checkbox" data-vw="vc"${SR.vc?' checked':''}> График</label></div></details>`;
+  const f=v=>v==null||!isFinite(v)?'—':nf(v,1),gr=(a,b)=>b&&a!=null?(a/b*100-100):null;
+  const grT=v=>v==null?'—':`<span class="${v>=0?'up':'dn'}">${v>0?'+':''}${nf(v)}%</span>`;
+  const pcs=(a,p)=>{const v=pp(a,p);return v==null?'—':`<span style="color:${colr(v)}">${nf(v)}%</span>`};
+  const what=SR.t?SR.t.split('|')[1]:(SR.b||'Бүх төсөв'),yy=YS.join(' ба ');
+  const card=(t,x,cmp,py)=>`<div style="border-left-color:${x?colr(pp(x[1],x[0])):'#94a3b8'}"><h4>${t}</h4>${x?`<dl><dt>Төлөвлөгөө</dt><dd>${f(x[0])}</dd><dt>Гүйцэтгэл</dt><dd class="a">${f(x[1])}</dd><dt>Биелэлт</dt><dd>${pcs(x[1],x[0])}</dd>${cmp!==undefined?`<dt>Өсөлт (${py} оноос)</dt><dd>${grT(cmp)}</dd>`:''}</dl>`:'<p class="na">Өгөгдөл алга</p>'}</div>`;
+  const pt=y=>y===cy&&m===mon?' (явц)':'';let K='';
+  if(yr)YS.forEach((y,i)=>{const x=srYear(y),q=i?srYear(YS[i-1]):null;K+=card(`${y} он: жилийн дүн${y===cy?' (явц)':''}`,x,i?gr(x&&x[1],q&&q[1]):undefined,YS[i-1])});else{
+  YS.forEach((y,i)=>{const x=srMon(y,m),q=i?srMon(YS[i-1],m):null;K+=card(`${y} оны ${m} сар${pt(y)}`,x,i?gr(x&&x[1],q&&q[1]):undefined,YS[i-1])});
+  YS.forEach((y,i)=>{const x=srYtd(y,m),q=i?srYtd(YS[i-1],m):null;K+=card(`${y} он: 1–${m} сар (өссөн)${pt(y)}`,x,i?gr(x&&x[1],q&&q[1]):undefined,YS[i-1])});}
+  const val=(y,M)=>SR.cum?srYtd(y,M):srMon(y,M);
+  const rows=[...Array(12)].map((_,i)=>({m:i+1,v:YS.map(y=>val(y,i+1))}));
+  const lastOf=r=>r.v[r.v.length-1],prevOf=r=>r.v.length>1?r.v[r.v.length-2]:null;
+  const mx=Math.max(1,...rows.flatMap(r=>[...r.v.map(x=>x&&x[1]),lastOf(r)&&lastOf(r)[0]]).filter(v=>v!=null&&isFinite(v)));
+  const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v))),q=v/e;return(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*e},stp=mx>=2e7?Math.max(1e7,Math.ceil(nice(mx/8)/1e7)*1e7):nice(mx/5),mxT=Math.ceil(mx/stp)*stp;
+  const NR=YS.length,B=30+NR*19,AX=106,W=960,Hh=240+B,L=AX+4,T=30,cw=(W-L-8)/12,sc=v=>Math.max(0,v)/mxT*(Hh-T-B),n=YS.length,bw=Math.min(cw*.32,cw*.68/n),gx=cw/2-(bw*n+2*(n-1))/2;
+  const grey=['#e2e8f0','#cbd5e1','#94a3b8'].slice(-Math.max(1,n-1));
+  let g='';for(let t=0;t<=mxT*1.0001;t+=stp){const yv=Hh-B-sc(t);g+=`<line x1="${AX}" x2="${W-4}" y1="${yv}" y2="${yv}" stroke="${t?'#e2e8f0':'#64748b'}" stroke-width="1"/><text x="${AX-6}" y="${yv+4}" text-anchor="end" font-size="11" fill="#475569">${nf(t,0)}</text>`}
+  g+=`<line x1="${AX}" x2="${AX}" y1="${T-6}" y2="${Hh-B}" stroke="#64748b" stroke-width="1"/>`;
+  YS.forEach((y,k)=>{g+=`<rect x="2" y="${Hh-B+34+k*19}" width="11" height="11" rx="2" fill="${k===n-1?'#16a34a':grey[k]}"/><text x="${AX-6}" y="${Hh-B+44+k*19}" text-anchor="end" font-size="12" font-weight="700" fill="#334155">${y} биелэлт</text>`});
+  for(let k=0;k<=NR;k++)g+=`<line x1="4" x2="${W-4}" y1="${Hh-B+29+k*19}" y2="${Hh-B+29+k*19}" stroke="#e2e8f0"/>`;
+  rows.forEach((r,i)=>{const x=L+i*cw,on=!yr&&r.m===m;
+    g+=`<g class="m" data-m="${r.m}">${on?`<rect x="${x+2}" y="2" width="${cw-4}" height="${Hh-6}" rx="6" fill="#fff3c4"/>`:''}<rect x="${x}" y="0" width="${cw}" height="${Hh}" fill="transparent"/>`;
+    r.v.forEach((v,k)=>{if(!v)return;const h=sc(v[1]),xp=x+gx+k*(bw+2),lt=k===n-1;
+      g+=`<rect x="${xp}" y="${Hh-B-h}" width="${bw}" height="${h}" rx="3" fill="${lt?colr(pp(v[1],v[0])):grey[k]}"><title>${YS[k]} оны ${r.m} сар: ${f(v[1])} (төлөв ${f(v[0])}, ${nf(pp(v[1],v[0]))}%)</title></rect>`;
+      if(lt)g+=`<line x1="${xp-2}" x2="${xp+bw+2}" y1="${Hh-B-sc(v[0])}" y2="${Hh-B-sc(v[0])}" stroke="#0b2f5e" stroke-width="2" stroke-dasharray="4 2"/>`});
+    const G=gr(lastOf(r)&&lastOf(r)[1],prevOf(r)&&prevOf(r)[1]);r.v.forEach((v,k)=>{if(v&&v[0]){const bp=pp(v[1],v[0]);g+=`<text x="${x+cw/2}" y="${Hh-B+44+k*19}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${colr(bp)}">${nf(bp)}%</text>`}});
+    const top=Math.max(...r.v.map(v=>v?Math.max(v[1],v===lastOf(r)?v[0]:0):0));if(G!=null)g+=`<text x="${x+cw/2}" y="${Hh-B-sc(top)-8}" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="3" paint-order="stroke" font-weight="700" fill="${G>=0?'#15803d':'#b91c1c'}">${G>0?'+':''}${nf(G,1)}%</text>`;
+    g+=`<text x="${x+cw/2}" y="${Hh-B+16}" text-anchor="middle" font-size="14" font-weight="700" fill="${on?'#000':'#0b2f5e'}">${r.m} сар${hasC&&r.m===mon?'*':''}</text></g>`});
+  const lg=`<div>${YS.map((y,k)=>`<span><i style="background:${k===n-1?'linear-gradient(90deg,#16a34a 33%,#d97706 33% 66%,#dc2626 66%)':grey[k]}"></i><b>${y} он</b> — гүйцэтгэл</span>`).join('')}<span><i class="ln"></i><b>${Y} он</b> — төлөвлөгөө</span>${P?'<span><b class="pc">+%</b> — өсөлтийн %</span>':''}</div>`;
+  const chart=`<div class="sr-ch"><h5>${esc(what)} — ${SR.cum?'оны эхнээс өссөн гүйцэтгэл':'сар бүрийн гүйцэтгэл'}, ${yy} он<small>мянган ₮</small></h5><div class="lg">${lg}</div><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Сар бүрийн гүйцэтгэл">${g}</svg></div>`;
+  const df=v=>v==null?'—':`<span class="${v>=0?'g':'rd'}">${v>0?'+':''}${nf(v,1)}</span>`;
+  const dc=(a,b)=>{if(!P)return'';const ok=a&&b;return`<td>${ok?df(b[0]-a[0]):'—'}</td><td>${ok?df(b[1]-a[1]):'—'}</td><td>${grT(ok?gr(b[0],a[0]):null)}</td><td>${grT(ok?gr(b[1],a[1]):null)}</td>`};
+  const yc=x=>`<td>${f(x&&x[0])}</td><td>${f(x&&x[1])}</td><td>${x?pcs(x[1],x[0]):'—'}</td>`;
+  let tb=rows.map(r=>`<tr data-m="${r.m}" class="${!yr&&r.m===m?'sel':''}"><td>${r.m}${hasC&&r.m===mon?'*':''}</td>${r.v.map(yc).join('')}${dc(prevOf(r),lastOf(r))}</tr>`).join('');
+  const tr=(n1,n2,vs)=>`<tr class="tax-tot"><td class="fl">${n1}${n2?` <small>${n2}</small>`:''}</td>${vs.map(yc).join('')}${dc(vs.length>1?vs[vs.length-2]:null,vs[vs.length-1])}</tr>`;
+  let ft=SR.cum||yr?'':tr('Нийт','',YS.map(y=>srYtd(y,m)));
+  ft+=tr('Жилийн дүн','',YS.map(srYear));
+  const tbl=`<div class="sr-tw"><div class="sr-unit">мянган ₮</div><table class="tax-tbl sr-tbl"><colgroup><col style="width:84px">${'<col style="width:122px"><col style="width:122px"><col style="width:82px">'.repeat(n)}${P?'<col style="width:118px"><col style="width:118px"><col style="width:96px"><col style="width:96px">':''}</colgroup><thead><tr><th rowspan="2">Сар</th>${YS.map(y=>`<th colspan="3">${y} он</th>`).join('')}${P?`<th colspan="4">${P} ба ${Y} оны харьцуулалт</th>`:''}</tr><tr>${'<th>Төлөвлөгөө</th><th>Гүйцэтгэл</th><th>Биелэлт</th>'.repeat(n)}${P?'<th>Зөрүү<br>(төлөвлөгөө)</th><th>Зөрүү<br>(гүйцэтгэл)</th><th>Өсөлт<br>(төлөвлөгөө)</th><th>Өсөлт<br>(гүйцэтгэл)</th>':''}</tr></thead><tbody>${tb}</tbody><tfoot>${ft}</tfoot></table></div>`;
+  const noT=SR.t&&!Object.keys(D.hist_t||{}).length?`<div class="sr-warn">Татварын төрлөөр өмнөх саруудын өгөгдөл хараахан ороогүй байна. Ажлын PC дээрх автомат шинэчлэлт дараагийн удаа ажилласны дараа гарна.</div>`:'';
+  const note=`<div class="sr-note">${hasC?`* ${mon} сар дуусаагүй (явц): төлөвлөгөө нь бүтэн сарынх, гүйцэтгэл нь өнөөдрийг хүртэлх. `:''}${SR.cum||yr?'Жилийн дүн = 1–12 сар. ':`Нийт = 1–${m} сар (хоёр оны ижил хугацаа), Жилийн дүн = 1–12 сар. `}Мөр эсвэл баган дээр дарж сар сонгоно.</div>`;
+  H.innerHTML=`<div class="hb-top"><h3>${esc(window.__secTitle||'Сарын гүйцэтгэл')}</h3><button type="button" id="srPrint">🖨 Хэвлэх</button></div><div class="sr-pt"><b>${SR.t?esc(what):'Орлогын гүйцэтгэл'}: ${YS.length>1?yy+' оны харьцуулалт':yy+' он'}</b><div class="sr-pm"><span>Төсөв: ${esc(SR.b||'Бүх төсөв')}</span><span>Сар: ${yr?'Жилээр':m}${SR.cum?' (өссөн дүнгээр)':' (сараар)'}</span><span>${esc(String(D.period||'').replace(/\s*цагийн байдлаар\s*$/,''))} цагийн байдлаар</span></div></div><div class="sr-bar">${sel}</div>${noT}<details class="sr-kd"${SR.kOpen===false?'':' open'}><summary>Үзүүлэлт (KPI)</summary><div class="sr-kpi" style="grid-template-columns:repeat(${Math.min(4,yr?n:n*2)},minmax(0,1fr))">${K}</div></details>${SR.vc?chart:''}${SR.vt?tbl:''}${note}<div class="sr-pf"></div>`;
+  H.className=SR.vt?'':'v-ch';setTimeout(alignSide)}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('#sarHost .vsel input')){const k=t.dataset.vw,o=k==='vt'?'vc':'vt';SR[k]=t.checked?1:0;if(!SR[k]&&!SR[o])SR[o]=1;SR.vOpen=true;return sar()}if(t.matches&&t.matches('#sarHost .ysel:not(.vsel) input')){const y=+t.dataset.y,s=new Set(SR.ys);t.checked?s.add(y):s.delete(y);if(!s.size){t.checked=true;return}SR.ys=[...s];SR.yOpen=true;return sar()}
+  const id=t.id,v=t.value;if(!/^sr[MBT]$/.test(id))return;
+  if(id==='srM')SR.m=+v;else if(id==='srB'){SR.b=v;SR.t=''}else if(id==='srT')SR.t=v;sar()});
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#sarHost .sr-kd')){SR.kOpen=e.target.open;return setTimeout(stick)}if(e.target.matches&&e.target.matches('#sarHost .ysel'))SR[e.target.classList.contains('vsel')?'vOpen':'yOpen']=e.target.open},true);
+document.addEventListener('click',e=>{if((SR.yOpen||SR.vOpen)&&!(e.target.closest&&e.target.closest('.ysel'))){SR.yOpen=SR.vOpen=false;document.querySelectorAll('#sarHost .ysel').forEach(d=>d.open=false)}
+  if(!e.target.closest||!e.target.closest('#sarHost'))return;if(e.target.closest('[data-yall]')){SR.ys=[...document.querySelectorAll('#sarHost .ysel:not(.vsel) input')].map(i=>+i.dataset.y);SR.yOpen=true;return sar()}
+  if(e.target.closest('#srPrint')){const d=new Date(),z=x=>String(x).padStart(2,'0'),pf=document.querySelector('#sarHost .sr-pf');if(pf)pf.textContent=`Хэвлэсэн: ${d.getFullYear()}.${z(d.getMonth()+1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;return print()}const c=e.target.closest('#srCum button');if(c){SR.cum=+c.dataset.c;return sar()}
+    const r=e.target.closest('[data-m]');if(r){SR.m=+r.dataset.m;sar()}});
+/* ---- Гүйцэтгэл: өмнөх оны хүснэгт (D.hist_t төрлөөр / D.hist төсвөөр, 12-р сарын өссөн дүн = жил) ---- */
+const r1=v=>Math.round(v*100)/100,p1=(a,p)=>p?Math.round(a/p*1000)/10:null;
+function fin(x){['plan_year','m_plan','m_act','ytd_plan','ytd_act'].forEach(k=>x[k]=r1(x[k]||0));return Object.assign(x,{m_pct:p1(x.m_act,x.m_plan),ytd_pct:p1(x.ytd_act,x.ytd_plan),m_diff:r1(x.m_act-x.m_plan),ytd_diff:r1(x.ytd_act-x.ytd_plan),m_exp:null,m_exp_pct:null,y_exp:null,y_exp_pct:null})}
+function emptyD(y){const z=n=>fin({name:n});return Object.assign({},D,{rows:[],budgets:(D.budgets||[]).map(b=>z(b.name)),total:z('НИЙТ'),period:`${y}.12.31`,stamp:String(y),__empty:true})}
+function pastD(y){const k=m=>`${y}-${String(m).padStart(2,'0')}`,H=D.hist||{},dec=H[k(12)];if(!dec)return null;
+  const nov=H[k(11)]||{},tD=(D.hist_t||{})[k(12)]||{},tN=(D.hist_t||{})[k(11)]||{};
+  const ord=(D.budgets||[]).map(b=>k5(b.name)),bn=Object.keys(dec).sort((a,b)=>(ord.indexOf(k5(a))+99)%99-(ord.indexOf(k5(b))+99)%99);
+  const ti={};(D.rows||[]).forEach((r,i)=>{ti[k5(r.cat)+'|'+r.type]=i});
+  const mk=(c,p,o)=>fin(Object.assign(o,{plan_year:c[0],m_plan:c[0]-(p?p[0]:0),m_act:c[1]-(p?p[1]:0),ytd_plan:c[0],ytd_act:c[1]}));
+  const rows=[],budgets=[];
+  for(const b of bn){const kb=k5(b);const ks=Object.keys(tD).filter(x=>x.split('|')[0]===kb).sort((a,c)=>(ti[a]??1e4)-(ti[c]??1e4)||a.localeCompare(c));
+    for(const x of ks)rows.push(mk(tD[x],tN[x],{cat:b,type:x.slice(x.indexOf('|')+1),total_row:false,bold:false,fill:null,h:null}));
+    rows.push(mk(dec[b],nov[b],{cat:b,type:b+' нийт',total_row:true,bold:true,fill:null,h:null}));budgets.push(mk(dec[b],nov[b],{name:b}))}
+  const t={name:'НИЙТ'};['plan_year','m_plan','m_act','ytd_plan','ytd_act'].forEach(q=>t[q]=budgets.reduce((s,b)=>s+b[q],0));
+  return Object.assign({},D,{rows,budgets,total:fin(t),period:`${y}.12.31`,stamp:String(y)})}
+/* ---- Товч мэдээ (бүх хэсгийн гол үзүүлэлт нэг дор) + мэдээ ороогүй хэсгүүд ---- */
+function phg(){const H=$('phHost');if(!D){H.innerHTML='';return}
+  const top=`<div class="hb-top"><h3>${esc(window.__secTitle||'')}</h3></div>`;
+  if(S.sec!=='tm'){H.innerHTML=top+`<div class="ph-empty"><b>🛠 Мэдээ удахгүй нэмэгдэнэ</b><span>${esc(PH[S.sec]||'')}</span></div>`;return setTimeout(alignSide)}
+  const{t}=cur(),[cy,mon]=per(),yp=pp(t.ytd_act,t.ytd_plan),mp=pp(t.m_act,t.m_plan),ep=t.m_exp==null?null:pp(t.m_exp,t.m_plan),pyY=histYtd(cy-1,mon,D.budgets||[]),g=pyY&&pyY[1]?(t.ytd_act/pyY[1]*100-100):null;
+  const c=(sec,n,v,sub,col)=>`<button type="button" class="tm-c" data-go="${sec}" style="border-left-color:${col||'#1565c0'}"><span>${n}</span><b style="color:${col||'#0b2f5e'}">${v}</b><i>${sub}</i></button>`;
+  const og=c('tol','Орлогын биелэлт (өссөн)',pctTxt(yp),`${nf(t.ytd_act)} / ${nf(t.ytd_plan)} мянган ₮`,colr(yp))+c('tol',`${mon} сарын биелэлт`,pctTxt(mp),`${nf(t.m_act)} / ${nf(t.m_plan)} мянган ₮`,colr(mp))+
+    c('hbg',`ХБГ (${mon} сар)`,pctTxt(ep),t.m_exp==null?'түүх алга':`${nf(t.m_exp)} мянган ₮ хүлээгдэж буй`,colr(ep))+c('sar',`Өсөлт (${cy-1} оны мөн үеэс)`,g==null?'—':(g>0?'+':'')+nf(g)+'%','өссөн гүйцэтгэлээр',g==null?'':g>=0?'#15803d':'#b91c1c');
+  const rest=Object.keys(PH).map(k=>`<button type="button" class="tm-c na" data-go="${k}"><span>${esc(secName(k)[0])}</span><b>—</b><i>мэдээ удахгүй</i></button>`).join('');
+  H.innerHTML=top+`<div class="tm-h">📊 Орлогын гүйцэтгэл <small>🕒 ${esc(D.period||'')}</small></div><div class="tm-g">${og}</div><div class="tm-h">Бусад хэсэг</div><div class="tm-g">${rest}</div>`;setTimeout(alignSide)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#phHost [data-go]');if(b){S.sec=b.dataset.go;tab('k');draw()}});
 /* ---- ХБГ тооцоолуур: оруулсан утга зөвхөн энэ хөтчид (localStorage) хадгалагдана, хаашаа ч илгээгдэхгүй ---- */
 const HB={mode:'pct'};
 const hf=v=>v==null||!isFinite(v)?'':(Math.abs(v)<0.05?0:Number(v)).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -424,21 +551,21 @@ document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.clo
   tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.max(e.clientY-tip.offsetHeight-10,8)+'px'});
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...g.children].forEach(c=>c.classList.toggle('on',c===b));S[g.id]=g.id==='iv'?b.dataset.v:+b.dataset.v;draw()}));
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi[data-s]');if(b){S.sec=b.dataset.s;tab('k');draw()}});
-function tab(t){S.tab=t;setTimeout(()=>{crumb();alignSide()});document.querySelectorAll('#menu .mi').forEach(b=>b.classList.toggle('on',t==='k'&&b.dataset.s===S.sec));try{localStorage.setItem('v2tab',t)}catch{}$('tK').classList.toggle('on',t==='k');$('tL').classList.toggle('on',t==='l');$('kpi').hidden=t!=='k';$('lnk').hidden=t!=='l';$('wrap').classList.toggle('links',t==='l')}
+function tab(t){S.tab=t;setTimeout(()=>{crumb();alignSide();stShow()});document.querySelectorAll('#menu .mi').forEach(b=>b.classList.toggle('on',t==='k'&&b.dataset.s===S.sec));try{localStorage.setItem('v2tab',t)}catch{}$('tK').classList.toggle('on',t==='k');$('tL').classList.toggle('on',t==='l');$('kpi').hidden=t!=='k';$('lnk').hidden=t!=='l';$('wrap').classList.toggle('links',t==='l')}
 $('tK').addEventListener('click',()=>tab('k'));$('tL').addEventListener('click',()=>tab('l'));
 $('q').addEventListener('input',links);
 // Өгөгдлийг 5 минут тутам чимээгүй шинэчилнэ (дахин нэвтрэхгүй); өөрчлөгдсөн үед л дахин зурна — шүүлтүүр, гүйлгэлт хэвээр
 async function refresh(){try{const n=await decrypt(PW);if(!D||n.generated_at!==D.generated_at||n.period!==D.period){const y=scrollY;D=n;draw();scrollTo(0,y)}}catch(e){}status()}
-$('out').addEventListener('click',()=>{PW='';D=null;LINKS=null;$('ll').innerHTML='';$('app').hidden=true;$('lock').hidden=false;$('pw').value='';prog(0);$('pw').focus()});
+$('out').addEventListener('click',()=>{PW='';D=null;LINKS=null;$('ll').innerHTML='';$('app').hidden=true;$('lock').hidden=false;$('pw').value='';prog(0);if(WHO){location.href='/cdn-cgi/access/logout';return}$('pw').focus()});
 $('lf').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('err').textContent='';prog(5);
   try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab('k');draw();status();loadLinks()}
   catch(er){$('err').textContent=er.message;prog(0);$('pw').select()}finally{$('go').disabled=false}});
 setInterval(()=>{if(PW&&!document.hidden)refresh()},5*60*1000);document.addEventListener('visibilitychange',()=>{if(PW&&!document.hidden)refresh()});
 
 let bOpen=false;
-function stick(){const h=document.querySelector('#app>header'),hh=h?h.offsetHeight:0,sd=$('side'),g=$('sgap');document.documentElement.style.setProperty('--hh',hh+'px');if(sd)sd.style.top=(hh+12-(g?g.offsetHeight:0))+'px';[...document.querySelectorAll('#taxHost .tax-tbl thead, #hbgHost .tax-tbl thead')].forEach(th0=>{let y=hh;th0.querySelectorAll('tr').forEach(r=>{r.querySelectorAll('th').forEach(th=>th.style.top=y+'px');y+=r.offsetHeight})})}
+function stick(){const h=document.querySelector('#app>header'),hh=h?h.offsetHeight:0,sd=$('side'),g=$('sgap');document.documentElement.style.setProperty('--hh',hh+'px');if(sd)sd.style.top=(hh+12-(g?g.offsetHeight:0))+'px';[...document.querySelectorAll('#taxHost .tax-tbl thead, #hbgHost .tax-tbl thead, #sarHost .tax-tbl thead')].forEach(th0=>{let y=hh;th0.querySelectorAll('tr').forEach(r=>{r.querySelectorAll('th').forEach(th=>th.style.top=y+'px');y+=r.offsetHeight})})}
 addEventListener('resize',stick);
-function alignSide(){const hl=document.querySelector('header .hlogo'),sd=$('side');if(hl&&sd&&sd.offsetWidth)hl.style.width=sd.offsetWidth+'px';const g=$('sgap'),t=document.querySelector(S.sec==='hbg'?'#hbgHost .hb-top':S.sec==='bhbg'?'#bhHost .hb-top':'#taxHost .tax-top'),b=$('tL');if(!g)return;g.style.height='0px';if(!t||$('kpi').hidden||innerWidth<=820)return stick();const d=t.getBoundingClientRect().top-$('wrap').getBoundingClientRect().top-g.offsetTop;g.style.height=Math.max(0,Math.round(d))+'px';stick()}
+function alignSide(){const hl=document.querySelector('header .hlogo'),sd=$('side');if(hl&&sd&&sd.offsetWidth)hl.style.width=sd.offsetWidth+'px';const g=$('sgap'),t=document.querySelector(S.sec==='hbg'?'#hbgHost .hb-top':S.sec==='sar'?'#sarHost .hb-top':(S.sec==='tm'||S.sec in PH)?'#phHost .hb-top':S.sec==='bhbg'?'#bhHost .hb-top':'#taxHost .tax-top'),b=$('tL');if(!g)return;g.style.height='0px';if(!t||$('kpi').hidden||innerWidth<=820)return stick();const d=t.getBoundingClientRect().top-$('wrap').getBoundingClientRect().top-g.offsetTop;g.style.height=Math.max(0,Math.round(d))+'px';stick()}
 addEventListener('resize',alignSide);
 function wrapBud(){const sh=$('taxSheet'),tb=sh&&sh.querySelector('.tax-tabs');if(!tb||tb.querySelector('.bsel'))return;
   const items=[...tb.querySelectorAll('[data-all],.tax-chk')];if(!items.length)return;
@@ -446,7 +573,7 @@ function wrapBud(){const sh=$('taxSheet'),tb=sh&&sh.querySelector('.tax-tabs');i
   const lab=all&&all.classList.contains('on')?'':on.join(' + ');
   const d=document.createElement('details');d.className='bsel';d.open=bOpen;d.innerHTML=`<summary>Төсвөөр харах ▾${lab?`<small style="display:block;font-weight:500;font-size:12px;opacity:.85">${esc(lab)}</small>`:''}</summary><div class="lst"></div>`;
   items.forEach(x=>d.querySelector('.lst').append(x));tb.prepend(d);
-  const o=document.createElement('select');o.className='osel';o.title='Алба';o.innerHTML=OFFICES.map(([id,n])=>`<option value="${id}"${id===S.office?' selected':''}>Алба: ${esc(n)}</option>`).join('');o.addEventListener('change',()=>{S.office=o.value});tb.prepend(o);d.addEventListener('toggle',()=>{bOpen=d.open});
+  const o=document.createElement('select');o.className='osel';o.title='Алба';o.innerHTML=OFFICES.map(([id,n])=>`<option value="${id}"${id===S.office?' selected':''}>Алба: ${esc(n)}</option>`).join('');o.addEventListener('change',()=>{S.office=o.value});tb.prepend(o);const cy=per()[0],ys=[...new Set([cy,...Object.keys(D.hist||{}).map(k=>+k.slice(0,4)),2024])].sort((a,b)=>b-a),yv=S.yr||cy;const ye=document.createElement('select');ye.className='osel';ye.title='Он';ye.innerHTML=ys.map(y=>`<option value="${y}"${y===yv?' selected':''}>Он: ${y}${y===cy?' (одоо)':''}</option>`).join('');ye.addEventListener('change',()=>{S.yr=+ye.value===cy?0:+ye.value;draw()});o.after(ye);d.addEventListener('toggle',()=>{bOpen=d.open});
 }
 document.addEventListener('click',e=>{if(bOpen&&!e.target.closest('.bsel')){bOpen=false;const d=document.querySelector('.bsel');if(d)d.open=false}});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopImmediatePropagation()},true);
@@ -663,5 +790,114 @@ $('pw').focus();
   }
   pollSt(); setInterval(pollSt, 30000); setInterval(showSt, 1000);
 })();
+</script>
+<div id="prtime"></div>
+<style>/* Бүх хэвлэлт: хөтчийн толгой/хөл (хуудасны нэр, огноо, URL) гарахгүй — @page margin 0; зай нь body-д; хэвлэсэн цаг баруун доор */
+@media screen{#prtime{display:none}}
+@media print{@page{size:A4 landscape;margin:0}#sarHost .sr-ch .lg{font-size:9.5px!important}#sarHost .sr-ch .lg b.pc{font-size:9.5px!important}#sarHost .sr-ch .lg i{width:9px!important;height:9px!important}#sarHost .sr-ch .lg i.ln{width:14px!important;height:0!important;border-top-width:2px!important}body{padding:8mm 9mm!important;box-sizing:border-box}html body>#prtime{display:block!important;visibility:visible!important;position:fixed;right:9mm;bottom:3mm;font:8px Arial;color:#475569}}</style>
+<script>addEventListener('beforeprint',()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');document.getElementById('prtime').textContent=`Хэвлэсэн: ${d.getFullYear()}.${z(d.getMonth()+1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`})</script>
+<style>/* 12-15: том гарчиг, том Линкүүд, бүлгийн цэс идэвхтэй, цасан ширхэг */
+header h1{font-size:30px!important;letter-spacing:1px!important;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.side #tL{font-size:17px!important;min-height:48px!important;padding:10px 12px!important;border-radius:12px!important;font-weight:800!important;background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.14))!important;border:1.5px solid #fff!important;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.side #tL.on{background:#fff!important;color:#123f8c!important;text-shadow:none}
+.side .mg.act>summary.mi{background:#fff!important;color:#123f8c!important;border-color:#fff!important;text-shadow:none}
+.side .mg.act .mi:not(summary).on{background:rgba(255,255,255,.28)!important;color:#fff!important;border-left:4px solid #fff!important;border-radius:6px!important}
+#who{cursor:default}
+#app>header{position:relative;z-index:70!important}#hdrSnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}#app>header>:not(#hdrSnow){position:relative;z-index:1}
+@media screen and (min-width:821px){#app>header{position:sticky}}
+.bsnow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}#app{position:relative;z-index:1}
+.bsnow i{position:absolute;top:-14px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(190,220,255,.8);animation:bfall linear infinite}
+@keyframes bfall{to{transform:translate3d(var(--dx,20px),106vh,0)}}
+@media (prefers-reduced-motion:reduce){.bsnow,#hdrSnow{display:none}}
+.side,.side *,.side .mi,#menu,#menu *,header,header *{font-family:Arial,Helvetica,sans-serif!important}
+#zarlal{display:flex;align-items:center;gap:10px;margin:0 0 12px;background:#fff7e0;border:1px solid #f4c64e;border-radius:10px;padding:7px 12px;overflow:hidden}
+#zarlal .zl-ic{flex:none;font-weight:800;color:#8a5a00;font-size:14.5px}
+#zarlal .zl-win{flex:1;overflow:hidden;min-height:22px}
+#zarlal .zl-run{font-weight:700;color:#5b3b00;font-size:15px;transition:opacity .4s}#zarlal .zl-run.fade{opacity:0}
+#zarlal .zl-n{flex:none;font-size:12px;color:#8a5a00;font-weight:700}
+header .meta{opacity:1!important}header .meta #who,header .meta #out{display:none!important}
+.um{position:relative}#umB{font:700 13.5px Arial!important;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.6)!important;border-radius:9px;padding:6px 12px;cursor:pointer;text-decoration:none!important}#umB:hover{background:rgba(255,255,255,.25)}
+.umL{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:6px;z-index:120;text-align:left}
+.umL button{display:block!important;width:100%!important;text-align:left!important;font:700 14px Arial!important;color:#0b2f5e!important;background:none;border:0!important;border-radius:7px;padding:9px 10px!important;margin:0!important;line-height:1.3!important;cursor:pointer;text-decoration:none!important;box-sizing:border-box}
+.umL button:hover{background:#eef4ff}.umL hr{border:0;border-top:1px solid #e3e8f0;margin:4px 0}.umE{font-size:12px;color:#64748b;padding:6px 10px 8px;border-bottom:1px solid #e3e8f0;margin-bottom:4px;word-break:break-all}
+.umM{font:700 12.5px Arial;color:#b45309;background:#fff7e0;border-radius:7px;padding:6px 10px;margin:4px 0}
+#zlOv{position:fixed;inset:0;background:rgba(10,30,70,.45);z-index:200;display:flex;align-items:center;justify-content:center}
+#zlOv .bx{background:#fff;border-radius:14px;padding:18px 20px;width:min(560px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.3);color:#0b2f5e}
+#zlOv h3{margin:0 0 6px;font-size:18px}#zlOv p{margin:0 0 10px;font-size:13px;color:#64748b}
+#zlOv textarea{width:100%;box-sizing:border-box;min-height:130px;font:15px/1.5 Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
+#zlOv input{width:100%;box-sizing:border-box;font:15px Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:8px 0 0}
+#zlOv .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}#zlOv .act span{flex:1;font-size:13px;font-weight:700}
+#zlOv button{font:700 14px Arial;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff}#zlOv button.pr{background:#1557a0;color:#fff;border-color:#1557a0}
+@media print{#zarlal{display:none!important}}
+.sfoot{text-align:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);padding:14px 20px 18px;line-height:1.7}.sfoot a{color:#fff;text-decoration:underline}.sfoot .off{opacity:.7}
+@media print{.bsnow,#hdrSnow,.sfoot{display:none!important}}
+</style>
+<script>
+(function hdrSnow(){const cv=document.getElementById('hdrSnow');if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const cx=cv.getContext&&cv.getContext('2d');if(!cx)return;let W=0,H=0,dpr=1,fl=[],raf=0,last=0;
+const mk=y=>{const z=Math.random()<.5?0:Math.random()<.65?1:2,cr=z>0&&Math.random()<(z===2?.7:.3);
+return{x:Math.random()*W,y:y??Math.random()*H,z,cr,r:cr?3+z*2+Math.random()*2:.8+z*.7+Math.random()*.9,vy:8+z*12+Math.random()*8,ph:Math.random()*6.28,sw:4+Math.random()*10,a:.35+z*.25+Math.random()*.15,rot:Math.random()*6.28,vr:(Math.random()-.5)*.6}};
+function crystal(x,y,r,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.beginPath();for(let i=0;i<6;i++){cx.moveTo(0,0);cx.lineTo(0,-r);const b=r*.55,l=r*.32;cx.moveTo(0,-b);cx.lineTo(-l*.8,-b-l*.6);cx.moveTo(0,-b);cx.lineTo(l*.8,-b-l*.6);cx.rotate(Math.PI/3)}cx.stroke();cx.restore()}
+function size(){const b=cv.getBoundingClientRect();if(!b.width)return;dpr=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W*H/2600);while(fl.length<n)fl.push(mk());fl.length=Math.min(fl.length,n)}
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;cx.clearRect(0,0,W,H);const wind=Math.sin(t/5000)*10;cx.lineCap='round';
+for(const f of fl){f.y+=f.vy*dt;f.ph+=dt*(.8+f.z*.3);f.rot+=f.vr*dt;const x=f.x+Math.sin(f.ph)*f.sw*.35+wind*(.3+f.z*.35)*(f.y/H);if(f.y>H+10)Object.assign(f,mk(-10));
+cx.shadowColor='rgba(200,225,255,.9)';cx.shadowBlur=2+f.z*3;
+if(f.cr){cx.strokeStyle=`rgba(255,255,255,${f.a})`;cx.lineWidth=.7+f.z*.25;crystal(x,f.y,f.r,f.rot)}
+else{const g=cx.createRadialGradient(x,f.y,0,x,f.y,f.r*1.6);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(.55,`rgba(235,244,255,${f.a*.7})`);g.addColorStop(1,'rgba(235,244,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,f.y,f.r*1.6,0,6.2832);cx.fill()}}
+raf=requestAnimationFrame(frame)}
+addEventListener('resize',size);new ResizeObserver(size).observe(cv);
+document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}});
+size();raf=requestAnimationFrame(frame)})();
+(function bodySnow(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.getElementById('bsnow');if(!box)return;const n=innerWidth<700?16:30;
+for(let i=0;i<n;i++){const f=document.createElement('i'),sz=2+Math.random()*3.5;f.style.cssText=`left:${Math.random()*100}vw;width:${sz}px;height:${sz}px;opacity:${(.3+Math.random()*.45).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*24).toFixed(1)}s`;box.append(f)}})();
+/* Зарлал/Линк засах эрхтэй удирдлага, админуудын ажлын имэйл (жижиг үсгээр). Цэс бүгдэд харагдана, засах нь зөвхөн эдэнд. localhost preview дээр эрхтэй */
+const EDITOR_EMAILS=[];
+/* ---- Зарлал: 5 сек тутам ээлжилнэ; админ сайт дээрээс ✏ дарж засна (Gist zarlal.txt, мөр бүр = нэг зарлал, # = нуух) ---- */
+(function(){const G='464f56676ff99fd3366c78f2f720ef15',GA='https://api.github.com/gists/'+G,RAW='https://gist.githubusercontent.com/LinkToWe/'+G+'/raw/zarlal.txt',FN='zarlal.txt',IT=600000,TK='v2_zl_tok';
+const $=id=>document.getElementById(id);let RAWT='',items=[],idx=0,last=null,timer=0,hover=false;
+const parse=t=>String(t||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#')).slice(0,10).map(x=>x.slice(0,300));
+function show(){const run=$('zlRun');if(!items.length)return;run.classList.add('fade');setTimeout(()=>{run.textContent=items[idx%items.length];$('zlN').textContent=items.length>1?`${idx%items.length+1}/${items.length}`:'';run.classList.remove('fade')},items.length>1?400:0)}
+function setItems(a){items=a;idx=0;$('zarlal').hidden=!a.length;clearInterval(timer);show();if(a.length>1)timer=setInterval(()=>{if(!hover&&!document.hidden){idx++;show()}},5000)}
+$('zarlal').addEventListener('mouseenter',()=>hover=true);$('zarlal').addEventListener('mouseleave',()=>hover=false);
+async function load(){if($('app').hidden)return;try{const r=await fetch(RAW+'?t='+Date.now(),{cache:'no-store'});const t=r.ok?await r.text():'';RAWT=t;const a=parse(t),k=a.join('\n');if(k===last)return;last=k;setItems(a)}catch{}}
+new MutationObserver(load).observe($('app'),{attributes:true,attributeFilter:['hidden']});setInterval(load,5*60*1000);load();
+/* админ: линк засах эрхийн нууц үгээр Gist-ийн шифрлэсэн түлхүүрийг тайлна (old.html-тэй ижил) */
+const fb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(pw){const r=await fetch(GA,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw new Error('Gist уншиж чадсангүй ('+r.status+')');
+const f=(await r.json()).files?.['links_shared.json'];const d=JSON.parse(f?.content||'{}');
+for(const k of (d.keys||[])){if(k.role==='member')continue;try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:fb(k.salt),iterations:IT,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:fb(k.iv)},key,fb(k.ct)))}catch{}}throw new Error('Нууц үг буруу эсвэл админ эрхгүй')}
+function editor(){if($('zlOv'))return;const tok=sessionStorage.getItem(TK);const ov=document.createElement('div');ov.id='zlOv';
+ov.innerHTML=`<div class="bx"><h3>📢 Зарлал засах</h3><p>Мөр бүрт нэг зарлал. # -ээр эхэлсэн мөр харагдахгүй. Бүгдийг арилгавал тууз нуугдана. Нууц болон татвар төлөгчийн мэдээлэл бичихгүй.</p><textarea id="zlTx"></textarea>${tok?'':'<input id="zlPw" type="password" placeholder="Админ нууц үг (линк засдагтай ижил)" autocomplete="current-password">'}<div class="act"><span id="zlMsg"></span><button type="button" id="zlNo">Болих</button><button type="button" class="pr" id="zlOk">Хадгалах</button></div></div>`;
+document.body.append(ov);$('zlTx').value=RAWT.replace(/^# зарлал алга\s*$/m,'').trim();$('zlTx').focus();$('zlNo').onclick=()=>ov.remove();
+$('zlOk').onclick=async()=>{const m=$('zlMsg');m.style.color='#1557a0';$('zlOk').disabled=true;try{let t=sessionStorage.getItem(TK);if(!t){m.textContent='Нууц үг шалгаж байна…';t=await unlock($('zlPw').value);sessionStorage.setItem(TK,t)}
+m.textContent='Хадгалж байна…';const v=$('zlTx').value.replace(/\r/g,'').trim().slice(0,5000),a=parse(v);const body=v?v+'\n':'# зарлал алга\n';
+const r=await fetch(GA,{method:'PATCH',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({files:{[FN]:{content:body}}})});
+if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error('Эрх хүрэхгүй ('+r.status+'), дахин нэвтэрнэ үү')}if(!r.ok)throw new Error('Хадгалахад алдаа ('+r.status+')');
+RAWT=body;last=a.join('\n');setItems(a);m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа';setTimeout(()=>ov.remove(),900)}catch(e){m.style.color='#b91c1c';m.textContent=e.message;$('zlOk').disabled=false}}}
+/* 👤 хэрэглэгчийн цэс: бүгдэд харагдана; засах нь зөвхөн EDITOR_EMAILS (+ админ нууц үг) */
+(async()=>{const meta=document.querySelector('header .meta');if(!meta)return;const loc=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);let email='',name='';
+try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store'});if(r.ok){const j=await r.json();email=String(j.email||'').toLowerCase();name=String(j.name||'').trim()}}catch{}
+const ok=loc||EDITOR_EMAILS.includes(email),sh=name||(email?email.split('@')[0]:'Хэрэглэгч');
+const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зарлал засах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
+meta.append(w);$('umB').textContent='👤 '+sh+' ▾';if(email){$('umB').title=email;w.querySelector('.umE').textContent=email}
+const L=$('umL'),tg=o=>{L.hidden=!o;$('umB').setAttribute('aria-expanded',o);if(!o)$('umM').hidden=true};
+$('umB').addEventListener('click',e=>{e.stopPropagation();tg(L.hidden)});document.addEventListener('click',e=>{if(!w.contains(e.target))tg(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
+L.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='out'){tg(false);return $('out').click()}
+if(!ok){$('umM').hidden=false;return}
+tg(false);if(a==='zl')editor();if(a==='lk')window.open('old.html','_blank','noopener')})})();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.zl-ed2'))editor()});
+})();
+/* ---- Хөл хэсэг: байгууллагын нэрийг ЭНД засна ---- */
+const ORG_NAME='СХДТХ';
+/* Холбоо барих: хаягийг '' дотор бичнэ (жишээ 'https://facebook.com/...', 'tel:+97670000000', 'mailto:x@mta.gov.mn'). Хоосон бол зөвхөн нэр нь саарал харагдана */
+const CONTACTS=[['📞 Утас: 7018-1288','tel:+97670181288'],['Facebook',''],['YouTube','']];
+(function(){const app=document.getElementById('app');if(!app)return;const f=document.createElement('footer');f.className='sfoot';
+const e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const l2=CONTACTS.map(([n,u])=>/^(https:|tel:|mailto:)/i.test(u)?`<a href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`:`<span class="off">${e(n)}</span>`).join(' · ');
+f.innerHTML=`<div>© ${new Date().getFullYear()} ${e(ORG_NAME)} · Дотоод хэрэгцээнд</div><div class="l2">${l2}</div>`;app.append(f)})();
+/* бүлгийн цэс: дэд цэс идэвхтэй бол бүлгийн нэр цагаан */
+(function(){const m=document.getElementById('menu');if(!m)return;const f=()=>m.querySelectorAll('.mg').forEach(g=>g.classList.toggle('act',!!g.querySelector('.mi.on'))),o=new MutationObserver(f);o.observe(m,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});f()})();
 </script>
 </body></html>
