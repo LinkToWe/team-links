@@ -3,11 +3,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <title>Нэгтгэл самбар</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--pn:#fff;--ink:#0b2f5e;--mut:#64748b;--bd:#e3e8f0;--ac:#1557a0;--acs:#e8efff;--up:#15803d;--dn:#b91c1c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='28'%3E%3Ccircle cx='250' cy='300' r='520'/%3E%3Ccircle cx='1100' cy='700' r='620'/%3E%3C/g%3E%3C/svg%3E") center/cover fixed,linear-gradient(135deg,#0f3f99,#1a62cc) fixed #1450b4}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='28'%3E%3Ccircle cx='250' cy='300' r='520'/%3E%3Ccircle cx='1100' cy='700' r='620'/%3E%3C/g%3E%3C/svg%3E") center/cover fixed,linear-gradient(135deg,#0f3f99,#1a62cc) fixed #1450b4}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px;color:#fff}
 header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
@@ -17,9 +16,9 @@ header .lkbtn{margin-left:auto;font:inherit;font-weight:700;border:1px solid rgb
 header .meta{font-size:12px;opacity:.9;text-align:right}
 header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:10px}header .meta button#rf{margin-left:0}
 .wrap{display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:16px;padding:0 20px 20px}
-.wrap.links,.wrap.fold{grid-template-columns:minmax(0,1fr)}.wrap.links #side,.wrap.fold #side{display:none}
+.wrap{grid-template-columns:190px minmax(0,1fr)!important}.side{padding:10px;position:sticky;top:12px;border-radius:16px}.side .mi{width:100%;display:flex;gap:6px;align-items:center}
 .fb{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:var(--ac);border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer}.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ph h2{margin:0}.wrap:not(.fold) #unf{display:none}
-@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 12px 16px}}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)!important;padding:0 12px 16px}}
 .pn{background:var(--pn);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 h2{font-size:15px;margin:0 0 10px;font-weight:700;color:var(--ink)}
 label.l{display:block;font-size:13px;font-weight:600;color:#334155;margin:12px 0 4px}
@@ -76,6 +75,7 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
 .bsel{position:relative;display:inline-block}.bsel summary{list-style:none;cursor:pointer;border:1px solid #c7d2fe;background:#eef2ff;color:#1e3a8a;border-radius:999px;padding:6px 14px;font-weight:700}.bsel summary::-webkit-details-marker{display:none}.bsel[open] summary{background:#163580;color:#fff}.bsel .lst{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:4px;min-width:280px}.bsel .lst .tax-chk,.bsel .lst button{border-radius:8px!important;justify-content:flex-start;width:100%;text-align:left}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+button,input,select,textarea,summary{font-family:inherit}#taxHost .tax-tbl{font-family:Arial,Helvetica,sans-serif}
 </style><style id="taxCss">
   .tax-ov { position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, .55); backdrop-filter: blur(3px); padding: 12px; }
   .tax-win { background: var(--panel, #fff); color: var(--ink, #0f172a); border-radius: 14px; height: 100%; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
@@ -137,7 +137,7 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
   .tax-chart .bars { display: grid; gap: 3px; }
   .tax-chart .bars i { display: block; height: 16px; border-radius: 4px; font: 600 11px Arial; color: #fff; padding-left: 6px; line-height: 16px; white-space: nowrap; }
   .tax-chart .lg { font-size: 12px; color: #475569; } .tax-chart .lg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin: 0 4px 0 12px; }
-  .tax-sheet { font-family: Calibri, Arial, sans-serif; }
+  .tax-sheet { font-family: Arial, Helvetica, sans-serif; }
   .tax-tbl { margin: 0 auto; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; background: #fff; color: #111; }
   .tax-tbl td, .tax-tbl th { display: table-cell !important; }
   .tax-tbl th, .tax-tbl td { border: 1px solid #c6ccd6; padding: 1px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
@@ -195,7 +195,9 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
 @media screen{#taxHost .tax-kpi{gap:6px;margin-bottom:6px;align-items:stretch}#taxHost .tax-kpi>div{padding:4px 10px 5px!important;border-width:1px!important;border-left-width:4px!important;box-shadow:none!important;border-radius:8px;display:flex;flex-direction:column;justify-content:center;min-width:0}#taxHost .tax-kpi span{font-size:12.5px!important;font-weight:600!important;margin:0!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#taxHost .tax-kpi b{font-size:25px!important;line-height:1.1;white-space:nowrap}#taxHost .tax-kpi .main{display:grid!important;grid-template-columns:1fr auto;column-gap:10px;align-items:center}#taxHost .tax-kpi .main span{white-space:normal}#taxHost .tax-kpi .main b{font-size:32px!important}#taxHost .tax-kpi .main .tax-bar{grid-column:1/-1;height:4px;margin-top:2px}#taxHost .tax-kpi .main span small{font-size:11px;margin-top:1px!important}#taxHost .tax-tbl{width:100%!important;font-size:13.5px}#taxHost .tax-tbl td.tax-key{font-size:14px}}
 #taxHost .tax-ov{position:static;inset:auto;background:none;backdrop-filter:none;padding:0;z-index:auto}
 #taxHost .tax-win{height:auto;box-shadow:none;border:1px solid var(--bd);border-radius:12px}
-#taxHost .tax-scroll{overflow:visible}#taxHost [data-chart]{display:none}#taxHost .tax-scroll{padding:10px 12px 14px}#taxHost .tax-tabs{margin-bottom:8px}#taxHost #taxSheet:not([hidden]){display:flex;flex-direction:column}@media screen{#taxHost #taxSheet:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:start}#taxHost #taxSheet>*{grid-column:1/-1}#taxHost #taxSheet>.tax-tabs{grid-column:1;grid-row:1/span 2;margin:0;align-self:stretch;flex-direction:column}#taxHost #taxSheet>.tax-kpi{grid-column:2}#taxHost #taxSheet>.tax-kpi:nth-child(3){grid-row:1}#taxHost #taxSheet>.tax-kpi:nth-child(4){grid-row:2}#taxHost .bsel summary{border-radius:10px;padding:8px 12px;max-width:190px;white-space:normal;line-height:1.3}#taxHost .tax-tbl col:nth-child(2){width:auto!important}#taxHost .tax-note{text-align:left;font-size:12.5px;margin:2px 0 6px}#taxHost .tax-note .tax-when{color:#163580;margin-right:6px}}#taxHost .tax-charts{display:none!important}#taxHost .tax-charts{margin:14px 0 18px}#taxHost .tax-close{display:none}
+#taxHost .tax-scroll{overflow:visible}#taxHost [data-chart]{display:none}#taxHost .tax-scroll{padding:10px 12px 14px}#taxHost .tax-tabs{margin-bottom:8px}#taxHost #taxSheet:not([hidden]){display:flex;flex-direction:column}@media screen{#taxHost #taxSheet:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:start}#taxHost #taxSheet>*{grid-column:1/-1}#taxHost #taxSheet>.tax-tabs{grid-column:1;grid-row:1/span 2;margin:0;align-self:stretch;flex-direction:column}#taxHost #taxSheet>.tax-kpi{grid-column:2}#taxHost #taxSheet>.tax-kpi:nth-child(3){grid-row:1}#taxHost #taxSheet>.tax-kpi:nth-child(4){grid-row:2}#taxHost .bsel summary{border-radius:10px;padding:8px 12px;max-width:190px;white-space:normal;line-height:1.3}#taxHost .tax-tbl col:nth-child(2){width:auto!important}#taxHost .tax-note{display:flex;align-items:baseline;gap:8px;text-align:left;font-size:12.5px;margin:2px 0 4px}#taxHost .tax-note .tax-unit{margin-left:auto;color:#0f172a;font-size:13px}#taxHost .tax-note .tax-when{color:#163580;margin-right:6px}}#taxHost .tax-charts{display:none!important}#taxHost .tax-charts{margin:14px 0 18px}#taxHost .tax-close{display:none}
+@media print{#taxHost #taxSheet>.tax-kpi{gap:3px!important;margin:0 0 3px!important;grid-template-columns:1.3fr repeat(4,1fr)!important}#taxHost #taxSheet>.tax-kpi>div{padding:2px 6px!important;border-width:1px!important;border-left-width:3px!important;border-radius:4px!important;display:flex!important;align-items:baseline;gap:4px;flex-wrap:nowrap;min-height:0!important;box-shadow:none!important}#taxHost #taxSheet>.tax-kpi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}#taxHost #taxSheet>.tax-kpi b{flex:none;white-space:nowrap}#taxHost #taxSheet>.tax-kpi span{font-size:7.5px!important;margin:0!important;font-weight:600!important;line-height:1.2!important;display:inline!important}#taxHost #taxSheet>.tax-kpi b{font-size:11px!important;line-height:1.2!important}#taxHost #taxSheet>.tax-kpi .main b{font-size:13px!important}#taxHost #taxSheet>.tax-kpi .tax-bar{display:none!important}#taxHost #taxSheet>.tax-kpi .main span small{display:inline!important;font-size:7.5px!important;margin:0 0 0 4px!important}}
+@media print{#taxHost #taxSheet>.tax-note{display:flex!important;justify-content:flex-end;margin:0 0 2px!important;font:700 9px Arial!important;color:#000!important}#taxHost .tax-note .tax-when,#taxHost .tax-note .tax-lgd{display:none!important}}
 @media print{html,body{background:#fff!important;min-height:0!important}body>#app,#app .wrap,#kpi,#taxHost,#taxHost .tax-ov,#taxHost .tax-win,#taxHost .tax-scroll{margin:0!important;padding:0!important;box-shadow:none!important}body>#app{display:block!important}#app>header,#side,#kpi>.ph,#tiles,#lock,#tip{display:none!important}#app .wrap{display:block!important;padding:0!important}#kpi{box-shadow:none!important;padding:0!important;border-radius:0!important;background:none!important}body{background:#fff!important}#taxHost{margin:0!important}#taxHost .tax-charts{display:none!important}#taxHost .tax-win{border:0!important}}
 </style>
 </head><body>
@@ -203,9 +205,9 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
 <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
 <div id="app" hidden>
 <header><h1>Нэгтгэл самбар</h1>
-<nav class="tabs" role="tablist"><span id="menu" style="display:contents"></span><button id="tK" hidden></button></nav><button id="tL" class="lkbtn" type="button">🔗 Линкүүд</button>
+<nav class="tabs" role="tablist" hidden><button id="tK" hidden></button></nav><button id="tL" class="lkbtn" type="button">🔗 Линкүүд</button>
 <div class="meta"><span id="st"></span><span id="per"></span><button id="rf" type="button" title="Хамгийн сүүлийн өгөгдлийг дахин ачаална">⟳ Дахин ачаалах</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
-<div class="wrap" id="wrap">
+<div class="wrap" id="wrap"><aside class="pn side" id="side"><nav class="menu" id="menu" aria-label="Цэс"></nav></aside>
 
 <main class="pn" id="kpi"><div class="ph" hidden><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div id="taxHost"></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
 <main class="pn" id="lnk" hidden><div class="lhead"><input id="q" placeholder="Линк хайх…" aria-label="Линк хайх"><span class="note" id="lc" style="margin:0"></span></div><div id="ll"></div></main>
@@ -340,8 +342,8 @@ let bOpen=false;
 function wrapBud(){const sh=$('taxSheet'),tb=sh&&sh.querySelector('.tax-tabs');if(!tb||tb.querySelector('.bsel'))return;
   const items=[...tb.querySelectorAll('[data-all],.tax-chk')];if(!items.length)return;
   const all=tb.querySelector('[data-all]'),on=[...tb.querySelectorAll('.tax-chk input')].filter(i=>i.checked).map(i=>i.dataset.pick);
-  const lab=all&&all.classList.contains('on')?'Бүх төсөв (НИЙТ)':on.join(' + ')||'Төсөв';
-  const d=document.createElement('details');d.className='bsel';d.open=bOpen;d.innerHTML=`<summary>Төсөв: ${esc(lab)} ▾</summary><div class="lst"></div>`;
+  const lab=all&&all.classList.contains('on')?'':on.join(' + ');
+  const d=document.createElement('details');d.className='bsel';d.open=bOpen;d.innerHTML=`<summary>Төсвөөр харах ▾${lab?`<small style="display:block;font-weight:500;font-size:12px;opacity:.85">${esc(lab)}</small>`:''}</summary><div class="lst"></div>`;
   items.forEach(x=>d.querySelector('.lst').append(x));tb.prepend(d);d.addEventListener('toggle',()=>{bOpen=d.open});
 }
 document.addEventListener('click',e=>{if(bOpen&&!e.target.closest('.bsel')){bOpen=false;const d=document.querySelector('.bsel');if(d)d.open=false}});
@@ -462,10 +464,10 @@ $('pw').focus();
     let h = `<div class="tax-tabs"><button type="button" data-all class="${all ? 'on' : ''}">Бүгд (НИЙТ)<em>${d.total.ytd_pct == null ? '' : d.total.ytd_pct.toFixed(1) + '%'}</em></button>
         ${d.budgets.map(chip).join('')}<span style="flex:1"></span>
         <button type="button" data-chart class="${chart ? 'on' : ''}">${chart ? '📋 Хүснэгт' : '📈 График'}</button></div>
-      <div class="tax-ptitle" style="display:none">📊 ${ttl}${all ? '' : ' — ' + esc(t.name)}<br><small style="font-weight:400">${sub}</small></div>
+      <div class="tax-ptitle" style="display:none">${ttl}${all ? '' : ' — ' + esc(t.name)}<br><small style="font-weight:400">${esc(d.period)}</small></div>
       ${kpi(`${who} биелэлт (өссөн дүнгээр)`, t.ytd_pct, ['Жилийн төлөвлөгөө', t.plan_year], ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Давалт (+) / тасралт (−)', t.ytd_diff], '')}
       ${kpi(`${mon} сарын биелэлт${t.m_exp_pct == null ? '' : `<small title="Хүлээгдэж буй гүйцэтгэл (ХБГ): өмнөх саруудын өссөн гүйцэтгэл × өнгөрсөн оны энэ сарын харьцаа" style="display:block;font-weight:600;margin-top:2px">Хүлээгдэж буй: ~${t.m_exp_pct.toFixed(1)}% (${big(t.m_exp)})</small>`}`, t.m_pct, ['Сарын төлөвлөгөө', t.m_plan], ['Сарын гүйцэтгэл', t.m_act], ['Сард үлдсэн (төлөвлөгөөнд хүрэх)', Math.max(t.m_plan - t.m_act, 0)], ['Сарын давалт / тасралт', t.m_diff], 'tax-kpim')}<!--kpiend-->
-      <div class="tax-note"><b class="tax-when">🕒 ${esc(d.period)} · ${esc(d.unit)}</b> Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></div>`;
+      <div class="tax-note"><b class="tax-when">🕒 ${esc(d.period)}</b><span class="tax-lgd">Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></span><b class="tax-unit">${esc(d.unit)}</b></div>`;
     {
       const items = bs.concat(bs.length > 1 ? [t] : []);
       const bars = (k1, k2, kp) => { const mx = Math.max(...items.map(x => Math.max(x[k1], x[k2]))) || 1;
