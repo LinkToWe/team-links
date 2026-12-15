@@ -297,18 +297,19 @@ async function loadLinks(){
 }
 function icon(l){
   let h='';try{h=new URL(l.url).hostname}catch{}
-  const src=/^https:\/\//i.test(l.logo||'')?l.logo:(h?'https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(h):'');
+  const lg=String(l.logo||'').trim(),src=(/^https:\/\//i.test(lg)||(/^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(lg)&&lg.length<60000))?lg:(h?'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(h):'');
   const col=['#1557a0','#15803d','#c2410c','#7e22ce','#0e7490','#b91c1c'][[...(l.name||h)].reduce((s,c)=>s+c.charCodeAt(0),0)%6];
   const letter=esc((l.name||h||'?').trim().charAt(0).toUpperCase());
   return src?`<span class="ic"><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${letter}" data-c="${col}"></span>`:`<span class="ic" style="background:${col}">${letter}</span>`;
 }
+const lname=l=>{const n=String(l.name||'').trim();if(n)return n;try{return new URL(l.url).hostname.replace(/^www\./,'')}catch{return l.url}};
 function links(){
   if(!LINKS)return;const q=$('q').value.trim().toLowerCase();
   const m=l=>!q||(l.name+' '+(l.note||'')+' '+l.url).toLowerCase().includes(q);
   let n=0;const html=CATS.map(([id,nm])=>{const f=LINKS.filter(l=>(CATS.some(c=>c[0]===l.cat)?l.cat:'oth')===id&&m(l));n+=f.length;
     return f.length?`<div class="cat">${esc(nm)}</div><div class="lg2">${f.map(l=>l.enc
-      ?`<a class="lk" href="index.html" title="${esc(l.name)} — нууцлагдсан линк (хуучин хуудаснаас нээнэ)">${icon(l)}<span>🔒 ${esc(l.name)}</span></a>`
-      :`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.name+(l.note?' — '+l.note:''))}">${icon(l)}<span>${esc(l.name)}</span></a>`).join('')}</div>`:''}).join('');
+      ?`<a class="lk" href="index.html" title="${esc(l.name)} — нууцлагдсан линк (хуучин хуудаснаас нээнэ)">${icon(l)}<span class="lt"><b>🔒 ${esc(lname(l))}</b><small>нууцлагдсан линк</small></span></a>`
+      :`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.name+(l.note?' — '+l.note:''))}">${icon(l)}<span class="lt"><b>${esc(lname(l))}</b>${l.note?`<small>${esc(l.note)}</small>`:''}</span></a>`).join('')}</div>`:''}).join('');
   $('ll').innerHTML=html||'<div class="empty">Олдсонгүй</div>';$('lc').textContent=n+' линк';
   $('ll').querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{const s=i.parentNode;s.style.background=i.dataset.c;s.textContent=i.dataset.l},{once:true}));
 }
@@ -469,15 +470,53 @@ function pastD(y){const k=m=>`${y}-${String(m).padStart(2,'0')}`,H=D.hist||{},de
     rows.push(mk(dec[b],nov[b],{cat:b,type:b+' нийт',total_row:true,bold:true,fill:null,h:null}));budgets.push(mk(dec[b],nov[b],{name:b}))}
   const t={name:'НИЙТ'};['plan_year','m_plan','m_act','ytd_plan','ytd_act'].forEach(q=>t[q]=budgets.reduce((s,b)=>s+b[q],0));
   return Object.assign({},D,{rows,budgets,total:fin(t),period:`${y}.12.31`,stamp:String(y)})}
+/* ---- ЖИШЭЭ загвар: мэдээ ороогүй хэсгүүдэд зохиомол тоогоор (бодит өгөгдөл орохоор солино) ---- */
+const DEMO={
+ bur:{t:'Татвар төлөгчийн бүртгэл',u:'тоо',k:[['48,250','Нийт бүртгэлтэй татвар төлөгч','1–11 сар'],['3,120','Шинээр бүртгэсэн','Төлөв 3,000'],['86.4%','Идэвхтэй татвар төлөгч','Өмнөх сараас +0.6 пункт'],['410','Татан буугдсан','Өмнөх оны мөн үед 455']],
+  g:['Идэвхтэй татвар төлөгчийн хувь',86.4,90],d:['Бүртгэлийн бүтэц',[['Иргэн',62],['ХХК',24],['ТББ',4],['Төрийн байгууллага',3],['ХЗХ',2],['Бусад',5]],'48.3К','татвар төлөгч'],
+  b:['Мэдээлэл бүрэн байдал, %',[['Хаяг',96.2],['Холбоо барих',91.5],['Үйл ажиллагааны чиглэл',88.4],['Банкны данс',93.1],['Эзэмшигч',97.8],['Ажилтны тоо',84.0]],95],m:['Сар бүрийн шинэ бүртгэл',[260,240,300,290,310,280,270,295,300,285,290],[245,228,312,301,298,265,281,302,318,270,300]]},
+ tai:{t:'Тайлагнал',u:'тайлан',k:[['52,400','Ирүүлэх ёстой тайлан','1–11 сар'],['49,860','Ирүүлсэн тайлан','95.2% нь хугацаандаа'],['95.2%','Хугацаандаа ирүүлэлт','Өмнөх сараас +0.4 пункт'],['2,540','Хоцорсон / ирүүлээгүй','Өмнөх оны мөн үед 2,910']],
+  g:['Хугацаандаа ирүүлэлт',95.2,98],d:['Тайлангийн бүтэц',[['ААНОАТ',22],['ХХОАТ',30],['НӨАТ',18],['НДШ',15],['Үл хөдлөх',6],['Бусад',9]],'49.9К','тайлан'],
+  b:['Төрлөөр хугацаандаа ирүүлэлт, %',[['ААНОАТ',97.1],['ХХОАТ',96.4],['НӨАТ',94.8],['НДШ',93.2],['Үл хөдлөх',89.5],['Бусад',91.0]],98],m:['Сар бүрийн тайлан ирүүлэлт',[3200,9800,3300,4100,3250,3300,9900,3200,3350,4050,3300],[3050,9400,3180,3900,3120,3150,9500,3080,3220,3880,3190]]},
+ ham:{t:'Татварын хамрагдалт',u:'тоо',k:[['12,800','Хамрагдах ёстой','1–11 сар'],['11,650','Хамрагдсан','Өссөн төлөв 11,900'],['91.0%','Хамрагдалт','Өмнөх сараас +1.1 пункт'],['640','Шинээр хамруулсан','Зорилт 700']],
+  g:['Хамрагдалтын хувь',91.0,95],d:['Салбарын бүтэц',[['Худалдаа',34],['Үйлчилгээ',27],['Барилга',11],['Үйлдвэрлэл',9],['Тээвэр',8],['Бусад',11]],'11.7К','хамрагдсан'],
+  b:['Салбараар хамрагдалт, %',[['Худалдаа',93.4],['Үйлчилгээ',90.2],['Барилга',86.7],['Үйлдвэрлэл',92.5],['Тээвэр',88.1],['Бусад',89.9]],95],m:['Сар бүр шинээр хамруулсан',[60,55,65,60,70,65,60,65,70,65,65],[52,58,61,66,72,59,55,68,74,62,63]]},
+ or:{t:'Өр барагдуулалт',u:'сая ₮',k:[['18,450.2','Өрийн үлдэгдэл (оны эхэнд)','сая ₮'],['6,210.5','Барагдуулсан','Төлөв 7,000.0 сая ₮'],['33.7%','Барагдуулалт','Өмнөх сараас +2.3 пункт'],['2,870','Өртэй татвар төлөгч','Өмнөх оны мөн үед 3,140']],
+  g:['Өр барагдуулалтын хувь',33.7,40],d:['Өрийн бүтэц',[['ААНОАТ',31],['НӨАТ',27],['ХХОАТ',18],['Үл хөдлөх',9],['Торгууль, алданги',10],['Бусад',5]],'18.5',"тэрбум ₮"],
+  b:['Төрлөөр барагдуулалт, %',[['ААНОАТ',36.2],['НӨАТ',31.8],['ХХОАТ',41.5],['Үл хөдлөх',28.4],['Торгууль, алданги',22.9],['Бусад',35.0]],40],m:['Сар бүрийн барагдуулалт (сая ₮)',[600,620,650,640,660,630,610,650,680,620,640],[540,580,610,655,590,560,575,640,700,590,610]]},
+ bus:{t:'Төлөлтийн бусад үзүүлэлт',u:'тоо',k:[['97.1%','Цахим төлөлтийн хувь','Өмнөх сараас +0.3 пункт'],['182,400','Төлбөрийн гүйлгээ','1–11 сар'],['88.3%','Хугацаандаа төлөлт','Зорилт 90%'],['1,240','Буцаан олголтын хүсэлт','Шийдвэрлэсэн 1,105']],
+  g:['Хугацаандаа төлөлт',88.3,90],d:['Төлбөрийн сувгийн бүтэц',[['Интернэт банк',58],['Апп',29],['Банкны салбар',8],['Бусад',5]],'182К','гүйлгээ'],
+  b:['Төрлөөр хугацаандаа төлөлт, %',[['ААНОАТ',91.2],['ХХОАТ',93.5],['НӨАТ',86.4],['НДШ',89.8],['Үл хөдлөх',82.1],['Бусад',87.6]],90],m:['Сар бүрийн гүйлгээ (мянга)',[15,16,17,16,17,16,16,17,18,17,17],[14.2,15.8,17.4,16.1,16.6,15.4,15.9,17.2,18.3,16.8,17.1]]}};
+const DCOL=['#123f8c','#3b6fd8','#8fb1ee','#16917b','#e08a2c','#c94b6d','#7c5cc4','#9aa5b1'];
+function demo(sec){const c=DEMO[sec];if(!c)return '';const f1=v=>v.toLocaleString('en-US',{maximumFractionDigits:1});
+ const kp=c.k.map(([v,n,s])=>`<div class="dm-k"><b>${v}</b><span>${esc(n)}</span><i>${esc(s)}</i></div>`).join('');
+ // хагас дугуй
+ const [gn,gv,gt]=c.g,ang=p=>Math.PI*(1-Math.min(120,Math.max(0,p))/120),pt=(p,r)=>[110+r*Math.cos(ang(p)),110-r*Math.sin(ang(p))];
+ const arc=(p,r)=>{const[a,b]=pt(0,r),[x,y]=pt(p,r);return `M${a.toFixed(1)},${b.toFixed(1)} A${r},${r} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`};
+ const [t1,t2]=[pt(gt,62),pt(gt,96)];
+ const gauge=`<svg viewBox="0 0 220 135"><path d="${arc(120,80)}" stroke="#e8edf5" stroke-width="30" fill="none"/><path d="${arc(gv,80)}" stroke="${gv>=gt?'#123f8c':'#e08a2c'}" stroke-width="30" fill="none"/><line x1="${t1[0]}" y1="${t1[1]}" x2="${t2[0]}" y2="${t2[1]}" stroke="#e08a2c" stroke-width="3"/><text x="110" y="104" text-anchor="middle" font-size="30" font-weight="800" fill="#0b2f5e">${f1(gv)}%</text><text x="22" y="130" font-size="10" fill="#64748b">0%</text><text x="198" y="130" text-anchor="end" font-size="10" fill="#64748b">120%</text></svg><div class="dm-sub">┃ Зорилт ${gt}%</div>`;
+ // donut
+ let a0=-Math.PI/2;const tot=c.d[1].reduce((s,x)=>s+x[1],0);const seg=c.d[1].map(([n,v],i)=>{const a1=a0+v/tot*2*Math.PI,l=a1-a0>Math.PI?1:0,p=(a,r)=>`${(80+r*Math.cos(a)).toFixed(1)},${(80+r*Math.sin(a)).toFixed(1)}`;const d=`M${p(a0,70)} A70,70 0 ${l} 1 ${p(a1,70)} L${p(a1,44)} A44,44 0 ${l} 0 ${p(a0,44)}Z`;a0=a1;return `<path d="${d}" fill="${DCOL[i%8]}" stroke="#fff" stroke-width="1.5"/>`}).join('');
+ const donut=`<div class="dm-dn"><svg viewBox="0 0 160 160"><g>${seg}</g><text x="80" y="82" text-anchor="middle" font-size="20" font-weight="800" fill="#0b2f5e">${esc(c.d[2])}</text><text x="80" y="98" text-anchor="middle" font-size="9.5" fill="#64748b">${esc(c.d[3])}</text></svg><ul>${c.d[1].map(([n,v],i)=>`<li><i style="background:${DCOL[i%8]}"></i>${esc(n)}<b>${v}%</b></li>`).join('')}</ul></div>`;
+ // хэвтээ баганууд
+ const bt=c.b[2],bars=`<div class="dm-hb">${c.b[1].map(([n,v])=>`<div class="r"><span>${esc(n)}</span><div class="tr"><i style="width:${Math.min(100,v/120*100)}%;background:${v>=bt?'#123f8c':'#e08a2c'}"></i><em style="left:${bt/120*100}%"></em></div><b style="color:${v>=bt?'#15803d':'#c2410c'}">${f1(v)}%</b></div>`).join('')}</div><div class="dm-sub">┃ Зорилт ${bt}%</div>`;
+ // сар бүрийн
+ const [mn,P,A]=c.m,mx=Math.max(...P,...A)*1.15,W=1000,Hh=230,bw=W/11,y=v=>Hh-24-(v/mx)*(Hh-50),pr=A.map((a,i)=>a/P[i]*100),py=p=>18+(130-Math.min(130,Math.max(70,p)))/60*90;
+ const mb=P.map((p,i)=>{const x=i*bw+bw/2;return `<rect x="${x-20}" y="${y(p)}" width="18" height="${Hh-24-y(p)}" fill="#bccbea"/><rect x="${x+2}" y="${y(A[i])}" width="18" height="${Hh-24-y(A[i])}" fill="${pr[i]>=100?'#123f8c':'#e08a2c'}"/><text x="${x}" y="${Hh-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2f5e">${i+1} сар</text>`}).join('');
+ const ln=pr.map((p,i)=>`${(i*bw+bw/2).toFixed(1)},${py(p).toFixed(1)}`).join(' ');
+ const mon=`<svg viewBox="0 0 ${W} ${Hh}">${mb}<polyline points="${ln}" fill="none" stroke="#e08a2c" stroke-width="2.5"/>${pr.map((p,i)=>`<text x="${i*bw+bw/2}" y="${py(p)-7}" text-anchor="middle" font-size="11" font-weight="700" fill="${p>=100?'#15803d':'#c2410c'}">${f1(p)}%</text>`).join('')}</svg>`;
+ return `<div class="dm-note">🧪 ЖИШЭЭ загвар — зохиомол тоо. Бодит мэдээ орохоор солигдоно.</div><div class="dm-kg">${kp}</div>
+ <div class="dm-3"><div class="dm-p dm-g"><h4>${esc(gn)}</h4>${gauge}</div><div class="dm-p"><h4>${esc(c.d[0])}</h4>${donut}</div><div class="dm-p"><h4>${esc(c.b[0])}</h4>${bars}</div></div>
+ <div class="dm-p"><h4>${esc(mn)}<span class="dm-lg"><i style="background:#bccbea"></i>Төлөвлөгөө <i style="background:#123f8c"></i>Гүйцэтгэл <i class="ln"></i>Биелэлт %</span></h4>${mon}</div>`}
 /* ---- Товч мэдээ (бүх хэсгийн гол үзүүлэлт нэг дор) + мэдээ ороогүй хэсгүүд ---- */
 function phg(){const H=$('phHost');if(!D){H.innerHTML='';return}
   const top=`<div class="hb-top"><h3>${esc(window.__secTitle||'')}</h3></div>`;
-  if(S.sec!=='tm'){H.innerHTML=top+`<div class="ph-empty"><b>🛠 Мэдээ удахгүй нэмэгдэнэ</b><span>${esc(PH[S.sec]||'')}</span></div>`;return setTimeout(alignSide)}
+  if(S.sec!=='tm'){H.innerHTML=top+(DEMO[S.sec]?demo(S.sec):`<div class="ph-empty"><b>🛠 Мэдээ удахгүй нэмэгдэнэ</b><span>${esc(PH[S.sec]||'')}</span></div>`);return setTimeout(alignSide)}
   const{t}=cur(),[cy,mon]=per(),yp=pp(t.ytd_act,t.ytd_plan),mp=pp(t.m_act,t.m_plan),ep=t.m_exp==null?null:pp(t.m_exp,t.m_plan),pyY=histYtd(cy-1,mon,D.budgets||[]),g=pyY&&pyY[1]?(t.ytd_act/pyY[1]*100-100):null;
   const c=(sec,n,v,sub,col)=>`<button type="button" class="tm-c" data-go="${sec}" style="border-left-color:${col||'#1565c0'}"><span>${n}</span><b style="color:${col||'#0b2f5e'}">${v}</b><i>${sub}</i></button>`;
   const og=c('tol','Орлогын биелэлт (өссөн)',pctTxt(yp),`${nf(t.ytd_act)} / ${nf(t.ytd_plan)} мянган ₮`,colr(yp))+c('tol',`${mon} сарын биелэлт`,pctTxt(mp),`${nf(t.m_act)} / ${nf(t.m_plan)} мянган ₮`,colr(mp))+
     c('hbg',`ХБГ (${mon} сар)`,pctTxt(ep),t.m_exp==null?'түүх алга':`${nf(t.m_exp)} мянган ₮ хүлээгдэж буй`,colr(ep))+c('sar',`Өсөлт (${cy-1} оны мөн үеэс)`,g==null?'—':(g>0?'+':'')+nf(g)+'%','өссөн гүйцэтгэлээр',g==null?'':g>=0?'#15803d':'#b91c1c');
-  const rest=Object.keys(PH).map(k=>`<button type="button" class="tm-c na" data-go="${k}"><span>${esc(secName(k)[0])}</span><b>—</b><i>мэдээ удахгүй</i></button>`).join('');
+  const rest=Object.keys(PH).map(k=>`<button type="button" class="tm-c na" data-go="${k}"><span>${esc(secName(k)[0])}</span><b>—</b><i>жишээ загвар</i></button>`).join('');
   H.innerHTML=top+`<div class="tm-h">📊 Орлогын гүйцэтгэл <small>🕒 ${esc(D.period||'')}</small></div><div class="tm-g">${og}</div><div class="tm-h">Бусад хэсэг</div><div class="tm-g">${rest}</div>`;setTimeout(alignSide)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#phHost [data-go]');if(b){S.sec=b.dataset.go;tab('k');draw()}});
 /* ---- ХБГ тооцоолуур: оруулсан утга зөвхөн энэ хөтчид (localStorage) хадгалагдана, хаашаа ч илгээгдэхгүй ---- */
@@ -833,6 +872,34 @@ header .meta{opacity:1!important}header .meta #who,header .meta #out{display:non
 #zlOv input{width:100%;box-sizing:border-box;font:15px Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:8px 0 0}
 #zlOv .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}#zlOv .act span{flex:1;font-size:13px;font-weight:700}
 #zlOv button{font:700 14px Arial;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff}#zlOv button.pr{background:#1557a0;color:#fff;border-color:#1557a0}
+/* Линк: хуучин хуудас шиг том карт (зүүн талд том дүрс, нэр бүтэн, тайлбар) */
+#ll .cat{font-size:15px!important;font-weight:800!important;color:#0b2f5e!important;margin:18px 0 8px!important}
+#ll .lg2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:10px!important}
+#ll .lk{flex-direction:row!important;align-items:stretch!important;text-align:left!important;gap:0!important;padding:0!important;min-height:84px;background:#fff;border:1px solid var(--bd)!important;border-radius:12px!important;box-shadow:0 1px 3px rgba(15,40,80,.08);overflow:hidden;transition:transform .14s,box-shadow .14s}
+#ll .lk:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,40,80,.15);border-color:var(--ac)!important;background:#f7fbff}
+#ll .lk .ic{width:84px!important;height:auto!important;min-height:84px;border-radius:0!important;box-shadow:none!important;border-right:1px solid var(--bd);font-size:28px!important}
+#ll .lk .ic img{width:50px!important;height:50px!important}
+#ll .lk .lt{display:flex!important;flex-direction:column;justify-content:center;gap:3px;padding:8px 12px!important;min-width:0;white-space:normal!important;overflow:visible!important;max-width:none!important}
+#ll .lk .lt b{font-size:16.5px;line-height:1.2;color:#0b2f5e;word-break:break-word}
+#ll .lk .lt small{font-size:12.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ЖИШЭЭ хяналтын самбар */
+.dm-note{font:700 13px Arial;color:#8a5a00;background:#fff7e0;border:1px solid #f4c64e;border-radius:8px;padding:6px 12px;margin:10px 0 12px;display:inline-block}
+.dm-kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.dm-k{background:#fff;border:1px solid var(--bd);border-top:4px solid #123f8c;border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.dm-k b{font-size:30px;color:#0b2f5e;line-height:1.1}.dm-k span{font-weight:700;color:#0b2f5e;font-size:14px}.dm-k i{font-style:normal;color:#15803d;font-size:12.5px;font-weight:600}
+.dm-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.dm-p{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px}.dm-p h4{margin:0 0 8px;font-size:15px;color:#0b2f5e;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dm-p svg{width:100%;height:auto;display:block;font-family:Arial}.dm-g svg{max-width:300px;margin:6px auto 0}.dm-sub{text-align:center;font-size:12px;color:#c2410c;font-weight:700;margin-top:4px}
+.dm-dn{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}.dm-dn ul{list-style:none;margin:0;padding:0;font-size:13px}.dm-dn li{display:flex;align-items:center;gap:6px;padding:2px 0}.dm-dn li i{width:11px;height:11px;border-radius:2px;flex:none}.dm-dn li b{margin-left:auto}
+.dm-hb .r{display:grid;grid-template-columns:120px 1fr 54px;gap:8px;align-items:center;font-size:13px;padding:3px 0}.dm-hb .r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dm-hb .tr{position:relative;height:14px;background:#eef2f8;border-radius:3px}.dm-hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}.dm-hb .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#e08a2c}.dm-hb .r b{text-align:right}
+.dm-lg{font-size:12.5px;font-weight:600;color:#475569;display:flex;align-items:center;gap:6px}.dm-lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-left:8px}.dm-lg i.ln{height:3px;background:#e08a2c}
+@media(max-width:1100px){.dm-3{grid-template-columns:1fr}.dm-kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Линк карт v2: том лого, гоё хүрээ, тод жижиг бичиг */
+#ll .lk{min-height:92px!important;border:1.5px solid #c9d8f0!important;border-radius:14px!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#9cc0f5,#dbe7fb 45%,#f4c64e) border-box!important;border-color:transparent!important;box-shadow:0 2px 8px rgba(15,40,80,.10)}
+#ll .lk:hover{background:linear-gradient(#f7fbff,#f7fbff) padding-box,linear-gradient(135deg,#1557a0,#4f8de8 50%,#e0a82c) border-box!important;box-shadow:0 8px 20px rgba(15,40,80,.18)}
+#ll .lk .ic{width:92px!important;min-height:92px!important;background:#f6f9fe!important;border-right:1px solid #dbe5f4!important}
+#ll .lk .ic img{width:72px!important;height:72px!important;border-radius:10px}
+#ll .lk .lt small{font-size:13px!important;font-weight:600!important;color:#475569!important}
 @media print{#zarlal{display:none!important}}
 .sfoot{text-align:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);padding:14px 20px 18px;line-height:1.7}.sfoot a{color:#fff;text-decoration:underline}.sfoot .off{opacity:.7}
 @media print{.bsnow,#hdrSnow,.sfoot{display:none!important}}
@@ -883,7 +950,7 @@ RAWT=body;last=a.join('\n');setItems(a);m.style.color='#15803d';m.textContent='�
 (async()=>{const meta=document.querySelector('header .meta');if(!meta)return;const loc=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);let email='',name='';
 try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store'});if(r.ok){const j=await r.json();email=String(j.email||'').toLowerCase();name=String(j.name||'').trim()}}catch{}
 const ok=loc||EDITOR_EMAILS.includes(email),sh=name||(email?email.split('@')[0]:'Хэрэглэгч');
-const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зарлал засах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
+const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зарлал засах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк нэмэх/засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
 meta.append(w);$('umB').textContent='👤 '+sh+' ▾';if(email){$('umB').title=email;w.querySelector('.umE').textContent=email}
 const L=$('umL'),tg=o=>{L.hidden=!o;$('umB').setAttribute('aria-expanded',o);if(!o)$('umM').hidden=true};
 $('umB').addEventListener('click',e=>{e.stopPropagation();tg(L.hidden)});document.addEventListener('click',e=>{if(!w.contains(e.target))tg(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
