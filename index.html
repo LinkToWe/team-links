@@ -612,6 +612,17 @@
   .tax-tabs button { border: 1px solid #c7d2fe; background: #eef2ff; color: #1e3a8a; border-radius: 999px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
   .tax-tabs button.on { background: #163580; color: #fff; border-color: #163580; }
   .tax-tabs button em { font-style: normal; opacity: .75; margin-left: 6px; font-weight: 500; }
+  .tax-chk { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #c7d2fe; background: #fff; color: #1e3a8a; border-radius: 999px; padding: 5px 12px; font-weight: 600; cursor: pointer; user-select: none; }
+  .tax-chk.on { background: #eef2ff; border-color: #6366f1; } .tax-chk input { margin: 0; accent-color: #163580; }
+  .tax-chk em { font-style: normal; font-weight: 500; }
+  .tax-kpim > div { border-width: 1px !important; box-shadow: none !important; padding: 8px 12px !important; }
+  .tax-kpim b { font-size: 22px !important; } .tax-kpim .main { background: linear-gradient(135deg, #0f766e, #0d9488) !important; } .tax-kpim span { font-size: 13px !important; }
+  .tax-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 6px; }
+  .tax-charts .tax-chart { align-content: start; margin-top: 0; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; gap: 8px; }
+  .tax-charts h5 { margin: 0 0 2px; font-size: 14px; }
+  .tax-charts .r { grid-template-columns: 170px 1fr 64px; font-size: 12.5px; } .tax-charts .r b { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tax-charts .r .pct { font-size: 13px; }
+  @media (max-width: 900px) { .tax-charts { grid-template-columns: 1fr; } }
   .tax-note { font-size: 12px; color: var(--mute, #64748b); margin: 0 0 8px; text-align: center; }
   .tax-p2 { display: none; }
   .tax-chart { margin-top: 18px; display: grid; gap: 14px; }
@@ -2400,7 +2411,7 @@
   const df = v => v == null ? '' : `<span class="${v < 0 ? 'tax-r' : 'tax-g'}">${f1(v)}</span>`;
   const bar = p => `<div class="tax-bar"><i style="width:${Math.min(p || 0, 100)}%;background:${col(p)}"></i></div>`;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let cache = null, sel = null;
+  let cache = null;
   // Ачаалах явц (ойролцоо %): татах 0–40%, нууц үгээр түлхүүр гаргах 40–90% (хугацаагаар тооцно), тайлах 90–100%
   const prog = (p, msg = 'Ачаалж байна…') => { p = Math.round(p);
     $t('taxErr').innerHTML = `<span style="color:inherit;opacity:.85">${msg} ${p}%</span><div class="tax-bar"><i style="width:${p}%;background:#1565c0;transition:width .15s"></i></div>`; };
@@ -2430,46 +2441,70 @@
       return d;
     } finally { clearInterval(tm); }
   }
+  // Төсөв сонголт (check): хоосон Set = бүгд. Үзүүлэлтийг сонгосон төсвүүдийн НИЙЛБЭРЭЭС тооцно.
+  let pick = new Set(), chart = false;
+  const KEYS = ['plan_year', 'm_plan', 'm_act', 'ytd_plan', 'ytd_act'];
+  const r1 = v => Math.round(v * 100) / 100, pp = (a, p) => p ? Math.round(a / p * 1000) / 10 : null;
+  function sumB(list, name) {
+    const t = { name }; KEYS.forEach(k => t[k] = r1(list.reduce((s, b) => s + (b[k] || 0), 0)));
+    return Object.assign(t, { m_pct: pp(t.m_act, t.m_plan), ytd_pct: pp(t.ytd_act, t.ytd_plan), m_diff: r1(t.m_act - t.m_plan), ytd_diff: r1(t.ytd_act - t.ytd_plan) });
+  }
+  const selName = d => pick.size && pick.size < d.budgets.length ? [...pick].join(' + ') : '';
   function render(d) {
-    const B = sel && d.budgets.find(b => b.name === sel);
-    const t = B || d.total;
-    const rows = B ? d.rows.filter(r => r.cat === sel) : d.rows;
+    const all = !pick.size || pick.size >= d.budgets.length;
+    const bs = all ? d.budgets : d.budgets.filter(b => pick.has(b.name));
+    const t = all ? sumB(d.budgets, 'НИЙТ') : sumB(bs, selName(d));
+    const rows = all ? d.rows : d.rows.filter(r => pick.has(r.cat));
+    const mon = +((d.period || '').match(/^\d{4}\.(\d{2})/) || [])[1] || new Date().getMonth() + 1;
     const L = d.layout || {}, W = L.widths || [16, 44, 14, 13, 13, 8, 14, 14, 8, 13, 13];
     const rh = Math.round((L.row_h || 15) * 4 / 3);
-    $t('taxTitle').innerHTML = `📊 ${esc(d.title.replace(/\s*\(.*\)\s*$/, ''))}<small>${esc(d.period)} · ${esc(d.unit)} · шинэчилсэн ${esc(d.generated_at.slice(0, 16).replace('T', ' '))}</small>`;
-    const tab = (n, lbl, p) => `<button type="button" data-sel="${esc(n)}" class="${(sel || '') === n ? 'on' : ''}">${esc(lbl)}<em class="${(sel || '') === n ? '' : cl(p)}">${p == null ? '' : p.toFixed(1) + '%'}</em></button>`;
-    let h = `<div class="tax-tabs">${tab('', 'Бүгд (НИЙТ)', d.total.ytd_pct)}${d.budgets.map(b => tab(b.name, b.name, b.ytd_pct)).join('')}</div>
-      <div class="tax-ptitle" style="display:none">📊 ${esc(d.title.replace(/\s*\(.*\)\s*$/, ''))}${B ? ' — ' + esc(B.name) : ''}<br><small style="font-weight:400">${esc(d.period)} · ${esc(d.unit)} · шинэчилсэн ${esc(d.generated_at.slice(0, 16).replace('T', ' '))}</small></div>
-      <div class="tax-kpi">
-        <div class="main"><span>${B ? esc(B.name) : 'НИЙТ'} биелэлт (өссөн дүнгээр)</span><b>${t.ytd_pct == null ? '—' : t.ytd_pct.toFixed(1) + '%'}</b>${bar(t.ytd_pct)}</div>
-        <div><span>Жилийн төлөвлөгөө</span><b>${big(t.plan_year)}</b></div>
-        <div><span>Өссөн төлөвлөгөө</span><b>${big(t.ytd_plan)}</b></div>
-        <div><span>Өссөн гүйцэтгэл</span><b>${big(t.ytd_act)}</b></div>
-        <div><span title="Гүйцэтгэл − Төлөвлөгөө">Давалт (+) / тасралт (−)</span><b class="${t.ytd_diff < 0 ? 'tax-r' : 'tax-g'}">${t.ytd_diff > 0 ? '+' : ''}${big(t.ytd_diff)}</b></div>
-      </div><!--kpiend-->
-
-      <div class="tax-note">Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></div>
-      <table class="tax-tbl"><colgroup>${W.map(w => `<col style="width:${Math.round((w || 9) * 7 + 5)}px">`).join('')}</colgroup>
-      <thead><tr><th rowspan="2">Төсвийн ангилал</th><th rowspan="2">Татварын төрөл</th><th rowspan="2">Тайлант жилийн төлөвлөгөө</th><th colspan="3">12 сар</th><th colspan="3">Өссөн</th><th colspan="2">Давалт, тасралт</th></tr>
+    const ttl = esc(d.title.replace(/\s*\(.*\)\s*$/, '')), sub = `${esc(d.period)} · ${esc(d.unit)} · шинэчилсэн ${esc(d.generated_at.slice(0, 16).replace('T', ' '))}`;
+    $t('taxTitle').innerHTML = `📊 ${ttl}<small>${sub}</small>`;
+    const chip = b => { const on = all || pick.has(b.name);
+      return `<label class="tax-chk${on ? ' on' : ''}"><input type="checkbox" data-pick="${esc(b.name)}"${on ? ' checked' : ''}>${esc(b.name)}<em class="${cl(b.ytd_pct)}">${b.ytd_pct == null ? '' : b.ytd_pct.toFixed(1) + '%'}</em></label>`; };
+    const kpi = (lead, p, a, b, c, diff, cls) => `<div class="tax-kpi ${cls}">
+        <div class="main"><span>${lead}</span><b>${p == null ? '—' : p.toFixed(1) + '%'}</b>${bar(p)}</div>
+        <div><span>${a[0]}</span><b>${big(a[1])}</b></div><div><span>${b[0]}</span><b>${big(b[1])}</b></div><div><span>${c[0]}</span><b>${big(c[1])}</b></div>
+        <div><span title="Гүйцэтгэл − Төлөвлөгөө">${diff[0]}</span><b class="${diff[1] < 0 ? 'tax-r' : 'tax-g'}">${diff[1] > 0 ? '+' : ''}${big(diff[1])}</b></div></div>`;
+    const who = all ? 'НИЙТ' : esc(t.name);
+    let h = `<div class="tax-tabs"><button type="button" data-all class="${all ? 'on' : ''}">Бүгд (НИЙТ)<em>${d.total.ytd_pct == null ? '' : d.total.ytd_pct.toFixed(1) + '%'}</em></button>
+        ${d.budgets.map(chip).join('')}<span style="flex:1"></span>
+        <button type="button" data-chart class="${chart ? 'on' : ''}">${chart ? '📋 Хүснэгт' : '📈 График'}</button></div>
+      <div class="tax-ptitle" style="display:none">📊 ${ttl}${all ? '' : ' — ' + esc(t.name)}<br><small style="font-weight:400">${sub}</small></div>
+      ${kpi(`${who} биелэлт (өссөн дүнгээр)`, t.ytd_pct, ['Жилийн төлөвлөгөө', t.plan_year], ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Давалт (+) / тасралт (−)', t.ytd_diff], '')}
+      ${kpi(`${mon} сарын биелэлт`, t.m_pct, ['Сарын төлөвлөгөө', t.m_plan], ['Сарын гүйцэтгэл', t.m_act], ['Сард үлдсэн (төлөвлөгөөнд хүрэх)', Math.max(t.m_plan - t.m_act, 0)], ['Сарын давалт / тасралт', t.m_diff], 'tax-kpim')}<!--kpiend-->
+      <div class="tax-note">Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></div>`;
+    if (chart) {
+      const items = bs.concat(bs.length > 1 ? [t] : []);
+      const bars = (k1, k2, kp) => { const mx = Math.max(...items.map(x => Math.max(x[k1], x[k2]))) || 1;
+        return items.map(x => `<div class="r"><b>${esc(x.name)}</b><div class="bars"><i style="width:${(x[k1] / mx * 100).toFixed(1)}%;background:#94a3b8">${big(x[k1])}</i><i style="width:${(x[k2] / mx * 100).toFixed(1)}%;background:${col(x[kp])}">${big(x[k2])}</i></div><span class="pct ${cl(x[kp])}">${x[kp] == null ? '—' : x[kp].toFixed(1) + '%'}</span></div>`).join(''); };
+      const det = rows.filter(r => !r.total_row && r.ytd_plan > 0);
+      const worst = det.slice().sort((a, b) => a.ytd_diff - b.ytd_diff).slice(0, 10), mw = Math.max(...worst.map(r => -r.ytd_diff), 1);
+      const best = det.filter(r => r.ytd_diff > 0).sort((a, b) => b.ytd_diff - a.ytd_diff).slice(0, 5), mb = Math.max(...best.map(r => r.ytd_diff), 1);
+      const lst = (arr, m, c) => arr.map(r => `<div class="r"><b title="${esc(r.type)}">${esc(r.type)}</b><div class="bars"><i style="width:${Math.max(Math.abs(r.ytd_diff) / m * 100, 2).toFixed(1)}%;background:${c}">${f1(r.ytd_diff)}</i></div><span class="pct ${cl(r.ytd_pct)}">${pc(r.ytd_pct)}</span></div>`).join('');
+      h += `<div class="tax-charts">
+        <div class="tax-chart"><h5>Өссөн дүнгээр (${esc(d.unit)})</h5><div class="lg"><i style="background:#94a3b8"></i>Төлөвлөгөө<i style="background:#16a34a"></i>Гүйцэтгэл (өнгө = биелэлт)</div>${bars('ytd_plan', 'ytd_act', 'ytd_pct')}</div>
+        <div class="tax-chart"><h5>${mon} сар (${esc(d.unit)})</h5><div class="lg"><i style="background:#94a3b8"></i>Төлөвлөгөө<i style="background:#16a34a"></i>Гүйцэтгэл</div>${bars('m_plan', 'm_act', 'm_pct')}</div>
+        <div class="tax-chart"><h5>Тасралт хамгийн их 10 татвар (өссөн)</h5>${lst(worst, mw, '#dc2626')}</div>
+        <div class="tax-chart"><h5>Давалт хамгийн их 5 татвар (өссөн)</h5>${best.length ? lst(best, mb, '#16a34a') : '<div class="lg">Давалттай татвар алга</div>'}</div></div>`;
+    } else {
+      h += `<table class="tax-tbl"><colgroup>${W.map(w => `<col style="width:${Math.round((w || 9) * 7 + 5)}px">`).join('')}</colgroup>
+      <thead><tr><th rowspan="2">Төсвийн ангилал</th><th rowspan="2">Татварын төрөл</th><th rowspan="2">Тайлант жилийн төлөвлөгөө</th><th colspan="3">${mon} сар</th><th colspan="3">Өссөн</th><th colspan="2">Давалт, тасралт</th></tr>
       <tr><th>Төлөв</th><th>Гүйц</th><th>Хувь</th><th>Төлөв</th><th>Гүйц</th><th>Хувь</th><th>Сар</th><th>Өссөн</th></tr></thead><tbody>`;
-    const span = {}; rows.forEach(r => span[r.cat] = (span[r.cat] || 0) + 1);
-    let prev = null;
-    for (const r of rows) {
-      const hh = r.h ? Math.round(r.h * 4 / 3) : rh, bg = r.fill ? ` style="background:${r.fill}"` : '';
-      h += `<tr class="${r.total_row || r.bold ? 'tax-sub' : ''}" style="height:${hh}px">` +
-        (r.cat !== prev ? `<td class="tax-cat" rowspan="${span[r.cat]}">${esc(r.cat)}</td>` : '') +
-        `<td${bg} title="${esc(r.type)}">${r.total_row ? 'Нийт' : esc(r.type)}</td><td class="tax-n"${bg}>${f1(r.plan_year)}</td>
-        <td class="tax-n"${bg}>${f1(r.m_plan)}</td><td class="tax-n"${bg}>${f1(r.m_act)}</td><td class="tax-n"${bg}>${pc(r.m_pct)}</td>
-        <td class="tax-n"${bg}>${f1(r.ytd_plan)}</td><td class="tax-n tax-key">${f1(r.ytd_act)}</td><td class="tax-n tax-key">${pc(r.ytd_pct)}</td>
-        <td class="tax-n"${bg}>${df(r.m_diff)}</td><td class="tax-n"${bg}>${df(r.ytd_diff)}</td></tr>`;
-      prev = r.cat;
+      const span = {}; rows.forEach(r => span[r.cat] = (span[r.cat] || 0) + 1);
+      let prev = null;
+      for (const r of rows) {
+        const hh = r.h ? Math.round(r.h * 4 / 3) : rh, bg = r.fill ? ` style="background:${r.fill}"` : '';
+        h += `<tr class="${r.total_row || r.bold ? 'tax-sub' : ''}" style="height:${hh}px">` +
+          (r.cat !== prev ? `<td class="tax-cat" rowspan="${span[r.cat]}">${esc(r.cat)}</td>` : '') +
+          `<td${bg} title="${esc(r.type)}">${r.total_row ? 'Нийт' : esc(r.type)}</td><td class="tax-n"${bg}>${f1(r.plan_year)}</td>
+          <td class="tax-n"${bg}>${f1(r.m_plan)}</td><td class="tax-n"${bg}>${f1(r.m_act)}</td><td class="tax-n"${bg}>${pc(r.m_pct)}</td>
+          <td class="tax-n"${bg}>${f1(r.ytd_plan)}</td><td class="tax-n tax-key">${f1(r.ytd_act)}</td><td class="tax-n tax-key">${pc(r.ytd_pct)}</td>
+          <td class="tax-n"${bg}>${df(r.m_diff)}</td><td class="tax-n"${bg}>${df(r.ytd_diff)}</td></tr>`;
+        prev = r.cat;
+      }
+      h += `<tr class="tax-grand" style="height:${rh + 6}px"><td colspan="2">${all ? 'НИЙТ' : esc(t.name) + ' — ДҮН'}</td><td class="tax-n">${f1(t.plan_year)}</td><td class="tax-n">${f1(t.m_plan)}</td><td class="tax-n">${f1(t.m_act)}</td><td class="tax-n">${pc(t.m_pct)}</td><td class="tax-n">${f1(t.ytd_plan)}</td><td class="tax-n">${f1(t.ytd_act)}</td><td class="tax-n">${pc(t.ytd_pct)}</td><td class="tax-n">${df(t.m_diff)}</td><td class="tax-n">${df(t.ytd_diff)}</td></tr></tbody></table>`;
     }
-    h += `<tr class="tax-grand" style="height:${rh + 6}px"><td colspan="2">${B ? esc(B.name) + ' — ДҮН' : 'НИЙТ'}</td><td class="tax-n">${f1(t.plan_year)}</td><td class="tax-n">${f1(t.m_plan)}</td><td class="tax-n">${f1(t.m_act)}</td><td class="tax-n">${pc(t.m_pct)}</td><td class="tax-n">${f1(t.ytd_plan)}</td><td class="tax-n">${f1(t.ytd_act)}</td><td class="tax-n">${pc(t.ytd_pct)}</td><td class="tax-n">${df(t.m_diff)}</td><td class="tax-n">${df(t.ytd_diff)}</td></tr></tbody></table>`;
-    const items = (B ? [B] : d.budgets).concat(B ? [] : [{ name: 'НИЙТ', ...d.total }]);
-    const mx = Math.max(...items.map(x => Math.max(x.ytd_plan, x.ytd_act))) || 1;
-    h += `<div class="tax-p2">${h.match(/<div class="tax-ptitle"[\s\S]*?<\/div>/)[0]}${h.slice(h.indexOf('<div class="tax-kpi">'), h.indexOf('<!--kpiend-->'))}
-      <div class="tax-chart"><div class="lg">Өссөн дүнгээр, ${esc(d.unit)}:<i style="background:#94a3b8"></i>Төлөвлөгөө<i style="background:linear-gradient(90deg,#16a34a,#d97706,#dc2626)"></i>Гүйцэтгэл (ногоон ≥100%, шар 90–100%, улаан &lt;90%)</div>
-      ${items.map(x => `<div class="r"><b>${esc(x.name)}</b><div class="bars"><i style="width:${(x.ytd_plan / mx * 100).toFixed(1)}%;background:#94a3b8">${big(x.ytd_plan)}</i><i style="width:${(x.ytd_act / mx * 100).toFixed(1)}%;background:${col(x.ytd_pct)}">${big(x.ytd_act)}</i></div><span class="pct ${cl(x.ytd_pct)}">${x.ytd_pct == null ? '—' : x.ytd_pct.toFixed(1) + '%'}</span></div>`).join('')}</div></div>`;
     $t('taxSheet').innerHTML = h; $t('taxSheet').hidden = false; $t('taxForm').hidden = true; $t('taxPrint').hidden = false;
   }
   const open = () => {
@@ -2480,11 +2515,18 @@
   };
   const close = () => { $t('taxOv').hidden = true; document.body.style.overflow = ''; };
   $t('taxOpen').addEventListener('click', open);
-  $t('taxSheet').addEventListener('click', e => { const b = e.target.closest('[data-sel]'); if (b) { sel = b.dataset.sel || null; render(cache); } });
+  $t('taxSheet').addEventListener('click', e => {
+    if (e.target.closest('[data-all]')) { pick = new Set(); render(cache); }
+    else if (e.target.closest('[data-chart]')) { chart = !chart; render(cache); } });
+  $t('taxSheet').addEventListener('change', e => { const c = e.target.closest('[data-pick]'); if (!c) return;
+    if (!pick.size) pick = new Set(cache.budgets.map(b => b.name));  // "бүгд"-ээс эхэлж нэгийг хасах
+    c.checked ? pick.add(c.dataset.pick) : pick.delete(c.dataset.pick);
+    if (!pick.size || pick.size >= cache.budgets.length) pick = new Set();
+    render(cache); });
   // Хэвлэх/PDF файлын нэр = огноо цаг (жишээ: Орлогын гүйцэтгэл 2026-12-14_16-06)
   let oldTitle = null;
   const setName = () => { if (!cache || oldTitle !== null) return; oldTitle = document.title;
-    document.title = `Орлогын гүйцэтгэл ${cache.stamp || cache.generated_at.slice(0, 16).replace('T', '_').replace(':', '-')}${sel ? ' - ' + sel : ''}`; };
+    document.title = `Орлогын гүйцэтгэл ${cache.stamp || cache.generated_at.slice(0, 16).replace('T', '_').replace(':', '-')}${selName(cache) ? ' - ' + selName(cache) : ''}`; };
   const resetName = () => { if (oldTitle !== null) { document.title = oldTitle; oldTitle = null; } };
   $t('taxPrint').addEventListener('click', () => { setName(); window.print(); });
   // Хэвлэхэд 1 хуудсанд багтаах (A4 хэвтээ ≈ 1060×720px)
