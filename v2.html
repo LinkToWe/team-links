@@ -836,7 +836,9 @@ $('pw').focus();
 @media print{@page{size:A4 landscape;margin:0}#sarHost .sr-ch .lg{font-size:9.5px!important}#sarHost .sr-ch .lg b.pc{font-size:9.5px!important}#sarHost .sr-ch .lg i{width:9px!important;height:9px!important}#sarHost .sr-ch .lg i.ln{width:14px!important;height:0!important;border-top-width:2px!important}body{padding:8mm 9mm!important;box-sizing:border-box}html body>#prtime{display:block!important;visibility:visible!important;position:fixed;right:9mm;bottom:3mm;font:8px Arial;color:#475569}}</style>
 <script>addEventListener('beforeprint',()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');document.getElementById('prtime').textContent=`Хэвлэсэн: ${d.getFullYear()}.${z(d.getMonth()+1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`})</script>
 <style>/* 12-15: том гарчиг, том Линкүүд, бүлгийн цэс идэвхтэй, цасан ширхэг */
-header h1{font-size:30px!important;letter-spacing:1px!important;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+header h1{font-size:30px!important;letter-spacing:1px!important;text-shadow:0 2px 6px rgba(0,0,0,.3);animation:hglow 3.2s ease-in-out infinite}
+@keyframes hglow{0%,100%{text-shadow:0 2px 6px rgba(0,0,0,.3),0 0 6px rgba(180,215,255,.35)}50%{text-shadow:0 2px 6px rgba(0,0,0,.3),0 0 14px rgba(200,228,255,.95),0 0 28px rgba(140,190,255,.6)}}
+@media (prefers-reduced-motion:reduce){header h1{animation:none}}
 .side #tL{font-size:17px!important;min-height:48px!important;padding:10px 12px!important;border-radius:12px!important;font-weight:800!important;background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.14))!important;border:1.5px solid #fff!important;box-shadow:0 3px 10px rgba(0,0,0,.18)}
 .side #tL.on{background:#fff!important;color:#123f8c!important;text-shadow:none}
 .side .mg.act>summary.mi{background:#fff!important;color:#123f8c!important;border-color:#fff!important;text-shadow:none}
@@ -922,8 +924,8 @@ document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!
 size();raf=requestAnimationFrame(frame)})();
 (function bodySnow(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.getElementById('bsnow');if(!box)return;const n=innerWidth<700?16:30;
 for(let i=0;i<n;i++){const f=document.createElement('i'),sz=2+Math.random()*3.5;f.style.cssText=`left:${Math.random()*100}vw;width:${sz}px;height:${sz}px;opacity:${(.3+Math.random()*.45).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*24).toFixed(1)}s`;box.append(f)}})();
-/* Зарлал/Линк засах эрхтэй удирдлага, админуудын ажлын имэйл (жижиг үсгээр). Цэс бүгдэд харагдана, засах нь зөвхөн эдэнд. localhost preview дээр эрхтэй */
-const EDITOR_EMAILS=[];
+/* Зар/Линк засах эрхтэй хүмүүсийн имэйлийн SHA-256 hash (жижиг үсгээр). Шинэ хүн нэмэхдээ hash-ийг нь нэмнэ. localhost preview дээр эрхтэй */
+const EDITOR_HASH=["09d748a3d53a5a9fa49d2f547cbeb3ba580726fb4b3496ae079a9a7c5c45ab76", "7adb4f4c2581699fe33ba9b8a7e6c5f07489c793763a2504bd35ee9ac3ca4368"];
 /* ---- Зарлал: баруунаас зүүн тийш урсана (хулгана дээр зогсоно); админ сайт дээрээс ✏ дарж засна (Gist zarlal.txt, мөр бүр = нэг зарлал, # = нуух) ---- */
 (function(){const G='464f56676ff99fd3366c78f2f720ef15',GA='https://api.github.com/gists/'+G,RAW='https://gist.githubusercontent.com/LinkToWe/'+G+'/raw/zarlal.txt',FN='zarlal.txt',IT=600000,TK='v2_zl_tok';
 const $=id=>document.getElementById(id);let RAWT='',items=[],idx=0,last=null,timer=0,hover=false;
@@ -946,11 +948,14 @@ m.textContent='Хадгалж байна…';const v=$('zlTx').value.replace(/\r
 const r=await fetch(GA,{method:'PATCH',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({files:{[FN]:{content:body}}})});
 if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error('Эрх хүрэхгүй ('+r.status+'), дахин нэвтэрнэ үү')}if(!r.ok)throw new Error('Хадгалахад алдаа ('+r.status+')');
 RAWT=body;last=a.join('\n');setItems(a);m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа';setTimeout(()=>ov.remove(),900)}catch(e){m.style.color='#b91c1c';m.textContent=e.message;$('zlOk').disabled=false}}}
-/* 👤 хэрэглэгчийн цэс: бүгдэд харагдана; засах нь зөвхөн EDITOR_EMAILS (+ админ нууц үг) */
+/* 👤 хэрэглэгчийн цэс: бүгдэд харагдана; засах нь зөвхөн EDITOR_HASH (+ админ нууц үг) */
 (async()=>{const meta=document.querySelector('header .meta');if(!meta)return;const loc=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);let email='',name='';
-try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store'});if(r.ok){const j=await r.json();email=String(j.email||'').toLowerCase();name=String(j.name||'').trim()}}catch{}
-const ok=loc||EDITOR_EMAILS.includes(email),sh=name||(email?email.split('@')[0]:'Хэрэглэгч');
-const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зарлал засах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк нэмэх/засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
+try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store',credentials:'include'});if(r.ok){const j=await r.json();email=String(j.email||j.user_email||(j.idp&&j.idp.email)||'').toLowerCase();name=String(j.name||'').trim()}}catch{}
+/* нөөц: CF_Authorization cookie (JWT) уншигдах боломжтой бол түүний email */
+if(!email)try{const c=document.cookie.split(/;\s*/).find(x=>x.startsWith('CF_Authorization='));if(c){const b=c.split('=')[1].split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const j=JSON.parse(decodeURIComponent(escape(atob(b+'='.repeat((4-b.length%4)%4)))));email=String(j.email||'').toLowerCase()}}catch{}
+let hx='';if(email)try{hx=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{}
+const ok=loc||EDITOR_HASH.includes(hx),sh=name||(email?email.split('@')[0]:'Хэрэглэгч');
+const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зар оруулах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк нэмэх, засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
 meta.append(w);$('umB').textContent='👤 '+sh+' ▾';if(email){$('umB').title=email;w.querySelector('.umE').textContent=email}
 const L=$('umL'),tg=o=>{L.hidden=!o;$('umB').setAttribute('aria-expanded',o);if(!o)$('umM').hidden=true};
 $('umB').addEventListener('click',e=>{e.stopPropagation();tg(L.hidden)});document.addEventListener('click',e=>{if(!w.contains(e.target))tg(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
@@ -967,6 +972,9 @@ const CONTACTS=[['📞 Утас: 7018-1288','tel:+97670181288'],['Facebook',''],
 const e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const l2=CONTACTS.map(([n,u])=>/^(https:|tel:|mailto:)/i.test(u)?`<a href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`:`<span class="off">${e(n)}</span>`).join(' · ');
 f.innerHTML=`<div>© ${new Date().getFullYear()} ${e(ORG_NAME)} · Дотоод хэрэгцээнд</div><div class="l2">${l2}</div>`;app.append(f)})();
+/* Гарчиг: МЭДЭЭЛЭЛ ↔ СХДТХ ээлжилнэ */
+(function(){const h=document.querySelector('header .ttl h1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const T=['Мэдээлэл','СХДТХ'];let i=0;h.style.transition='opacity .5s,transform .5s';
+setInterval(()=>{if(document.hidden)return;h.style.opacity=0;h.style.transform='translateY(-6px)';setTimeout(()=>{i=(i+1)%T.length;h.textContent=T[i];h.style.transform='translateY(6px)';requestAnimationFrame(()=>{h.style.opacity=1;h.style.transform='none'})},500)},4000)})();
 /* бүлгийн цэс: дэд цэс идэвхтэй бол бүлгийн нэр цагаан */
 (function(){const m=document.getElementById('menu');if(!m)return;const f=()=>m.querySelectorAll('.mg').forEach(g=>g.classList.toggle('act',!!g.querySelector('.mi.on'))),o=new MutationObserver(f);o.observe(m,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});f()})();
 </script>
