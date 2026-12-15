@@ -886,6 +886,7 @@ header .meta{opacity:1!important}header .meta #who,header .meta #out{display:non
 #zlOv,.zlov{position:fixed;inset:0;background:rgba(10,30,70,.45);z-index:200;display:flex;align-items:center;justify-content:center}
 #zlOv .bx,.zlov .bx{background:#fff;border-radius:14px;padding:18px 20px;width:min(560px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.3);color:#0b2f5e}
 #zlOv h3,.zlov h3{margin:0 0 6px;font-size:18px}#zlOv p{margin:0 0 10px;font-size:13px;color:#64748b}
+#zlOv .zr{display:grid;grid-template-columns:1fr 70px 90px 120px 36px;gap:6px;align-items:center;margin-bottom:6px}#zlOv .zr input,#zlOv .zr select{margin:0!important;font:14px Arial;border:1px solid #cbd5e1;border-radius:8px;padding:7px}#zlOv .zl{font-size:12px;color:#64748b}#zlOv .zx{padding:4px!important;color:#b91c1c}#zAdd{margin:4px 0 6px}
 #zlOv textarea{width:100%;box-sizing:border-box;min-height:130px;font:15px/1.5 Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
 #zlOv input,.zlov input,.zlov select{width:100%;box-sizing:border-box;font:15px Arial;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:8px 0 0}
 #zlOv .act,.zlov .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}#zlOv .act span,.zlov .act span{flex:1;font-size:13px;font-weight:700}
@@ -966,10 +967,12 @@ const EDITOR_HASH=["09d748a3d53a5a9fa49d2f547cbeb3ba580726fb4b3496ae079a9a7c5c45
 /* ---- Зарлал: баруунаас зүүн тийш урсана (хулгана дээр зогсоно); админ сайт дээрээс ✏ дарж засна (Gist zarlal.txt, мөр бүр = нэг зарлал, # = нуух) ---- */
 (function(){const G='464f56676ff99fd3366c78f2f720ef15',GA='https://api.github.com/gists/'+G,RAW='https://gist.githubusercontent.com/LinkToWe/'+G+'/raw/zarlal.txt',FN='zarlal.txt',IT=600000,TK='v2_zl_tok';
 const $=id=>document.getElementById(id);let RAWT='',items=[],idx=0,last=null,timer=0,hover=false;
-const parse=t=>String(t||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#')).slice(0,10).map(x=>x.slice(0,300));
+/* мөрийн хэлбэр: "[until=2026-12-16T02:00:00.000Z] текст" (хугацаатай) эсвэл зөвхөн текст (хуучин) */
+const rows=t=>String(t||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#')).map(x=>{const m=x.match(/^\[until=([^\]]+)\]\s*(.*)$/);return m?{u:Date.parse(m[1])||0,t:m[2].slice(0,300)}:{u:0,t:x.slice(0,300)}}).filter(r=>r.t);
+const parse=t=>rows(t).filter(r=>!r.u||r.u>Date.now()).slice(0,10).map(r=>r.t);
 function setItems(a){items=a;$('zarlal').hidden=!a.length;const run=$('zlRun');run.textContent=a.join('     •     ');run.style.setProperty('--zd',Math.max(20,Math.round(run.textContent.length/5))+'s')}
 async function load(){if($('app').hidden)return;try{const r=await fetch(RAW+'?t='+Date.now(),{cache:'no-store'});const t=r.ok?await r.text():'';RAWT=t;const a=parse(t),k=a.join('\n');if(k===last)return;last=k;setItems(a)}catch{}}
-new MutationObserver(load).observe($('app'),{attributes:true,attributeFilter:['hidden']});setInterval(load,5*60*1000);load();
+new MutationObserver(load).observe($('app'),{attributes:true,attributeFilter:['hidden']});setInterval(load,5*60*1000);load();setInterval(()=>{const a=parse(RAWT),k=a.join('\n');if(k!==last){last=k;setItems(a)}},60*1000);
 /* админ: линк засах эрхийн нууц үгээр Gist-ийн шифрлэсэн түлхүүрийг тайлна (old.html-тэй ижил) */
 const fb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(pw){const r=await fetch(GA,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw new Error('Gist уншиж чадсангүй ('+r.status+')');
@@ -978,10 +981,16 @@ for(const k of (d.keys||[])){if(k.role==='member')continue;try{const base=await 
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:fb(k.salt),iterations:IT,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
 return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:fb(k.iv)},key,fb(k.ct)))}catch{}}throw new Error('Нууц үг буруу эсвэл админ эрхгүй')}
 function editor(){if($('zlOv'))return;const tok=sessionStorage.getItem(TK);const ov=document.createElement('div');ov.id='zlOv';ov.className='zlov';
-ov.innerHTML=`<div class="bx"><h3>📢 Зарлал засах</h3><p>Мөр бүрт нэг зарлал. # -ээр эхэлсэн мөр харагдахгүй. Бүгдийг арилгавал тууз нуугдана. Нууц болон татвар төлөгчийн мэдээлэл бичихгүй.</p><textarea id="zlTx"></textarea>${tok?'':'<input id="zlPw" type="password" placeholder="Админ нууц үг (линк засдагтай ижил)" autocomplete="current-password">'}<div class="act"><span id="zlMsg"></span><button type="button" id="zlNo">Болих</button><button type="button" class="pr" id="zlOk">Хадгалах</button></div></div>`;
-document.body.append(ov);$('zlTx').value=RAWT.replace(/^# зарлал алга\s*$/m,'').trim();$('zlTx').focus();$('zlNo').onclick=()=>ov.remove();
+const left=u=>{if(!u)return 'хугацаагүй';const ms=u-Date.now();if(ms<=0)return 'дууссан';const mi=Math.round(ms/6e4),d=Math.floor(mi/1440),h=Math.floor(mi%1440/60),mm=mi%60;return 'үлдсэн: '+(d?d+'ө ':'')+(h?h+'ц ':'')+(d?'':mm+'м')};
+const row=(r={})=>`<div class="zr"><input class="zt" maxlength="300" placeholder="Зарын текст" value="${(r.t||'').replace(/"/g,'&quot;')}"><input class="zn" type="number" min="1" max="999" placeholder="${r.u?'—':'тоо'}"><select class="zu"><option value="1">Минут</option><option value="60" selected>Цаг</option><option value="1440">Өдөр</option></select><span class="zl" data-u="${r.u||0}">${r.u?left(r.u):(r.t?'⚠ хугацаагүй':'шинэ')}</span><button type="button" class="zx" title="Устгах">🗑</button></div>`;
+ov.innerHTML=`<div class="bx" style="width:min(760px,94vw)"><h3>📢 Зар оруулах/засах</h3><p>Зар бүрт харагдах хугацааг <b>заавал</b> өгнө (минут, цаг, өдөр). Хугацаа дуусахаар автоматаар нуугдана. Хуучин зарын хугацааг сунгах бол тоо оруулна, хоосон бол хэвээр. Нууц болон татвар төлөгчийн мэдээлэл бичихгүй.</p><div id="zRows">${rows(RAWT).filter(r=>!r.u||r.u>Date.now()).map(row).join('')}</div><button type="button" id="zAdd">+ Зар нэмэх</button>${tok?'':'<input id="zlPw" type="password" placeholder="Админ нууц үг (линк засдагтай ижил)" autocomplete="current-password">'}<div class="act"><span id="zlMsg"></span><button type="button" id="zlNo">Болих</button><button type="button" class="pr" id="zlOk">Хадгалах</button></div></div>`;
+document.body.append(ov);if(!$('zRows').children.length)$('zRows').insertAdjacentHTML('beforeend',row());$('zlNo').onclick=()=>ov.remove();
+$('zAdd').onclick=()=>{$('zRows').insertAdjacentHTML('beforeend',row());$('zRows').lastElementChild.querySelector('.zt').focus()};
+ov.addEventListener('click',e=>{const x=e.target.closest('.zx');if(x)x.closest('.zr').remove()});
 $('zlOk').onclick=async()=>{const m=$('zlMsg');m.style.color='#1557a0';$('zlOk').disabled=true;try{let t=sessionStorage.getItem(TK);if(!t){m.textContent='Нууц үг шалгаж байна…';t=await unlock($('zlPw').value);sessionStorage.setItem(TK,t)}
-m.textContent='Хадгалж байна…';const v=$('zlTx').value.replace(/\r/g,'').trim().slice(0,5000),a=parse(v);const body=v?v+'\n':'# зарлал алга\n';
+m.textContent='Хадгалж байна…';const out=[];for(const z of ov.querySelectorAll('.zr')){const tx=z.querySelector('.zt').value.trim().replace(/[\r\n]+/g,' ').slice(0,300);if(!tx)continue;const n=+z.querySelector('.zn').value,u0=+z.querySelector('.zl').dataset.u;
+if(!(n>0)&&!u0){z.querySelector('.zn').focus();throw new Error('"'+tx.slice(0,30)+'…" зарын хугацааг оруулна уу')}const u=n>0?Date.now()+n*(+z.querySelector('.zu').value)*6e4:u0;out.push(`[until=${new Date(u).toISOString()}] ${tx}`)}
+const v=out.join('\n'),a=parse(v);const body=v?v+'\n':'# зарлал алга\n';
 const r=await fetch(GA,{method:'PATCH',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({files:{[FN]:{content:body}}})});
 if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error('Эрх хүрэхгүй ('+r.status+'), дахин нэвтэрнэ үү')}if(!r.ok)throw new Error('Хадгалахад алдаа ('+r.status+')');
 RAWT=body;last=a.join('\n');setItems(a);m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа';setTimeout(()=>ov.remove(),900)}catch(e){m.style.color='#b91c1c';m.textContent=e.message;$('zlOk').disabled=false}}}
