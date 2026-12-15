@@ -120,7 +120,7 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 #rgHost .rg-tw{overflow:auto}#rgHost .rg-tbl{border-collapse:collapse;margin:0 auto;font-size:14px;min-width:60%}#rgHost .rg-tbl th{background:#163580;color:#fff;padding:7px 10px;font-size:13.5px;white-space:nowrap}#rgHost .rg-tbl th.sk{cursor:pointer}#rgHost .rg-tbl td{padding:5px 10px;border-bottom:1px solid #e2e8f0;text-align:right;white-space:nowrap}#rgHost .rg-tbl td:first-child{text-align:left;font-weight:700;color:#0b2f5e}#rgHost .rg-tbl tbody tr:hover td{background:#f1f5fb}#rgHost .rg-tbl tfoot td{background:#e5e7eb;font-weight:700;border-top:2px solid #64748b}
 #rgHost .rg-pt{display:none}
 @media print{#rgHost[hidden]{display:none!important}#rgHost .rg-bar,#rgHost .hb-top,#rgHost .dm-note{display:none!important}#rgHost .rg-pt{display:block;text-align:center;font:12px Arial;margin:0 0 6px}#rgHost .rg-pt b{display:block;font-size:14px}#rgHost .rg-kpi{grid-template-columns:repeat(4,1fr)!important;gap:4px!important;margin:0 0 4px!important}#rgHost .rg-kpi>div{padding:3px 7px!important;border-left-width:3px!important}#rgHost .rg-kpi span,#rgHost .rg-kpi i{font-size:9px!important}#rgHost .rg-kpi b{font-size:13px!important}#rgHost .rg-ch{padding:3px 6px!important;margin:0 0 4px!important;break-inside:avoid}#rgHost .rg-ch h5{font-size:10px!important}#rgHost .rg-ch h5 small{display:none}#rgHost .rg-lg{font-size:8.5px!important}#rgHost svg{max-height:45mm;width:100%}#rgHost .rg-hb .r{margin:1px 0!important;font-size:8.5px!important;grid-template-columns:150px 1fr 50px!important}#rgHost .rg-hb .tr{height:8px!important}#rgHost .rg-tbl{font-size:9.5px!important;width:100%}#rgHost .rg-tbl th,#rgHost .rg-tbl td{padding:2px 5px!important;font-size:9.5px!important}#rgHost .rg-tbl th{background:#e5e7eb!important;color:#000!important}}
-.kpi-tg{display:block;font:700 12.5px Arial;color:#1e3a8a;background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:4px 10px;margin:6px 0 6px;cursor:pointer}.kpi-tg:hover{background:#e0e7ff}body.kpi-off .tax-kpi,body.kpi-off .sr-kpi,body.kpi-off .bh-kpi,body.kpi-off .rg-kpi,body.kpi-off .dm-kg{display:none!important}@media print{.kpi-tg{display:none!important}}
+#rgHost .kpi-tg{position:absolute;left:16px;font:600 13px Arial;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}#rgHost .kpi-tg:hover{background:rgba(255,255,255,.22)}body.kpi-off .rg-kpi,body.kpi-off .dm-kg{display:none!important}@media print{.kpi-tg{display:none!important}}
 #rgHost .gp-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1000px){#rgHost .gp-2{grid-template-columns:1fr}}#rgHost .gp-2 .rg-hb .r{grid-template-columns:150px 1fr 70px}#rgHost .gp-2 .dm-dn{grid-template-columns:170px 1fr;max-width:520px;margin:0 auto}
 #rgHost .gp-s1 .r{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}#rgHost .gp-s1 span{font-weight:700;color:#0b2f5e}#rgHost .gp-s1 .tr{display:flex;height:24px;border-radius:5px;overflow:hidden}#rgHost .gp-s1 .tr i{display:flex;align-items:center;justify-content:center;color:#fff;font:700 11.5px Arial;font-style:normal}#rgHost .gp-s1 .tr i:nth-child(4){color:#0b2f5e}
 #rgHost .gp-bl .tr{height:14px}#rgHost .rg-hb b.rd{color:#c2410c}
@@ -740,7 +740,7 @@ function rg(){const H=$('rgHost');if(!D){H.innerHTML='';return}
       C=rgLg([...rgSegLg(),['Дундаж','#e08a2c',1]])+rgHbar(srt,avg);
       T=rgTbl([['Байцаагч',r=>esc(r.n),r=>r.k],['Тасаг',r=>esc(r.ts),r=>r.ts],...segC,['Идэвхтэй %',r=>rgP(r.ap),r=>r.ap],['Шинэ',r=>rgN(r.nw),r=>r.nw],['Дунджаас',r=>rgSg(rgG(r.tt,avg)),r=>r.tt]],R,
         ['Нийт','',...rgSegFoot(sf),rgP(ac/tt*100),rgN(nw),''])}}
-  H.innerHTML=`<div class="hb-top"><h3>${esc(window.__secTitle||'')}</h3><button type="button" class="rg-pr">🖨 Хэвлэх</button></div>${bar}<div class="rg-pt"><b>${esc(window.__secTitle||'')}</b>${esc(fl.join(' · '))}</div>
+  H.innerHTML=`<div class="hb-top"><button type="button" class="kpi-tg" title="Үзүүлэлтийн картуудыг нуух / харуулах">${kpiTxt()}</button><h3>${esc(window.__secTitle||'')}</h3><button type="button" class="rg-pr">🖨 Хэвлэх</button></div>${bar}<div class="rg-pt"><b>${esc(window.__secTitle||'')}</b>${esc(fl.join(' · '))}</div>
   <div class="dm-note">🧪 ЖИШЭЭ загвар — зохиомол тоо. Бодит мэдээ орохоор солигдоно.</div>${K}${RG.vc?`<div class="rg-ch"><h5>${esc(ct)}<small>💡 ${esc(tip)}</small></h5>${C}</div>${X2||''}`:''}${RG.vt?T:''}`;
   setTimeout(alignSide)}
 document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#rgHost [data-rg]');if(!s)return;const k=s.dataset.rg,v=s.value;
@@ -748,13 +748,12 @@ document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closes
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#rgHost th[data-sk]');if(t){const i=+t.dataset.sk;RG.sd=RG.sk===i?-RG.sd:-1;RG.sk=i;rg();return}
   if(e.target.closest&&e.target.closest('#rgHost .rg-pr'))print()});
 /* ---- Бүх хуудасны KPI эвхэгддэг: блок бүрийн өмнө товч; төлөв бүх хуудсанд нэг (localStorage v2kpi) ---- */
-const KPI_SEL='.tax-kpi,.sr-kpi,.bh-kpi,.rg-kpi,.dm-kg';
+// Орлогын гүйцэтгэлийн хуудсууд (tax/sr/bh-kpi) анхны байрлалаараа — эвхэх товч зөвхөн шинэ хуудсуудад
+const KPI_SEL='.rg-kpi,.dm-kg';
 try{if(localStorage.getItem('v2kpi')==='0')document.body.classList.add('kpi-off')}catch{}
-function kpiTg(){const off=document.body.classList.contains('kpi-off'),t=off?'▸ Үзүүлэлт (KPI) — харуулах':'▾ Үзүүлэлт (KPI) — нуух';
-  document.querySelectorAll('#kpi .kpi-tg').forEach(b=>{const n=b.nextElementSibling;if(!n||!n.matches(KPI_SEL))b.remove()});
-  document.querySelectorAll('#kpi '+KPI_SEL.split(',').join(',#kpi ')).forEach(k=>{const p=k.previousElementSibling;if(p&&(p.matches('.kpi-tg')||p.matches(KPI_SEL)))return;const b=document.createElement('button');b.type='button';b.className='kpi-tg';k.before(b)});
-  document.querySelectorAll('#kpi .kpi-tg').forEach(b=>{if(b.textContent!==t)b.textContent=t})}
-new MutationObserver(kpiTg).observe($('kpi'),{childList:true,subtree:true});
+// Эвхэх товч хуудасны толгойн мөрийн зүүн талд (rg хуудсууд); KPI-ийн мөрийг таслахгүй
+const kpiTxt=()=>document.body.classList.contains('kpi-off')?'▸ KPI харуулах':'▾ KPI нуух';
+function kpiTg(){document.querySelectorAll('#kpi .kpi-tg').forEach(b=>b.textContent=kpiTxt())}
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.kpi-tg')))return;const off=document.body.classList.toggle('kpi-off');try{localStorage.setItem('v2kpi',off?'0':'1')}catch{}kpiTg();setTimeout(alignSide)});
 /* ---- Товч мэдээ (бүх хэсгийн гол үзүүлэлт нэг дор) + мэдээ ороогүй хэсгүүд ---- */
 function phg(){const H=$('phHost');if(!D){H.innerHTML='';return}
