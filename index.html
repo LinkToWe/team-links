@@ -854,7 +854,8 @@ $('pw').focus();
 header h1{font-size:30px!important;letter-spacing:1px!important;text-shadow:0 2px 6px rgba(0,0,0,.3);animation:hglow 3.2s ease-in-out infinite}
 @keyframes hglow{0%,100%{text-shadow:0 2px 6px rgba(0,0,0,.3),0 0 6px rgba(180,215,255,.35)}50%{text-shadow:0 2px 6px rgba(0,0,0,.3),0 0 14px rgba(200,228,255,.95),0 0 28px rgba(140,190,255,.6)}}
 @media (prefers-reduced-motion:reduce){header h1{animation:none}}
-.side #tL{font-size:17px!important;min-height:48px!important;padding:10px 12px!important;border-radius:12px!important;font-weight:800!important;background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.14))!important;border:1.5px solid #fff!important;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.side #tL{font-size:14.5px!important;min-height:32px!important;padding:6px 10px!important;border-radius:10px!important;font-weight:700!important;background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:none!important;justify-content:flex-start!important;margin:0 0 6px!important}
+#sgap{display:none!important}
 .side #tL.on{background:#fff!important;color:#123f8c!important;text-shadow:none}
 .side .mg.act>summary.mi{background:#fff!important;color:#123f8c!important;border-color:#fff!important;text-shadow:none}
 .side .mg.act .mi:not(summary).on{background:rgba(255,255,255,.28)!important;color:#fff!important;border-left:4px solid #fff!important;border-radius:6px!important}
@@ -1044,7 +1045,7 @@ try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store',credent
 if(!email)try{const c=document.cookie.split(/;\s*/).find(x=>x.startsWith('CF_Authorization='));if(c){const b=c.split('=')[1].split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const j=JSON.parse(decodeURIComponent(escape(atob(b+'='.repeat((4-b.length%4)%4)))));email=String(j.email||'').toLowerCase()}}catch{}
 let hx='';if(email)try{hx=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{}
 const ok=loc||EDITOR_HASH.includes(hx),sh=name||(email?email.split('@')[0]:'Хэрэглэгч');
-const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зар оруулах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк нэмэх, засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
+const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зар оруулах/засах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк нэмэх, засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
 meta.append(w);$('umB').textContent='👤 '+sh+' ▾';if(email){$('umB').title=email;w.querySelector('.umE').textContent=email}
 const L=$('umL'),tg=o=>{L.hidden=!o;$('umB').setAttribute('aria-expanded',o);if(!o)$('umM').hidden=true};
 $('umB').addEventListener('click',e=>{e.stopPropagation();tg(L.hidden)});document.addEventListener('click',e=>{if(!w.contains(e.target))tg(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
