@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light;--pn:#fff;--ink:#0b2f5e;--mut:#64748b;--bd:#e3e8f0;--ac:#1557a0;--acs:#e8efff;--up:#15803d;--dn:#b91c1c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='28'%3E%3Ccircle cx='250' cy='300' r='520'/%3E%3Ccircle cx='1100' cy='700' r='620'/%3E%3C/g%3E%3C/svg%3E") center/cover fixed,linear-gradient(135deg,#0f3f99,#1a62cc) fixed #1450b4}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='28'%3E%3Ccircle cx='250' cy='300' r='520'/%3E%3Ccircle cx='1100' cy='700' r='620'/%3E%3C/g%3E%3C/svg%3E") center/cover fixed,linear-gradient(135deg,#0f3f99,#1a62cc) fixed #1450b4}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px;color:#fff}
 header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
@@ -15,29 +15,30 @@ header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;lette
 .tabs button.on{background:#fff;color:var(--ac)}
 header .meta{margin-left:auto;font-size:12px;opacity:.9;text-align:right}
 header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:8px}
-.wrap{display:grid;align-items:start;grid-template-columns:250px minmax(0,1fr);gap:16px;padding:0 24px 24px;max-width:1500px;margin:auto}
-.wrap.links{grid-template-columns:minmax(0,1fr)}.wrap.links #side{display:none}
+.wrap{display:grid;align-items:start;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:0 20px 20px}
+.wrap.links,.wrap.fold{grid-template-columns:minmax(0,1fr)}.wrap.links #side,.wrap.fold #side{display:none}
+.fb{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:var(--ac);border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer}.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ph h2{margin:0}.wrap:not(.fold) #unf{display:none}
 @media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 12px 16px}}
 .pn{background:var(--pn);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
-h2{font-size:13px;margin:0 0 10px;font-weight:600;color:var(--mut)}
-label.l{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px}
+h2{font-size:15px;margin:0 0 10px;font-weight:700;color:var(--ink)}
+label.l{display:block;font-size:13px;font-weight:600;color:#334155;margin:12px 0 4px}
 input{font:inherit;font-size:16px;width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
-select{font:inherit;font-size:15px;width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
+select{font:inherit;font-size:14px;width:100%;padding:7px 4px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
 .row{display:flex;gap:6px}
 .seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
 .seg button,.chip{font:inherit;font-size:13px;border:0;background:none;color:var(--ink);padding:7px 0;flex:1;cursor:pointer;min-height:36px}
 .seg button.on{background:var(--ac);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{flex:none;padding:6px 10px;border:1px solid var(--bd);border-radius:99px}.chip.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{flex:none;font-weight:600;padding:6px 10px;border:1px solid var(--bd);border-radius:99px}.chip.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
 .chip em{font-style:normal;font-size:11px;margin-left:4px;opacity:.8}
 button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media(max-width:1300px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .t{text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .15s}
 .t:hover{border-color:var(--ac);transform:translateY(-1px)}.t.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac);background:var(--acs)}
-.t small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t b{display:block;font-size:20px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
-.t i{display:block;font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t small{display:block;font-size:13px;font-weight:600;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t b{display:block;font-size:24px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.t i{display:block;font-style:normal;font-size:12.5px;font-weight:500;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t.na b{color:#b6c2d3}.up{color:var(--up)!important}.dn{color:var(--dn)!important}
 .bar{height:4px;border-radius:2px;background:var(--bd);margin-top:6px}.bar div{height:100%;border-radius:2px}
 .cht{margin-top:16px}.cht h3{font-size:14px;margin:0 0 4px}.lg{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
@@ -61,32 +62,43 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .lk span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 .lock{position:fixed;inset:0;z-index:5;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
 .lock>div{width:min(420px,100%);padding:40px 32px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
-.lock h3{margin:0 0 8px;font-size:22px;line-height:1.25;text-transform:uppercase}.lock p{margin:0 0 16px;opacity:.85;font-size:13px}
+.lock h3{margin:0 0 18px;font-size:22px;line-height:1.25;text-transform:uppercase}.lock p{margin:0 0 16px;opacity:.85;font-size:13px}
 .lock form{display:flex;flex-direction:column;gap:10px}
 .lock input{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}.lock input::placeholder{color:rgba(255,255,255,.7)}
 .lock button{font:inherit;font-weight:600;font-size:15px;min-height:44px;border:0;border-radius:10px;background:#fff;color:#0f3f99;cursor:pointer}
 .lock button:disabled{opacity:.7;cursor:wait}
 .pbar{height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#fff;transition:width .15s}
 #err{min-height:18px;font-size:13px}
+.sec{margin-top:18px}.sec h3{font-size:15px;margin:0 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.hb .r{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:7px 0;font-size:13px;cursor:pointer}.hb .r b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .r.sel b{color:var(--ac)}.hb .r.tot{border-top:1px solid var(--bd);padding-top:8px;cursor:default}.hb .r.tot b{font-weight:800}.hb .tr{position:relative;height:22px;background:#eef2f7;border-radius:6px}.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}.hb .tr u{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #0b2f5e}
+.hb .tr span{position:absolute;left:8px;top:2px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}.hb em{font-style:normal;font-weight:700;text-align:right}
+.scroll{overflow:auto;max-height:560px;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:#f1f5fb;font-weight:700;color:#1e3a5f;z-index:1}th.l,td.l{text-align:left}td.tp{text-align:left;white-space:normal;min-width:240px}tr.sub td{font-weight:700;background:#f8fafc}tr.grand td{font-weight:800;background:#e8efff}
+td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.tbar input{max-width:260px;font-size:14px;padding:6px 9px}
+.g{color:#15803d}.y{color:#b45309}.rd{color:#b91c1c}
+.menu{display:flex;flex-direction:column;gap:2px}.mi{font:inherit;font-weight:600;font-size:14px;text-align:left;border:0;background:none;color:#334155;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:38px}.mi:hover{background:#f1f5fb}.mi.on{background:var(--ac);color:#fff}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div class="lock" id="lock"><div><h3>Сонгинохайрхан<br>Багийн самбар</h3><p>Линк, шүүлтүүр, гол үзүүлэлтийг харахын тулд нэвтэрнэ үү</p>
+<div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
 <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
 <div id="app" hidden>
 <header><h1>Сонгинохайрхан · Багийн самбар</h1>
 <div class="tabs" role="tablist"><button id="tK" class="on">📊 Үзүүлэлт</button><button id="tL">🔗 Линкүүд</button></div>
 <div class="meta"><span id="per"></span><br><span id="st"></span><button id="rf" type="button">Шинэчлэх</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
 <div class="wrap" id="wrap">
-<aside class="pn" id="side"><h2>Шүүлтүүр</h2>
+<aside class="pn" id="side"><div class="ph"><h2>Цэс</h2><button class="fb" id="fold" type="button" title="Самбарыг нуух">«</button></div><nav id="menu" class="menu"></nav><h2 style="margin-top:16px">Шүүлтүүр</h2>
 <label class="l">Төсөв</label><div class="chips" id="bud"></div>
-<label class="l" for="m1">Графикийн хугацаа (сар)</label><div class="row"><select id="m1" aria-label="Эхлэх сар"></select><select id="m2" aria-label="Дуусах сар"></select></div>
+<label class="l" for="m1">Сарын графикийн хугацаа</label><div class="row"><select id="m1" aria-label="Эхлэх сар"></select><select id="m2" aria-label="Дуусах сар"></select></div>
 <label class="l">Интервал</label><div class="seg" id="iv"><button data-v="m" class="on">Сар</button><button data-v="q">Улирал</button></div>
-<label class="l">Харах</label><div class="seg" id="cum"><button data-v="0" class="on">Сарын</button><button data-v="1">Өссөн</button></div>
+<label class="l">Харах</label><div class="seg" id="cum"><button data-v="0">Сарын</button><button data-v="1" class="on">Өссөн</button></div>
 <label class="l">Нэгж</label><div class="seg" id="unit"><button data-v="1e3">Сая ₮</button><button data-v="1e6" class="on">Тэрбум ₮</button></div>
 <p class="note">Карт дээр дарж графикийг солино. Саарал карт = өгөгдөл хараахан холбогдоогүй.</p>
 </aside>
-<main class="pn" id="kpi"><h2>Гол үзүүлэлтүүд</h2><div class="tiles" id="tiles"></div><div class="cht" id="cht"></div></main>
+<main class="pn" id="kpi"><div class="ph"><h2><span id="kh">Тойм</span> <span class="ctx" id="ctx"></span></h2><button class="fb" id="unf" type="button">» Цэс</button></div><div class="tiles" id="tiles"></div><div class="empty" id="secNote" hidden style="text-align:left;padding:16px;margin-top:16px;background:#f6f8fc;border-radius:12px;color:#334155"></div><div id="money"><div class="two sec"><div><h3 id="hbT">Төсвөөрх биелэлт</h3><div class="hb" id="hb"></div></div><div class="cht" id="cht" style="margin-top:0"></div></div><div class="sec"><div class="tbar"><h3 style="margin:0">Гүйцэтгэлийн хүснэгт</h3><span class="ctx" id="tctx"></span><span style="flex:1"></span><input id="tq" placeholder="Татвар хайх…" aria-label="Татвар хайх"></div><div class="scroll"><table id="tbl"></table></div></div></div></main>
 <main class="pn" id="lnk" hidden><div class="lhead"><input id="q" placeholder="Линк хайх…" aria-label="Линк хайх"><span class="note" id="lc" style="margin:0"></span></div><div id="ll"></div></main>
 </div></div>
 <div id="tip"></div>
@@ -98,7 +110,7 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const nf=(v,d=1)=>v==null||!isFinite(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const k5=s=>String(s).replace(/\s+/g,'').toLowerCase().slice(0,5);
 let PW='',D=null,LINKS=null,CATS=[];
-const S={pick:new Set(),iv:'m',cum:0,unit:1e6,sel:0,m1:1,m2:12,tab:localStorage.getItem('v2tab')||'k'};
+const S={sec:'tov',pick:new Set(),iv:'m',cum:1,unit:1e6,sel:0,m1:1,m2:12,tab:localStorage.getItem('v2tab')||'k'};
 const prog=p=>{$('pb').style.width=Math.round(p)+'%'};
 
 async function decrypt(pw){
@@ -168,18 +180,48 @@ function kpis(){
   const{bs,t}=cur(),[cy,mon]=per(),ytdP=pp(t.ytd_act,t.ytd_plan),exP=t.m_exp==null?null:pp(t.m_exp,t.m_plan);
   const pyY=histYtd(cy-1,mon,bs),gr=pyY&&pyY[1]?(t.ytd_act/pyY[1]*100-100):null;
   return[
-    {n:'Орлогын гүйцэтгэл',v:pctTxt(ytdP),s:`${money(t.ytd_act)} / ${nf(t.ytd_plan/S.unit)}`,p:ytdP,c:colr(ytdP),tip:'Өссөн гүйцэтгэл / өссөн төлөвлөгөө'},
+    S.cum?{n:'Орлогын гүйцэтгэл (өссөн)',v:pctTxt(ytdP),s:`${money(t.ytd_act)} / ${nf(t.ytd_plan/S.unit)}`,p:ytdP,c:colr(ytdP),tip:'Өссөн гүйцэтгэл / өссөн төлөвлөгөө'}:{n:`Орлогын гүйцэтгэл (${mon} сар)`,v:pctTxt(pp(t.m_act,t.m_plan)),s:`${money(t.m_act)} / ${nf(t.m_plan/S.unit)}`,p:pp(t.m_act,t.m_plan),c:colr(pp(t.m_act,t.m_plan)),tip:'Тухайн сарын гүйцэтгэл / сарын төлөвлөгөө'},
     {n:`ХБГ (${mon} сар)`,v:pctTxt(exP),s:t.m_exp==null?'түүх алга':`${money(t.m_exp)} хүлээгдэж буй`,p:exP,c:colr(exP),tip:'Хүлээгдэж буй гүйцэтгэл: өнгөрсөн оны мөн сарын харьцаагаар тооцсон'},
     {n:'Өсөлт',v:gr==null?'—':(gr>0?'+':'')+nf(gr)+'%',s:pyY?`${cy-1} оны мөн үетэй`:'өмнөх оны түүх алга',cls:gr==null?'':gr>=0?'up':'dn',tip:'Өссөн гүйцэтгэл, өмнөх оны мөн үетэй харьцуулсан'},
-    {n:'Өрийн харьцаа',na:1},{n:'Өр барагдуулалт',na:1},{n:'Тайлан хугацаандаа',na:1},{n:'Бүртгэл',na:1},{n:'Процесс ажиллагаа',na:1},{n:'Хугацаандаа төлөлт',na:1},{n:'Цахим төлөлт',na:1}];
+  ];
+}
+const SEC=[['tov','Тойм'],['bur','Бүртгэл'],['tai','Тайлагнал'],['tol','Төлөлт / гүйцэтгэл'],['ham','Хамрагдалт'],['or','Өр барагдуулалт'],['hyn','Хяналт, процесс'],['bus','Бусад']];
+const NA={bur:['Шинээр бүртгэгдсэн ТТ','Идэвхтэй ТТ','Идэвхгүй / түр зогссон','Бүртгэлээс хасагдсан'],tai:['Тайлан хугацаандаа %','Ирүүлээгүй тайлан','Цахимаар тайлагналт %','Тэг тайлан'],
+ tol:['Хугацаандаа төлөлт %','Цахим төлөлт %'],ham:['Нийт баазын эргэц','Идэвхтэй / нийт ТТ','Тайлагнасан / бүртгэлтэй','Салбарын хамрагдалт'],
+ or:['Өрийн үлдэгдэл','Өрийн харьцаа %','12 сараас дээш өр','Барагдуулсан өр'],hyn:['Процесс ажиллагаа','Хяналт шалгалт','Нөхөн ногдуулалт','Гомдол маргаан'],bus:['Буцаан олголт хугацаандаа','Өргөдөл, гомдол']};
+function secK(){const R=kpis(),na=a=>a.map(n=>({n,na:1}));
+  if(S.sec==='tol')return R.concat(na(NA.tol));
+  if(S.sec==='tov')return R.concat(na(['Идэвхтэй ТТ','Тайлан хугацаандаа %','Нийт баазын эргэц','Өрийн харьцаа %','Процесс ажиллагаа']));
+  return na(NA[S.sec]||[]);
+}
+function table(bs,t,all,mon){
+  const q=$('tq').value.trim().toLowerCase();
+  const u=v=>v==null||v===''?'':nf(v/S.unit,2),pc=v=>v==null?'':`<span class="${v>=100?'g':v>=90?'y':'rd'}">${nf(v)}%</span>`,df=v=>v==null?'':`<span class="${v<0?'rd':'g'}">${v>0?'+':''}${u(v)}</span>`;
+  const rows=(D.rows||[]).filter(r=>(all||S.pick.has(r.cat))&&(!q||String(r.type).toLowerCase().includes(q)||r.total_row));
+  $('tctx').textContent=`${all?'Бүх төсөв':bs.map(b=>b.name).join(' + ')} · ${S.unit===1e6?'тэрбум ₮':'сая ₮'} · ${rows.filter(r=>!r.total_row).length} мөр`;
+  const span={};rows.forEach(r=>span[r.cat]=(span[r.cat]||0)+1);let prev=null;
+  let h=`<thead><tr><th class="l">Төсөв</th><th class="l">Татварын төрөл</th><th>Жилийн төлөв</th><th>${mon} сар төлөв</th><th>${mon} сар гүйц</th><th>%</th><th>Өссөн төлөв</th><th>Өссөн гүйц</th><th>%</th><th>Зөрүү (сар)</th><th>Зөрүү (өссөн)</th></tr></thead><tbody>`;
+  for(const r of rows){h+=`<tr class="${r.total_row||r.bold?'sub':''}">${r.cat!==prev?`<td class="l" rowspan="${span[r.cat]}" style="vertical-align:top;font-weight:700">${esc(r.cat)}</td>`:''}<td class="tp">${r.total_row?'Нийт':esc(r.type)}</td><td>${u(r.plan_year)}</td><td>${u(r.m_plan)}</td><td>${u(r.m_act)}</td><td>${pc(r.m_pct)}</td><td>${u(r.ytd_plan)}</td><td class="k">${u(r.ytd_act)}</td><td class="k">${pc(r.ytd_pct)}</td><td>${df(r.m_diff)}</td><td>${df(r.ytd_diff)}</td></tr>`;prev=r.cat}
+  h+=`<tr class="grand"><td class="l" colspan="2">${all?'НИЙТ':'Сонгосон — ДҮН'}</td><td>${u(t.plan_year)}</td><td>${u(t.m_plan)}</td><td>${u(t.m_act)}</td><td>${pc(pp(t.m_act,t.m_plan))}</td><td>${u(t.ytd_plan)}</td><td>${u(t.ytd_act)}</td><td>${pc(pp(t.ytd_act,t.ytd_plan))}</td><td>${df(t.m_act-t.m_plan)}</td><td>${df(t.ytd_act-t.ytd_plan)}</td></tr></tbody>`;
+  $('tbl').innerHTML=rows.length?h:'<tbody><tr><td class="empty">Хүснэгтийн мөр алга</td></tr></tbody>';
 }
 function draw(){
   if(!D)return;const{bs,t,all}=cur(),[cy,mon]=per();
   $('per').textContent=`${D.period||''} · шинэчилсэн ${String(D.generated_at||'').slice(0,16).replace('T',' ')}`;
   $('bud').innerHTML=`<button class="chip${all?' on':''}" data-all>Бүгд</button>`+D.budgets.map(b=>`<button class="chip${!all&&S.pick.has(b.name)?' on':''}" data-b="${esc(b.name)}">${esc(b.name)}<em>${b.ytd_pct==null?'':nf(b.ytd_pct)+'%'}</em></button>`).join('');
-  const K=kpis();
+  const K=secK(),money_on=S.sec==='tov'||S.sec==='tol';if(S.sel>=K.length)S.sel=0;
+  $('menu').innerHTML=SEC.map(([id,n])=>`<button class="mi${id===S.sec?' on':''}" data-s="${id}">${n}</button>`).join('');
+  $('money').hidden=!money_on;$('secNote').hidden=money_on;$('secNote').innerHTML=money_on?'':`<b>${esc(SEC.find(x=>x[0]===S.sec)[1])}</b> хэсгийн өгөгдлийн эх сурвалж (Tableau тайлан) хараахан холбогдоогүй. Аль тайлангаас авахыг тодорхойлсны дараа картууд бодит тоогоор дүүрнэ.`;
+  $('kh').textContent=SEC.find(x=>x[0]===S.sec)[1];
   $('tiles').innerHTML=K.map((k,i)=>k.na?`<button class="t na" data-k="${i}" title="Өгөгдлийн эх сурвалж хараахан холбогдоогүй"><small>${k.n}</small><b>—</b><i>өгөгдөл удахгүй</i><div class="bar"></div></button>`
     :`<button class="t${i===S.sel?' on':''}" data-k="${i}" title="${esc(k.tip)}"><small>${esc(k.n)}</small><b class="${k.cls||''}">${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${k.c}"></div>`}</div></button>`).join('');
+  const unitN=S.unit===1e6?'тэрбум ₮':'сая ₮',modeN=S.cum?'өссөн дүнгээр':mon+' сарын';
+  $('ctx').textContent=`· ${all?'Бүх төсөв':bs.map(b=>b.name).join(' + ')} · ${modeN} · ${unitN} · ${D.period||''}`;
+  const P=S.cum?'ytd_':'m_',items=D.budgets.map(b=>({n:b.name,p:+b[P+'plan']||0,a:+b[P+'act']||0,on:all||S.pick.has(b.name)})).concat([{n:'НИЙТ',p:t[P+'plan'],a:t[P+'act'],tot:1,on:1}]);
+  const hmx=Math.max(1,...items.filter(x=>!x.tot).map(x=>Math.max(x.p,x.a))),W=x=>x.tot?Math.max(x.p,x.a,1):hmx;
+  $('hbT').textContent='Төсвөөрх биелэлт ('+modeN+')';
+  $('hb').innerHTML=items.map(x=>{const q=pp(x.a,x.p);return`<div class="r${x.on&&!all&&!x.tot?' sel':''}${x.tot?' tot':''}" ${x.tot?'':`data-b="${esc(x.n)}"`} data-tip="${esc(x.n+'\nТөлөвлөгөө: '+money(x.p)+'\nГүйцэтгэл: '+money(x.a)+'\nЗөрүү: '+money(x.a-x.p))}" style="${x.on?'':'opacity:.45'}"><b>${esc(x.n)}</b><div class="tr"><i style="width:${(x.a/W(x)*100).toFixed(1)}%;background:${colr(q)}"></i><u style="left:${(x.p/W(x)*100).toFixed(1)}%"></u><span>${nf(x.a/S.unit)}</span></div><em class="${q==null?'':q>=100?'g':q>=90?'y':'rd'}">${pctTxt(q)}</em></div>`}).join('')+'<div class="lg" style="margin-top:8px"><span>Бар = гүйцэтгэл</span><span><i style="border-left:2px dashed #0b2f5e;width:0;height:10px"></i>төлөвлөгөө</span><span class="g">≥100%</span><span class="y">90–99%</span><span class="rd">&lt;90%</span></div>';
+  table(bs,t,all,mon);
   if(K[S.sel].na){$('cht').innerHTML=`<div class="empty">«${esc(K[S.sel].n)}» үзүүлэлтийн өгөгдлийн эх сурвалж хараахан холбогдоогүй байна.</div>`;return}
   let M=months(bs,t).filter(x=>x.m>=S.m1&&x.m<=S.m2);
   if(S.iv==='q'){const g={};M.forEach(x=>{const q=Math.ceil(x.m/3);const o=g[q]||(g[q]={m:q+'-р ул',cy:null,py:null,n:0});
@@ -188,7 +230,9 @@ function draw(){
   const cols=M.map(x=>{const g=x.cy&&x.py&&x.py[1]>0?x.cy[1]/x.py[1]*100-100:null,lab=typeof x.m==='number'?x.m+' сар':x.m,
     tip=`${lab}\n${cy-1} гүйцэтгэл: ${money(x.py&&x.py[1])}\n${cy} гүйцэтгэл: ${money(x.cy&&x.cy[1])}\n${cy} төлөвлөгөө: ${money(x.cy&&x.cy[0])}${x.cy?'\nБиелэлт: '+pctTxt(pp(x.cy[1],x.cy[0])):''}${g==null?'':'\nӨсөлт: '+(g>0?'+':'')+nf(g)+'%'}`;
     return`<div class="c" data-tip="${esc(tip)}">${g==null?'':`<s class="${g<0?'dn':'up'}">${g>0?'+':''}${nf(g,0)}%</s>`}<i style="height:${x.py?H(x.py[1]):0};background:#94a3b8"></i><i style="height:${x.cy?H(x.cy[1]):0};background:${x.cy?colr(pp(x.cy[1],x.cy[0])):'none'}"></i>${x.cy&&x.cy[0]>0?`<u style="bottom:${H(x.cy[0])}"></u>`:''}</div>`}).join('');
-  const hasPy=M.some(x=>x.py);
+  const hasPy=M.some(x=>x.py),hasH=Object.keys(D.hist||{}).length>0;
+  $('cht').hidden=!hasH;$('cht').parentNode.style.gridTemplateColumns=hasH?'':'minmax(0,1fr)';$('m1').disabled=$('m2').disabled=!hasH;
+  if(!hasH)return;
   $('cht').innerHTML=`<h3>${esc(K[S.sel].n)}: сар бүрийн гүйцэтгэл ${cy-1} ба ${cy}${S.cum?' (өссөн дүнгээр)':''}${all?'':' · '+esc(bs.map(b=>b.name).join(' + '))}</h3>
    <div class="lg"><span><i style="background:#94a3b8"></i>${cy-1} гүйцэтгэл</span><span><i style="background:#16a34a"></i>${cy} гүйцэтгэл (өнгө = биелэлт)</span><span><i style="border-top:2px dashed #0b2f5e;height:0"></i>${cy} төлөвлөгөө</span>${hasPy?'':'<span>· Өмнөх оны түүх алга</span>'}</div>
    <div class="bars">${cols}</div><div class="xl">${M.map(x=>`<span>${x.m}</span>`).join('')}</div>`;
@@ -199,12 +243,17 @@ document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.clo
   tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.max(e.clientY-tip.offsetHeight-10,8)+'px'});
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...g.children].forEach(c=>c.classList.toggle('on',c===b));S[g.id]=g.id==='iv'?b.dataset.v:+b.dataset.v;draw()}));
 $('bud').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if('all'in b.dataset)S.pick.clear();else{const n=b.dataset.b;if(!S.pick.size)S.pick=new Set([n]);else S.pick.has(n)?S.pick.delete(n):S.pick.add(n)}draw()});
+$('hb').addEventListener('click',e=>{const r=e.target.closest('[data-b]');if(!r)return;const n=r.dataset.b;S.pick=S.pick.size===1&&S.pick.has(n)?new Set():new Set([n]);draw()});
+$('tq').addEventListener('input',()=>D&&draw());
+$('menu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(b){S.sec=b.dataset.s;S.sel=0;draw()}});
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.t');if(b){S.sel=+b.dataset.k;draw()}});
 ['m1','m2'].forEach(id=>{$(id).innerHTML=[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1}-р сар</option>`).join('');$(id).addEventListener('change',()=>{S.m1=Math.min(+$('m1').value,+$('m2').value);S.m2=Math.max(+$('m1').value,+$('m2').value);draw()})});
 $('m2').value='12';
 function tab(t){S.tab=t;try{localStorage.setItem('v2tab',t)}catch{}$('tK').classList.toggle('on',t==='k');$('tL').classList.toggle('on',t==='l');$('kpi').hidden=t!=='k';$('lnk').hidden=t!=='l';$('wrap').classList.toggle('links',t==='l')}
 $('tK').addEventListener('click',()=>tab('k'));$('tL').addEventListener('click',()=>tab('l'));
 $('q').addEventListener('input',links);
+const fold=f=>{$('wrap').classList.toggle('fold',f);try{localStorage.setItem('v2fold',f?'1':'')}catch{}};
+$('fold').addEventListener('click',()=>fold(true));$('unf').addEventListener('click',()=>fold(false));fold(localStorage.getItem('v2fold')==='1');
 async function refresh(){try{D=await decrypt(PW);draw()}catch(e){}status();loadLinks()}
 $('rf').addEventListener('click',refresh);
 $('out').addEventListener('click',()=>{PW='';D=null;LINKS=null;$('ll').innerHTML='';$('app').hidden=true;$('lock').hidden=false;$('pw').value='';prog(0);$('pw').focus()});
