@@ -2,7 +2,7 @@
 <html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
-<title>Багийн самбар</title>
+<title>Нэгтгэл самбар</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--pn:#fff;--ink:#0b2f5e;--mut:#64748b;--bd:#e3e8f0;--ac:#1557a0;--acs:#e8efff;--up:#15803d;--dn:#b91c1c}
@@ -14,7 +14,7 @@ header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;lette
 .tabs button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;min-height:38px;background:none;color:#fff;cursor:pointer}
 .tabs button.on{background:#fff;color:var(--ac)}
 header .meta{margin-left:auto;font-size:12px;opacity:.9;text-align:right}
-header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:8px}
+header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:10px}header .meta button#rf{margin-left:0}
 .wrap{display:grid;align-items:start;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:0 20px 20px}
 .wrap.links,.wrap.fold{grid-template-columns:minmax(0,1fr)}.wrap.links #side,.wrap.fold #side{display:none}
 .fb{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:var(--ac);border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer}.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ph h2{margin:0}.wrap:not(.fold) #unf{display:none}
@@ -80,15 +80,16 @@ th{position:sticky;top:0;background:#f1f5fb;font-weight:700;color:#1e3a5f;z-inde
 td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.tbar input{max-width:260px;font-size:14px;padding:6px 9px}
 .g{color:#15803d}.y{color:#b45309}.rd{color:#b91c1c}
 .menu{display:flex;flex-direction:column;gap:2px}.mi{font:inherit;font-weight:600;font-size:14px;text-align:left;border:0;background:none;color:#334155;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:38px}.mi:hover{background:#f1f5fb}.mi.on{background:var(--ac);color:#fff}
+.t em.at{display:block;font-style:normal;font-size:11px;color:#64748b;margin-top:6px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
 <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
 <div id="app" hidden>
-<header><h1>Сонгинохайрхан · Багийн самбар</h1>
+<header><h1>Нэгтгэл самбар</h1>
 <div class="tabs" role="tablist"><button id="tK" class="on">📊 Үзүүлэлт</button><button id="tL">🔗 Линкүүд</button></div>
-<div class="meta"><span id="per"></span><br><span id="st"></span><button id="rf" type="button">Шинэчлэх</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
+<div class="meta"><span id="st"></span><span id="per"></span><button id="rf" type="button" title="Хамгийн сүүлийн өгөгдлийг дахин ачаална">⟳ Дахин ачаалах</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
 <div class="wrap" id="wrap">
 <aside class="pn" id="side"><div class="ph"><h2>Цэс</h2><button class="fb" id="fold" type="button" title="Самбарыг нуух">«</button></div><nav id="menu" class="menu"></nav><h2 style="margin-top:16px">Шүүлтүүр</h2>
 <label class="l">Төсөв</label><div class="chips" id="bud"></div>
@@ -125,7 +126,7 @@ async function decrypt(pw){
   }finally{clearInterval(tm)}
 }
 async function status(){try{const s=await (await fetch('tax.status.json?t='+Date.now(),{cache:'no-store'})).json();
-  const at=String(s.at||'').slice(11,16);$('st').textContent=(s.state==='done'?'✓ ':s.state==='error'?'⚠ ':'⏳ ')+(s.msg||'')+(at?' · '+at:'')+(s.state!=='done'&&s.pct!=null?' ('+s.pct+'%)':'');}catch{}}
+  $('st').textContent=s.state==='done'?'':s.state==='error'?'⚠ Шинэчлэхэд алдаа гарлаа · ':'⏳ Шинэ өгөгдөл татаж байна'+(s.pct!=null?' '+s.pct+'%':'')+' · ';}catch{}}
 async function loadLinks(){
   let d=null;
   try{const r=await fetch(`https://api.github.com/gists/${GIST_ID}`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});const f=r.ok?(await r.json()).files?.[GIST_FILE]:null;if(f&&!f.truncated)d=JSON.parse(f.content||'{}')}catch{}
@@ -194,11 +195,11 @@ function secK(){const R=kpis(),na=a=>a.map(n=>({n,na:1}));
   if(S.sec==='tov')return R.concat(na(['Идэвхтэй ТТ','Тайлан хугацаандаа %','Нийт баазын эргэц','Өрийн харьцаа %','Процесс ажиллагаа']));
   return na(NA[S.sec]||[]);
 }
-function table(bs,t,all,mon){
+function table(bs,t,all,mon,asof){
   const q=$('tq').value.trim().toLowerCase();
   const u=v=>v==null||v===''?'':nf(v/S.unit,2),pc=v=>v==null?'':`<span class="${v>=100?'g':v>=90?'y':'rd'}">${nf(v)}%</span>`,df=v=>v==null?'':`<span class="${v<0?'rd':'g'}">${v>0?'+':''}${u(v)}</span>`;
   const rows=(D.rows||[]).filter(r=>(all||S.pick.has(r.cat))&&(!q||String(r.type).toLowerCase().includes(q)||r.total_row));
-  $('tctx').textContent=`${all?'Бүх төсөв':bs.map(b=>b.name).join(' + ')} · ${S.unit===1e6?'тэрбум ₮':'сая ₮'} · ${rows.filter(r=>!r.total_row).length} мөр`;
+  $('tctx').textContent=`${asof} · ${all?'Бүх төсөв':bs.map(b=>b.name).join(' + ')} · ${S.unit===1e6?'тэрбум ₮':'сая ₮'} · ${rows.filter(r=>!r.total_row).length} мөр`;
   const span={};rows.forEach(r=>span[r.cat]=(span[r.cat]||0)+1);let prev=null;
   let h=`<thead><tr><th class="l">Төсөв</th><th class="l">Татварын төрөл</th><th>Жилийн төлөв</th><th>${mon} сар төлөв</th><th>${mon} сар гүйц</th><th>%</th><th>Өссөн төлөв</th><th>Өссөн гүйц</th><th>%</th><th>Зөрүү (сар)</th><th>Зөрүү (өссөн)</th></tr></thead><tbody>`;
   for(const r of rows){h+=`<tr class="${r.total_row||r.bold?'sub':''}">${r.cat!==prev?`<td class="l" rowspan="${span[r.cat]}" style="vertical-align:top;font-weight:700">${esc(r.cat)}</td>`:''}<td class="tp">${r.total_row?'Нийт':esc(r.type)}</td><td>${u(r.plan_year)}</td><td>${u(r.m_plan)}</td><td>${u(r.m_act)}</td><td>${pc(r.m_pct)}</td><td>${u(r.ytd_plan)}</td><td class="k">${u(r.ytd_act)}</td><td class="k">${pc(r.ytd_pct)}</td><td>${df(r.m_diff)}</td><td>${df(r.ytd_diff)}</td></tr>`;prev=r.cat}
@@ -207,22 +208,24 @@ function table(bs,t,all,mon){
 }
 function draw(){
   if(!D)return;const{bs,t,all}=cur(),[cy,mon]=per();
-  $('per').textContent=`${D.period||''} · шинэчилсэн ${String(D.generated_at||'').slice(0,16).replace('T',' ')}`;
+  const pm=String(D.period||'').match(/\d{4}\.(\d{2}\.\d{2})(?:\s+(\d{1,2}:\d{2}))?/),asof=pm?'🕒 '+pm[1]+(pm[2]?' '+pm[2]:''):String(D.period||'');$('per').textContent='';
   $('bud').innerHTML=`<button class="chip${all?' on':''}" data-all>Бүгд</button>`+D.budgets.map(b=>`<button class="chip${!all&&S.pick.has(b.name)?' on':''}" data-b="${esc(b.name)}">${esc(b.name)}<em>${b.ytd_pct==null?'':nf(b.ytd_pct)+'%'}</em></button>`).join('');
+  const at=asof.replace('🕒 ','');
   const K=secK(),money_on=S.sec==='tov'||S.sec==='tol';if(S.sel>=K.length)S.sel=0;
   $('menu').innerHTML=SEC.map(([id,n])=>`<button class="mi${id===S.sec?' on':''}" data-s="${id}">${n}</button>`).join('');
-  $('money').hidden=!money_on;$('secNote').hidden=money_on;$('secNote').innerHTML=money_on?'':`<b>${esc(SEC.find(x=>x[0]===S.sec)[1])}</b> хэсгийн өгөгдлийн эх сурвалж (Tableau тайлан) хараахан холбогдоогүй. Аль тайлангаас авахыг тодорхойлсны дараа картууд бодит тоогоор дүүрнэ.`;
+  $('money').hidden=!money_on;$('secNote').hidden=money_on;$('secNote').innerHTML=money_on?'':`<b>${esc(SEC.find(x=>x[0]===S.sec)[1])}</b> хэсгийн өгөгдөл удахгүй нэмэгдэнэ.`;
   $('kh').textContent=SEC.find(x=>x[0]===S.sec)[1];
-  $('tiles').innerHTML=K.map((k,i)=>k.na?`<button class="t na" data-k="${i}" title="Өгөгдлийн эх сурвалж хараахан холбогдоогүй"><small>${k.n}</small><b>—</b><i>өгөгдөл удахгүй</i><div class="bar"></div></button>`
-    :`<button class="t${i===S.sel?' on':''}" data-k="${i}" title="${esc(k.tip)}"><small>${esc(k.n)}</small><b class="${k.cls||''}">${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${k.c}"></div>`}</div></button>`).join('');
+  $('ctx').innerHTML=money_on?`· <b>${esc(asof)}</b> · ${esc(all?'Бүх төсөв':bs.map(b=>b.name).join(' + '))} · ${S.cum?'өссөн дүнгээр':mon+' сарын'} · ${S.unit===1e6?'тэрбум ₮':'сая ₮'}`:'· өгөгдөл холбогдоогүй';
+  $('tiles').innerHTML=K.map((k,i)=>k.na?`<button class="t na" data-k="${i}" title="Өгөгдөл удахгүй"><small>${k.n}</small><b>—</b><i>өгөгдөл удахгүй</i><div class="bar"></div><em class="at">шинэчлэгдээгүй</em></button>`
+    :`<button class="t${i===S.sel?' on':''}" data-k="${i}" title="${esc(k.tip)}"><small>${esc(k.n)}</small><b class="${k.cls||''}">${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${k.c}"></div>`}</div><em class="at">🕒 ${esc(at)}</em></button>`).join('');
   const unitN=S.unit===1e6?'тэрбум ₮':'сая ₮',modeN=S.cum?'өссөн дүнгээр':mon+' сарын';
-  $('ctx').textContent=`· ${all?'Бүх төсөв':bs.map(b=>b.name).join(' + ')} · ${modeN} · ${unitN} · ${D.period||''}`;
+  
   const P=S.cum?'ytd_':'m_',items=D.budgets.map(b=>({n:b.name,p:+b[P+'plan']||0,a:+b[P+'act']||0,on:all||S.pick.has(b.name)})).concat([{n:'НИЙТ',p:t[P+'plan'],a:t[P+'act'],tot:1,on:1}]);
   const hmx=Math.max(1,...items.filter(x=>!x.tot).map(x=>Math.max(x.p,x.a))),W=x=>x.tot?Math.max(x.p,x.a,1):hmx;
-  $('hbT').textContent='Төсвөөрх биелэлт ('+modeN+')';
+  $('hbT').innerHTML='Төсвөөрх биелэлт <span class="ctx">· '+esc(modeN)+' · '+esc(asof)+'</span>';
   $('hb').innerHTML=items.map(x=>{const q=pp(x.a,x.p);return`<div class="r${x.on&&!all&&!x.tot?' sel':''}${x.tot?' tot':''}" ${x.tot?'':`data-b="${esc(x.n)}"`} data-tip="${esc(x.n+'\nТөлөвлөгөө: '+money(x.p)+'\nГүйцэтгэл: '+money(x.a)+'\nЗөрүү: '+money(x.a-x.p))}" style="${x.on?'':'opacity:.45'}"><b>${esc(x.n)}</b><div class="tr"><i style="width:${(x.a/W(x)*100).toFixed(1)}%;background:${colr(q)}"></i><u style="left:${(x.p/W(x)*100).toFixed(1)}%"></u><span>${nf(x.a/S.unit)}</span></div><em class="${q==null?'':q>=100?'g':q>=90?'y':'rd'}">${pctTxt(q)}</em></div>`}).join('')+'<div class="lg" style="margin-top:8px"><span>Бар = гүйцэтгэл</span><span><i style="border-left:2px dashed #0b2f5e;width:0;height:10px"></i>төлөвлөгөө</span><span class="g">≥100%</span><span class="y">90–99%</span><span class="rd">&lt;90%</span></div>';
-  table(bs,t,all,mon);
-  if(K[S.sel].na){$('cht').innerHTML=`<div class="empty">«${esc(K[S.sel].n)}» үзүүлэлтийн өгөгдлийн эх сурвалж хараахан холбогдоогүй байна.</div>`;return}
+  table(bs,t,all,mon,asof);
+  if(K[S.sel].na){$('cht').innerHTML=`<div class="empty">«${esc(K[S.sel].n)}» үзүүлэлтийн өгөгдөл удахгүй нэмэгдэнэ.</div>`;return}
   let M=months(bs,t).filter(x=>x.m>=S.m1&&x.m<=S.m2);
   if(S.iv==='q'){const g={};M.forEach(x=>{const q=Math.ceil(x.m/3);const o=g[q]||(g[q]={m:q+'-р ул',cy:null,py:null,n:0});
       ['cy','py'].forEach(k=>{if(x[k]){if(S.cum)o[k]=x[k];else o[k]=o[k]?[o[k][0]+x[k][0],o[k][1]+x[k][1]]:[...x[k]]}})});M=Object.values(g)}
