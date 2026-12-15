@@ -12,17 +12,17 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px
 header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
 .tabs button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;min-height:38px;background:none;color:#fff;cursor:pointer}
-.tabs button.on{background:#fff;color:var(--ac)}
+.tabs button.on{background:#fff;color:var(--ac)}.tabs .mi{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;min-height:38px;background:none;color:#fff;cursor:pointer}.tabs .mi.on{background:#fff;color:var(--ac)}
 header .meta{margin-left:auto;font-size:12px;opacity:.9;text-align:right}
 header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:10px}header .meta button#rf{margin-left:0}
-.wrap{display:grid;align-items:start;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:0 20px 20px}
+.wrap{display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:16px;padding:0 20px 20px}
 .wrap.links,.wrap.fold{grid-template-columns:minmax(0,1fr)}.wrap.links #side,.wrap.fold #side{display:none}
 .fb{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:var(--ac);border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer}.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ph h2{margin:0}.wrap:not(.fold) #unf{display:none}
 @media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 12px 16px}}
 .pn{background:var(--pn);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 h2{font-size:15px;margin:0 0 10px;font-weight:700;color:var(--ink)}
 label.l{display:block;font-size:13px;font-weight:600;color:#334155;margin:12px 0 4px}
-input{font:inherit;font-size:16px;width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
+input:not([type=checkbox]){font:inherit;font-size:16px;width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
 select{font:inherit;font-size:14px;width:100%;padding:7px 4px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
 .row{display:flex;gap:6px}
 .seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
@@ -31,7 +31,7 @@ select{font:inherit;font-size:14px;width:100%;padding:7px 4px;border:1px solid v
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{flex:none;font-weight:600;padding:6px 10px;border:1px solid var(--bd);border-radius:99px}.chip.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
 .chip em{font-style:normal;font-size:11px;margin-left:4px;opacity:.8}
 button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tiles .t{padding:6px 12px;min-width:250px}.tiles .t b{font-size:19px;display:inline;margin-right:8px}.tiles .t i{display:inline}.tiles .t small{font-size:12px}.tiles .t .bar{margin-top:4px}.tiles .t em.at{margin-top:2px;font-size:10.5px}.t{cursor:default!important}
 @media(max-width:1100px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .t{text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .15s}
@@ -41,14 +41,6 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .t i{display:block;font-style:normal;font-size:12.5px;font-weight:500;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t.na b{color:#b6c2d3}.up{color:var(--up)!important}.dn{color:var(--dn)!important}
 .bar{height:4px;border-radius:2px;background:var(--bd);margin-top:6px}.bar div{height:100%;border-radius:2px}
-.cht{margin-top:16px}.cht h3{font-size:14px;margin:0 0 4px}.lg{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.bars{display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:1px solid var(--bd)}
-.bars .c{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;position:relative}
-.bars .c i{flex:1;max-width:28px;border-radius:4px 4px 0 0;transition:height .3s}
-.bars .c u{position:absolute;left:8%;right:8%;border-top:2px dashed #0b2f5e;opacity:.55}
-.bars .c:hover{background:var(--acs);border-radius:6px 6px 0 0}
-.bars .c s{position:absolute;top:-2px;font-size:10px;text-decoration:none;font-weight:600}
-.xl{display:flex;gap:6px;font-size:11px;color:var(--mut);margin-top:3px}.xl span{flex:1;text-align:center}
 .note{font-size:12px;color:var(--mut);margin-top:10px}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#0b2f5e;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;white-space:pre;display:none}
@@ -75,31 +67,144 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .hb .r.sel b{color:var(--ac)}.hb .r.tot{border-top:1px solid var(--bd);padding-top:8px;cursor:default}.hb .r.tot b{font-weight:800}.hb .tr{position:relative;height:22px;background:#eef2f7;border-radius:6px}.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}.hb .tr u{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #0b2f5e}
 .hb .tr span{position:absolute;left:8px;top:2px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}.hb em{font-style:normal;font-weight:700;text-align:right}
 .scroll{overflow:auto;max-height:560px;border:1px solid var(--bd);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-th{position:sticky;top:0;background:#f1f5fb;font-weight:700;color:#1e3a5f;z-index:1}th.l,td.l{text-align:left}td.tp{text-align:left;white-space:normal;min-width:240px}tr.sub td{font-weight:700;background:#f8fafc}tr.grand td{font-weight:800;background:#e8efff}
+th.l,td.l{text-align:left}td.tp{text-align:left;white-space:normal;min-width:240px}tr.sub td{font-weight:700;background:#f8fafc}tr.grand td{font-weight:800;background:#e8efff}
 td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.tbar input{max-width:260px;font-size:14px;padding:6px 9px}
 .g{color:#15803d}.y{color:#b45309}.rd{color:#b91c1c}
 .menu{display:flex;flex-direction:column;gap:2px}.mi{font:inherit;font-weight:600;font-size:14px;text-align:left;border:0;background:none;color:#334155;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:38px}.mi:hover{background:#f1f5fb}.mi.on{background:var(--ac);color:#fff}
 .t em.at{display:block;font-style:normal;font-size:11px;color:#64748b;margin-top:6px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style><style id="taxCss">
+  .tax-ov { position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, .55); backdrop-filter: blur(3px); padding: 12px; }
+  .tax-win { background: var(--panel, #fff); color: var(--ink, #0f172a); border-radius: 14px; height: 100%; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .tax-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #163580; color: #fff; }
+  .tax-top h3 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; line-height: 1.25; }
+  .tax-top small { display: block; font-weight: 400; opacity: .8; font-size: 12px; }
+  .tax-top button { border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.12); color: #fff; border-radius: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+  .tax-top button:hover { background: rgba(255,255,255,.25); }
+  .tax-scroll { flex: 1; overflow: auto; padding: 14px 16px 18px; }
+  .tax-login { max-width: 360px; margin: 12vh auto; display: grid; gap: 10px; }
+  .tax-login[hidden], .tax-sheet[hidden] { display: none; }
+  .tax-login input { padding: 10px 12px; font-size: 15px; border: 1px solid var(--line, #cbd5e1); border-radius: 8px; }
+  .tax-kpi { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
+  .tax-kpi > div, .tax-bud > div { border: 1px solid var(--line, #e2e8f0); border-radius: 10px; padding: 10px 12px; background: var(--bg2, #f8fafc); }
+  .tax-kpi span, .tax-bud span { font-size: 12px; color: var(--mute, #64748b); display: block; }
+  .tax-kpi > div { background: #fff; border: 2px solid #cbd5e1; border-left: 6px solid #1565c0; box-shadow: 0 3px 10px rgba(15,23,42,.12); padding: 12px 14px !important; }
+  .tax-kpi > div:nth-child(3) b { color: #0e7490; } .tax-kpi > div:nth-child(4) b { color: #15803d; }
+  .tax-kpi > div:nth-child(2) { border-left-color: #64748b; } .tax-kpi > div:nth-child(3) { border-left-color: #0891b2; } .tax-kpi > div:nth-child(4) { border-left-color: #16a34a; } .tax-kpi > div:nth-child(5) { border-left-color: #dc2626; }
+  .tax-kpi span { font-size: 15px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  .tax-kpi b { font-size: 30px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
+  .tax-kpi .main { background: linear-gradient(135deg, #163580, #1565c0); color: #fff; border: 0; }
+  .tax-kpi .main span { color: #fff; }
+  .tax-kpi .main b { font-size: 40px; color: #fff; }
+  .tax-kpi .main { box-shadow: 0 4px 14px rgba(22,53,128,.35); }
+  .tax-bud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .tax-bud b { font-size: 18px; } .tax-bud em { font-style: normal; font-size: 12px; color: var(--mute, #64748b); float: right; margin-top: 4px; }
+  .tax-st { font-size: 12px; margin-top: 6px; opacity: .9; line-height: 1.35; }
+  .tax-st .tax-bar { margin-top: 3px; }
+  .tax-bar { height: 7px; background: rgba(100,116,139,.2); border-radius: 9px; overflow: hidden; margin-top: 6px; }
+  .tax-bar i { display: block; height: 100%; border-radius: 9px; }
+  .tax-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tax-tabs button { border: 1px solid #c7d2fe; background: #eef2ff; color: #1e3a8a; border-radius: 999px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
+  .tax-tabs button.on { background: #163580; color: #fff; border-color: #163580; }
+  .tax-tabs button em { font-style: normal; opacity: .75; margin-left: 6px; font-weight: 500; }
+  .tax-chk { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #c7d2fe; background: #fff; color: #1e3a8a; border-radius: 999px; padding: 5px 12px; font-weight: 600; cursor: pointer; user-select: none; }
+  .tax-chk.on { background: #eef2ff; border-color: #6366f1; } .tax-chk input { margin: 0; accent-color: #163580; }
+  .tax-chk em { font-style: normal; font-weight: 500; }
+  .tax-kpim > div { border-width: 1px !important; box-shadow: none !important; padding: 8px 12px !important; }
+  .tax-kpim b { font-size: 22px !important; } .tax-kpim .main { background: linear-gradient(135deg, #0f766e, #0d9488) !important; } .tax-kpim span { font-size: 13px !important; }
+  .tax-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 6px; }
+  .tax-charts .tax-chart { align-content: start; margin-top: 0; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; gap: 8px; }
+  .tax-charts h5 { margin: 0 0 2px; font-size: 14px; }
+  .tax-charts .r { grid-template-columns: 170px 1fr 64px; font-size: 12.5px; } .tax-charts .r b { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tax-charts .r .pct { font-size: 13px; }
+  .tax-yoy { grid-column: 1 / -1; }
+  .tax-yoy .cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 190px; border-bottom: 1px solid #cbd5e1; padding-top: 14px; }
+  .tax-yoy .c { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+  .tax-yoy .c i { display: block; width: 42%; border-radius: 3px 3px 0 0; min-height: 1px; }
+  .tax-yoy .c u { position: absolute; left: 4%; right: 4%; border-top: 2px dashed #0f172a; }
+  .tax-yoy .c s { position: absolute; top: -14px; left: 0; right: 0; text-align: center; font: 700 10.5px Arial; text-decoration: none; }
+  .tax-yoy .ax { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; font-size: 11.5px; text-align: center; color: #475569; margin-top: 3px; }
+  .tax-yoy .md button { font-size: 12px; padding: 2px 8px; margin-left: 4px; }
+  @media (max-width: 900px) { .tax-charts { grid-template-columns: 1fr; } }
+  .tax-note { font-size: 12px; color: var(--mute, #64748b); margin: 0 0 8px; text-align: center; }
+  .tax-p2 { display: none; }
+  .tax-chart { margin-top: 18px; display: grid; gap: 14px; }
+  .tax-chart .r { display: grid; grid-template-columns: 200px 1fr 80px; align-items: center; gap: 10px; font-size: 14px; }
+  .tax-chart .r b { font-size: 15px; } .tax-chart .r .pct { font-weight: 800; font-size: 18px; text-align: right; }
+  .tax-chart .bars { display: grid; gap: 3px; }
+  .tax-chart .bars i { display: block; height: 16px; border-radius: 4px; font: 600 11px Arial; color: #fff; padding-left: 6px; line-height: 16px; white-space: nowrap; }
+  .tax-chart .lg { font-size: 12px; color: #475569; } .tax-chart .lg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin: 0 4px 0 12px; }
+  .tax-sheet { font-family: Calibri, Arial, sans-serif; }
+  .tax-tbl { margin: 0 auto; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; background: #fff; color: #111; }
+  .tax-tbl td, .tax-tbl th { display: table-cell !important; }
+  .tax-tbl th, .tax-tbl td { border: 1px solid #c6ccd6; padding: 1px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+  .tax-tbl thead th { background: #dbe5f1; font-weight: 700; text-align: center; white-space: normal; position: sticky; z-index: 1; }
+  .tax-tbl thead tr:first-child th { top: 0; } .tax-tbl thead tr:nth-child(2) th { top: 21px; }
+  .tax-tbl td.tax-n { text-align: right; font-variant-numeric: tabular-nums; }
+  .tax-tbl td.tax-cat { font-weight: 700; background: #f1f5fb; white-space: normal; text-align: center; }
+  .tax-tbl td.tax-key { font-weight: 800; font-size: 13px; background: #fffbe6; }
+  .tax-tbl tr.tax-sub td { font-weight: 700; }
+  .tax-tbl tr.tax-grand td { font-weight: 800; background: #163580; color: #fff; font-size: 13.5px; }
+  .tax-tbl tbody tr:hover td { background: #eef4ff; }
+  .tax-kpi b.tax-r { color: #b91c1c; } .tax-kpi b.tax-g { color: #15803d; }
+  .tax-g { color: #15803d; } .tax-r { color: #b91c1c; } .tax-y { color: #b45309; }
+  .tax-tbl tr.tax-grand .tax-g, .tax-tbl tr.tax-grand .tax-r, .tax-tbl tr.tax-grand .tax-y { color: #fff; }
+  @media (max-width: 900px) { .tax-kpi { grid-template-columns: 1fr 1fr; } .tax-kpi .main { grid-column: 1 / -1; } }
+  @media print {
+    @page { size: A4 landscape; margin: 7mm; }
+    html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+    body > *:not(#taxOv) { display: none !important; }
+    .tax-top, .tax-login, .tax-tabs, .tax-note { display: none !important; }
+    #taxSheet > .tax-kpi { display: grid !important; margin: 2px 0 5px; } #taxSheet > .tax-kpi > div { padding: 3px 8px !important; border-width: 1px !important; border-left-width: 4px !important; }
+    #taxSheet > .tax-kpi span { font-size: 9px; margin: 0; } #taxSheet > .tax-kpi b { font-size: 13px !important; } #taxSheet > .tax-kpi .main { display: flex; align-items: center; gap: 8px; }
+    .tax-ov, .tax-win, .tax-scroll { position: static !important; inset: auto; height: auto !important; overflow: visible !important; padding: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; backdrop-filter: none !important; display: block !important; }
+    #taxSheet { zoom: var(--tax-zoom, 1); }
+    #taxOv { filter: none !important; }
+    .tax-tbl { font-size: 8.4px; width: 100% !important; }
+    .tax-tbl td.tax-key { font-size: 8.8px; }
+    .tax-tbl col:nth-child(1) { width: 7% !important; } .tax-tbl col:nth-child(2) { width: 21% !important; }
+    .tax-tbl col:nth-child(3), .tax-tbl col:nth-child(7), .tax-tbl col:nth-child(8) { width: 9% !important; }
+    .tax-tbl col:nth-child(4), .tax-tbl col:nth-child(5) { width: 8% !important; }
+    .tax-tbl col:nth-child(6), .tax-tbl col:nth-child(9) { width: 5% !important; }
+    .tax-tbl col:nth-child(10), .tax-tbl col:nth-child(11) { width: 9.5% !important; }
+    .tax-tbl td.tax-n { text-overflow: clip; overflow: visible; }
+    .tax-tbl td.tax-cat { font-size: 9px; }
+    .tax-tbl tr.tax-grand td { font-size: 9.5px; }
+    .tax-tbl tbody tr:nth-child(even):not(.tax-sub):not(.tax-grand) td:not(.tax-cat):not(.tax-key) { background: #f7f9fc; }
+    .tax-tbl tr.tax-sub td { background: #e8eef8 !important; border-top: 1.2px solid #8aa0c8; }
+    .tax-kpi > div { box-shadow: none !important; }
+    .tax-tbl th, .tax-tbl td { padding: 0 3px; line-height: 1.25; }
+    .tax-tbl tr { height: auto !important; }
+    .tax-kpi { grid-template-columns: 1.4fr repeat(4, 1fr) !important; } .tax-kpi .main { grid-column: auto !important; }
+    .tax-bud { grid-template-columns: repeat(3, 1fr) !important; }
+    .tax-tbl thead th { position: static; }
+    .tax-kpi, .tax-bud { gap: 4px; margin-bottom: 4px; } .tax-kpi > div, .tax-bud > div { padding: 3px 6px; }
+    .tax-kpi b { font-size: 13px; } .tax-kpi .main b { font-size: 16px; } .tax-bud b { font-size: 11px; } .tax-bar { display: none; }
+    .tax-tabs { display: none !important; }
+    .tax-p2 { display: none !important; }
+    .tax-p2 .tax-kpi { display: grid !important; }
+    .tax-p2 .tax-kpi b { font-size: 22px; } .tax-p2 .tax-kpi .main b { font-size: 30px; }
+    .tax-ptitle { display: block !important; font: 700 12px Arial; margin-bottom: 4px; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+<style>
+#taxHost .tax-ov{position:static;inset:auto;background:none;backdrop-filter:none;padding:0;z-index:auto}
+#taxHost .tax-win{height:auto;box-shadow:none;border:1px solid var(--bd);border-radius:12px}
+#taxHost .tax-scroll{overflow:visible}#taxHost [data-chart]{display:none}#taxHost .tax-kpi{display:none}#taxHost .tax-tbl{width:100%!important;font-size:13.5px}#taxHost .tax-tbl td.tax-key{font-size:14px}#taxHost .tax-scroll{padding:10px 12px 14px}#taxHost .tax-tabs{margin-bottom:8px}#taxHost #taxSheet:not([hidden]){display:flex;flex-direction:column}#taxHost .tax-charts{order:2}#taxHost .tax-charts{margin:14px 0 18px}#taxHost .tax-close{display:none}
+@media print{body>#app{display:block!important}#app>header,#side,#kpi>.ph,#tiles,#lock,#tip{display:none!important}#app .wrap{display:block!important;padding:0!important}#kpi{box-shadow:none!important;padding:0!important;border-radius:0!important;background:none!important}body{background:#fff!important}#taxHost{margin:0!important}#taxHost .tax-charts{display:none!important}#taxHost .tax-win{border:0!important}}
+</style>
+</head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
 <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
 <div id="app" hidden>
 <header><h1>Нэгтгэл самбар</h1>
-<div class="tabs" role="tablist"><button id="tK" class="on">📊 Үзүүлэлт</button><button id="tL">🔗 Линкүүд</button></div>
+<nav class="tabs" role="tablist"><span id="menu" style="display:contents"></span><button id="tK" hidden></button><button id="tL">🔗 Линкүүд</button></nav>
 <div class="meta"><span id="st"></span><span id="per"></span><button id="rf" type="button" title="Хамгийн сүүлийн өгөгдлийг дахин ачаална">⟳ Дахин ачаалах</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
 <div class="wrap" id="wrap">
-<aside class="pn" id="side"><div class="ph"><h2>Цэс</h2><button class="fb" id="fold" type="button" title="Самбарыг нуух">«</button></div><nav id="menu" class="menu"></nav><h2 style="margin-top:16px">Шүүлтүүр</h2>
-<label class="l">Төсөв</label><div class="chips" id="bud"></div>
-<label class="l" for="m1">Сарын графикийн хугацаа</label><div class="row"><select id="m1" aria-label="Эхлэх сар"></select><select id="m2" aria-label="Дуусах сар"></select></div>
-<label class="l">Интервал</label><div class="seg" id="iv"><button data-v="m" class="on">Сар</button><button data-v="q">Улирал</button></div>
-<label class="l">Харах</label><div class="seg" id="cum"><button data-v="0">Сарын</button><button data-v="1" class="on">Өссөн</button></div>
-<label class="l">Нэгж</label><div class="seg" id="unit"><button data-v="1e3">Сая ₮</button><button data-v="1e6" class="on">Тэрбум ₮</button></div>
-<p class="note">Карт дээр дарж графикийг солино. Саарал карт = өгөгдөл хараахан холбогдоогүй.</p>
-</aside>
-<main class="pn" id="kpi"><div class="ph"><h2><span id="kh">Тойм</span> <span class="ctx" id="ctx"></span></h2><button class="fb" id="unf" type="button">» Цэс</button></div><div class="tiles" id="tiles"></div><div class="empty" id="secNote" hidden style="text-align:left;padding:16px;margin-top:16px;background:#f6f8fc;border-radius:12px;color:#334155"></div><div id="money"><div class="two sec"><div><h3 id="hbT">Төсвөөрх биелэлт</h3><div class="hb" id="hb"></div></div><div class="cht" id="cht" style="margin-top:0"></div></div><div class="sec"><div class="tbar"><h3 style="margin:0">Гүйцэтгэлийн хүснэгт</h3><span class="ctx" id="tctx"></span><span style="flex:1"></span><input id="tq" placeholder="Татвар хайх…" aria-label="Татвар хайх"></div><div class="scroll"><table id="tbl"></table></div></div></div></main>
+
+<main class="pn" id="kpi"><div class="ph"><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div class="tiles" id="tiles"></div><div id="taxHost"></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
 <main class="pn" id="lnk" hidden><div class="lhead"><input id="q" placeholder="Линк хайх…" aria-label="Линк хайх"><span class="note" id="lc" style="margin:0"></span></div><div id="ll"></div></main>
 </div></div>
 <div id="tip"></div>
@@ -111,7 +216,7 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const nf=(v,d=1)=>v==null||!isFinite(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const k5=s=>String(s).replace(/\s+/g,'').toLowerCase().slice(0,5);
 let PW='',D=null,LINKS=null,CATS=[];
-const S={sec:'tov',pick:new Set(),iv:'m',cum:1,unit:1e6,sel:0,m1:1,m2:12,tab:localStorage.getItem('v2tab')||'k'};
+const S={sec:'tol',pick:new Set(),iv:'m',cum:1,unit:1e6,sel:0,m1:1,m2:12,tab:localStorage.getItem('v2tab')||'k'};
 const prog=p=>{$('pb').style.width=Math.round(p)+'%'};
 
 async function decrypt(pw){
@@ -174,7 +279,7 @@ function months(bs,t){ // [{m, cy:[plan,act]|null, py:[plan,act]|null}] сары
   const val=(y,m)=>{if(y===cy&&m>mon)return null;const c=ytd(y,m);if(!c||S.cum||m===1)return c;if(y===cy&&m===mon)return[t.m_plan,t.m_act];const q=ytd(y,m-1);return q?[c[0]-q[0],c[1]-q[1]]:null};
   return[...Array(12)].map((_,i)=>({m:i+1,cy:val(cy,i+1),py:val(py,i+1)}));
 }
-const money=v=>v==null?'—':nf(v/S.unit)+(S.unit===1e6?' тэрбум':' сая');
+const money=v=>v==null?'—':nf(v/S.unit)+(' тэрбум');
 const pctTxt=v=>v==null?'—':nf(v)+'%';
 const colr=p=>p==null?'#94a3b8':p>=100?'#16a34a':p>=90?'#d97706':'#dc2626';
 function kpis(){
@@ -186,15 +291,9 @@ function kpis(){
     {n:'Өсөлт',v:gr==null?'—':(gr>0?'+':'')+nf(gr)+'%',s:pyY?`${cy-1} оны мөн үетэй`:'өмнөх оны түүх алга',cls:gr==null?'':gr>=0?'up':'dn',tip:'Өссөн гүйцэтгэл, өмнөх оны мөн үетэй харьцуулсан'},
   ];
 }
-const SEC=[['tov','Тойм'],['bur','Бүртгэл'],['tai','Тайлагнал'],['tol','Төлөлт / гүйцэтгэл'],['ham','Хамрагдалт'],['or','Өр барагдуулалт'],['hyn','Хяналт, процесс'],['bus','Бусад']];
-const NA={bur:['Шинээр бүртгэгдсэн ТТ','Идэвхтэй ТТ','Идэвхгүй / түр зогссон','Бүртгэлээс хасагдсан'],tai:['Тайлан хугацаандаа %','Ирүүлээгүй тайлан','Цахимаар тайлагналт %','Тэг тайлан'],
- tol:['Хугацаандаа төлөлт %','Цахим төлөлт %'],ham:['Нийт баазын эргэц','Идэвхтэй / нийт ТТ','Тайлагнасан / бүртгэлтэй','Салбарын хамрагдалт'],
- or:['Өрийн үлдэгдэл','Өрийн харьцаа %','12 сараас дээш өр','Барагдуулсан өр'],hyn:['Процесс ажиллагаа','Хяналт шалгалт','Нөхөн ногдуулалт','Гомдол маргаан'],bus:['Буцаан олголт хугацаандаа','Өргөдөл, гомдол']};
-function secK(){const R=kpis(),na=a=>a.map(n=>({n,na:1}));
-  if(S.sec==='tol')return R.concat(na(NA.tol));
-  if(S.sec==='tov')return R.concat(na(['Идэвхтэй ТТ','Тайлан хугацаандаа %','Нийт баазын эргэц','Өрийн харьцаа %','Процесс ажиллагаа']));
-  return na(NA[S.sec]||[]);
-}
+const SEC=[['tol','Орлогын гүйцэтгэл']];
+const NA={};
+function secK(){return kpis()}
 function table(bs,t,all,mon,asof){
   const q=$('tq').value.trim().toLowerCase();
   const u=v=>v==null||v===''?'':nf(v/S.unit,2),pc=v=>v==null?'':`<span class="${v>=100?'g':v>=90?'y':'rd'}">${nf(v)}%</span>`,df=v=>v==null?'':`<span class="${v<0?'rd':'g'}">${v>0?'+':''}${u(v)}</span>`;
@@ -207,62 +306,244 @@ function table(bs,t,all,mon,asof){
   $('tbl').innerHTML=rows.length?h:'<tbody><tr><td class="empty">Хүснэгтийн мөр алга</td></tr></tbody>';
 }
 function draw(){
-  if(!D)return;const{bs,t,all}=cur(),[cy,mon]=per();
-  const pm=String(D.period||'').match(/\d{4}\.(\d{2}\.\d{2})(?:\s+(\d{1,2}:\d{2}))?/),asof=pm?'🕒 '+pm[1]+(pm[2]?' '+pm[2]:''):String(D.period||'');$('per').textContent='';
-  $('bud').innerHTML=`<button class="chip${all?' on':''}" data-all>Бүгд</button>`+D.budgets.map(b=>`<button class="chip${!all&&S.pick.has(b.name)?' on':''}" data-b="${esc(b.name)}">${esc(b.name)}<em>${b.ytd_pct==null?'':nf(b.ytd_pct)+'%'}</em></button>`).join('');
-  const at=asof.replace('🕒 ','');
-  const K=secK(),money_on=S.sec==='tov'||S.sec==='tol';if(S.sel>=K.length)S.sel=0;
-  $('menu').innerHTML=SEC.map(([id,n])=>`<button class="mi${id===S.sec?' on':''}" data-s="${id}">${n}</button>`).join('');
-  $('money').hidden=!money_on;$('secNote').hidden=money_on;$('secNote').innerHTML=money_on?'':`<b>${esc(SEC.find(x=>x[0]===S.sec)[1])}</b> хэсгийн өгөгдөл удахгүй нэмэгдэнэ.`;
-  $('kh').textContent=SEC.find(x=>x[0]===S.sec)[1];
-  $('ctx').innerHTML=money_on?`· <b>${esc(asof)}</b> · ${esc(all?'Бүх төсөв':bs.map(b=>b.name).join(' + '))} · ${S.cum?'өссөн дүнгээр':mon+' сарын'} · ${S.unit===1e6?'тэрбум ₮':'сая ₮'}`:'· өгөгдөл холбогдоогүй';
-  $('tiles').innerHTML=K.map((k,i)=>k.na?`<button class="t na" data-k="${i}" title="Өгөгдөл удахгүй"><small>${k.n}</small><b>—</b><i>өгөгдөл удахгүй</i><div class="bar"></div><em class="at">шинэчлэгдээгүй</em></button>`
-    :`<button class="t${i===S.sel?' on':''}" data-k="${i}" title="${esc(k.tip)}"><small>${esc(k.n)}</small><b class="${k.cls||''}">${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${k.c}"></div>`}</div><em class="at">🕒 ${esc(at)}</em></button>`).join('');
-  const unitN=S.unit===1e6?'тэрбум ₮':'сая ₮',modeN=S.cum?'өссөн дүнгээр':mon+' сарын';
-  
-  const P=S.cum?'ytd_':'m_',items=D.budgets.map(b=>({n:b.name,p:+b[P+'plan']||0,a:+b[P+'act']||0,on:all||S.pick.has(b.name)})).concat([{n:'НИЙТ',p:t[P+'plan'],a:t[P+'act'],tot:1,on:1}]);
-  const hmx=Math.max(1,...items.filter(x=>!x.tot).map(x=>Math.max(x.p,x.a))),W=x=>x.tot?Math.max(x.p,x.a,1):hmx;
-  $('hbT').innerHTML='Төсвөөрх биелэлт <span class="ctx">· '+esc(modeN)+' · '+esc(asof)+'</span>';
-  $('hb').innerHTML=items.map(x=>{const q=pp(x.a,x.p);return`<div class="r${x.on&&!all&&!x.tot?' sel':''}${x.tot?' tot':''}" ${x.tot?'':`data-b="${esc(x.n)}"`} data-tip="${esc(x.n+'\nТөлөвлөгөө: '+money(x.p)+'\nГүйцэтгэл: '+money(x.a)+'\nЗөрүү: '+money(x.a-x.p))}" style="${x.on?'':'opacity:.45'}"><b>${esc(x.n)}</b><div class="tr"><i style="width:${(x.a/W(x)*100).toFixed(1)}%;background:${colr(q)}"></i><u style="left:${(x.p/W(x)*100).toFixed(1)}%"></u><span>${nf(x.a/S.unit)}</span></div><em class="${q==null?'':q>=100?'g':q>=90?'y':'rd'}">${pctTxt(q)}</em></div>`}).join('')+'<div class="lg" style="margin-top:8px"><span>Бар = гүйцэтгэл</span><span><i style="border-left:2px dashed #0b2f5e;width:0;height:10px"></i>төлөвлөгөө</span><span class="g">≥100%</span><span class="y">90–99%</span><span class="rd">&lt;90%</span></div>';
-  table(bs,t,all,mon,asof);
-  if(K[S.sel].na){$('cht').innerHTML=`<div class="empty">«${esc(K[S.sel].n)}» үзүүлэлтийн өгөгдөл удахгүй нэмэгдэнэ.</div>`;return}
-  let M=months(bs,t).filter(x=>x.m>=S.m1&&x.m<=S.m2);
-  if(S.iv==='q'){const g={};M.forEach(x=>{const q=Math.ceil(x.m/3);const o=g[q]||(g[q]={m:q+'-р ул',cy:null,py:null,n:0});
-      ['cy','py'].forEach(k=>{if(x[k]){if(S.cum)o[k]=x[k];else o[k]=o[k]?[o[k][0]+x[k][0],o[k][1]+x[k][1]]:[...x[k]]}})});M=Object.values(g)}
-  const mx=Math.max(1,...M.flatMap(x=>[x.py?x.py[1]:0,x.cy?Math.max(x.cy[0],x.cy[1]):0])),H=v=>(Math.max(v,0)/mx*100).toFixed(1)+'%';
-  const cols=M.map(x=>{const g=x.cy&&x.py&&x.py[1]>0?x.cy[1]/x.py[1]*100-100:null,lab=typeof x.m==='number'?x.m+' сар':x.m,
-    tip=`${lab}\n${cy-1} гүйцэтгэл: ${money(x.py&&x.py[1])}\n${cy} гүйцэтгэл: ${money(x.cy&&x.cy[1])}\n${cy} төлөвлөгөө: ${money(x.cy&&x.cy[0])}${x.cy?'\nБиелэлт: '+pctTxt(pp(x.cy[1],x.cy[0])):''}${g==null?'':'\nӨсөлт: '+(g>0?'+':'')+nf(g)+'%'}`;
-    return`<div class="c" data-tip="${esc(tip)}">${g==null?'':`<s class="${g<0?'dn':'up'}">${g>0?'+':''}${nf(g,0)}%</s>`}<i style="height:${x.py?H(x.py[1]):0};background:#94a3b8"></i><i style="height:${x.cy?H(x.cy[1]):0};background:${x.cy?colr(pp(x.cy[1],x.cy[0])):'none'}"></i>${x.cy&&x.cy[0]>0?`<u style="bottom:${H(x.cy[0])}"></u>`:''}</div>`}).join('');
-  const hasPy=M.some(x=>x.py),hasH=Object.keys(D.hist||{}).length>0;
-  $('cht').hidden=!hasH;$('cht').parentNode.style.gridTemplateColumns=hasH?'':'minmax(0,1fr)';$('m1').disabled=$('m2').disabled=!hasH;
-  if(!hasH)return;
-  $('cht').innerHTML=`<h3>${esc(K[S.sel].n)}: сар бүрийн гүйцэтгэл ${cy-1} ба ${cy}${S.cum?' (өссөн дүнгээр)':''}${all?'':' · '+esc(bs.map(b=>b.name).join(' + '))}</h3>
-   <div class="lg"><span><i style="background:#94a3b8"></i>${cy-1} гүйцэтгэл</span><span><i style="background:#16a34a"></i>${cy} гүйцэтгэл (өнгө = биелэлт)</span><span><i style="border-top:2px dashed #0b2f5e;height:0"></i>${cy} төлөвлөгөө</span>${hasPy?'':'<span>· Өмнөх оны түүх алга</span>'}</div>
-   <div class="bars">${cols}</div><div class="xl">${M.map(x=>`<span>${x.m}</span>`).join('')}</div>`;
+  if(!D)return;const{t}=cur(),[cy,mon]=per();
+  const pm=String(D.period||'').match(/\d{4}\.(\d{2}\.\d{2})(?:\s+(\d{1,2}:\d{2}))?/),at=pm?pm[1]+(pm[2]?' '+pm[2]:''):String(D.period||'');
+  $('menu').innerHTML=SEC.map(([id,n])=>`<button class="mi${S.tab==='k'&&id===S.sec?' on':''}" data-s="${id}">📊 ${n}</button>`).join('');
+  $('ctx').innerHTML=`· 🕒 <b>${esc(at)}</b> · мянган ₮`;
+  const yp=pp(t.ytd_act,t.ytd_plan),mp=pp(t.m_act,t.m_plan),ep=t.m_exp==null?null:pp(t.m_exp,t.m_plan);
+  const K=[{n:'Орлогын гүйцэтгэл (өссөн)',v:pctTxt(yp),s:`${nf(t.ytd_act)} / ${nf(t.ytd_plan)}`,p:yp},
+    {n:`ХБГ (${mon} сар)`,v:pctTxt(ep),s:t.m_exp==null?'өмнөх оны өгөгдөл удахгүй':`${nf(t.m_exp)} / ${nf(t.m_plan)}`,p:ep}];
+  $('tiles').innerHTML=K.map(k=>`<div class="t"><small>${esc(k.n)}</small><b>${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${colr(k.p)}"></div>`}</div><em class="at">🕒 ${esc(at)}</em></div>`).join('');
+  const ov=$('taxOv');if(ov&&window.__taxRender){if(ov.parentNode!==$('taxHost'))$('taxHost').append(ov);window.__taxRender(D);ov.hidden=false;document.body.style.overflow='';if(!ov._mo){ov._mo=new MutationObserver(()=>{if(ov.hidden&&PW)ov.hidden=false});ov._mo.observe(ov,{attributes:true,attributeFilter:['hidden']})}}
 }
 /* ---- Үйлдлүүд ---- */
 const tip=$('tip');
 document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('[data-tip]');if(!c){tip.style.display='none';return}tip.textContent=c.dataset.tip;tip.style.display='block';
   tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.max(e.clientY-tip.offsetHeight-10,8)+'px'});
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...g.children].forEach(c=>c.classList.toggle('on',c===b));S[g.id]=g.id==='iv'?b.dataset.v:+b.dataset.v;draw()}));
-$('bud').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if('all'in b.dataset)S.pick.clear();else{const n=b.dataset.b;if(!S.pick.size)S.pick=new Set([n]);else S.pick.has(n)?S.pick.delete(n):S.pick.add(n)}draw()});
-$('hb').addEventListener('click',e=>{const r=e.target.closest('[data-b]');if(!r)return;const n=r.dataset.b;S.pick=S.pick.size===1&&S.pick.has(n)?new Set():new Set([n]);draw()});
-$('tq').addEventListener('input',()=>D&&draw());
-$('menu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(b){S.sec=b.dataset.s;S.sel=0;draw()}});
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.t');if(b){S.sel=+b.dataset.k;draw()}});
-['m1','m2'].forEach(id=>{$(id).innerHTML=[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1}-р сар</option>`).join('');$(id).addEventListener('change',()=>{S.m1=Math.min(+$('m1').value,+$('m2').value);S.m2=Math.max(+$('m1').value,+$('m2').value);draw()})});
-$('m2').value='12';
-function tab(t){S.tab=t;try{localStorage.setItem('v2tab',t)}catch{}$('tK').classList.toggle('on',t==='k');$('tL').classList.toggle('on',t==='l');$('kpi').hidden=t!=='k';$('lnk').hidden=t!=='l';$('wrap').classList.toggle('links',t==='l')}
+$('menu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(b){S.sec=b.dataset.s;tab('k');draw()}});
+function tab(t){S.tab=t;document.querySelectorAll('#menu .mi').forEach(b=>b.classList.toggle('on',t==='k'&&b.dataset.s===S.sec));try{localStorage.setItem('v2tab',t)}catch{}$('tK').classList.toggle('on',t==='k');$('tL').classList.toggle('on',t==='l');$('kpi').hidden=t!=='k';$('lnk').hidden=t!=='l';$('wrap').classList.toggle('links',t==='l')}
 $('tK').addEventListener('click',()=>tab('k'));$('tL').addEventListener('click',()=>tab('l'));
 $('q').addEventListener('input',links);
-const fold=f=>{$('wrap').classList.toggle('fold',f);try{localStorage.setItem('v2fold',f?'1':'')}catch{}};
-$('fold').addEventListener('click',()=>fold(true));$('unf').addEventListener('click',()=>fold(false));fold(localStorage.getItem('v2fold')==='1');
 async function refresh(){try{D=await decrypt(PW);draw()}catch(e){}status();loadLinks()}
 $('rf').addEventListener('click',refresh);
 $('out').addEventListener('click',()=>{PW='';D=null;LINKS=null;$('ll').innerHTML='';$('app').hidden=true;$('lock').hidden=false;$('pw').value='';prog(0);$('pw').focus()});
 $('lf').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('err').textContent='';prog(5);
-  try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab(S.tab);draw();status();loadLinks()}
+  try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab('k');draw();status();loadLinks()}
   catch(er){$('err').textContent=er.message;prog(0);$('pw').select()}finally{$('go').disabled=false}});
 setInterval(()=>{if(PW&&!document.hidden)refresh()},10*60*1000);
+window.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopImmediatePropagation()},true);
 $('pw').focus();
-}</script></body></html>
+}</script><div class="tax-ov" id="taxOv" hidden>
+  <div class="tax-win">
+    <div class="tax-top"><h3 id="taxTitle">📊 Татварын гүйцэтгэл</h3>
+      <button type="button" id="taxPrint" hidden>🖨 Хэвлэх</button><button type="button" class="tax-close">✕ Хаах</button></div>
+    <div class="tax-scroll">
+      <form class="tax-login" id="taxForm">
+        <b>🔒 Нууц үгээ оруулна уу</b>
+        <input id="taxPw" type="password" autocomplete="off" placeholder="Нууц үг" required>
+        <div class="err" id="taxErr"></div>
+        <button type="submit" class="primary">Нээх</button>
+      </form>
+      <div id="taxSheet" class="tax-sheet" hidden></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const $t = id => document.getElementById(id);
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const f1 = v => v == null ? '' : Number(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const big = v => v == null ? '—' : Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' тэрбум' : (v / 1e3).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' сая';
+  const cl = p => p == null ? '' : p >= 100 ? 'tax-g' : p >= 90 ? 'tax-y' : 'tax-r';
+  const col = p => p >= 100 ? '#16a34a' : p >= 90 ? '#d97706' : '#dc2626';
+  const pc = v => v == null ? '' : `<span class="${cl(v)}">${v.toFixed(1)}%</span>`;
+  const df = v => v == null ? '' : `<span class="${v < 0 ? 'tax-r' : 'tax-g'}">${f1(v)}</span>`;
+  const bar = p => `<div class="tax-bar"><i style="width:${Math.min(p || 0, 100)}%;background:${col(p)}"></i></div>`;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let cache = null;
+  // Ачаалах явц (ойролцоо %): татах 0–40%, нууц үгээр түлхүүр гаргах 40–90% (хугацаагаар тооцно), тайлах 90–100%
+  const prog = (p, msg = 'Ачаалж байна…') => { p = Math.round(p);
+    $t('taxErr').innerHTML = `<span style="color:inherit;opacity:.85">${msg} ${p}%</span><div class="tax-bar"><i style="width:${p}%;background:#1565c0;transition:width .15s"></i></div>`; };
+  async function decrypt(pw) {
+    prog(2, 'Тайлан татаж байна…');
+    const res = await fetch('tax.enc.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('fetch');
+    const total = +res.headers.get('content-length') || 0;
+    let txt = '';
+    if (res.body && res.body.getReader) {
+      const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; txt += dec.decode(value, { stream: true });
+        prog(total ? 2 + 38 * Math.min(got / total, 1) : Math.min(35, 2 + got / 20000), 'Тайлан татаж байна…'); }
+      txt += dec.decode();
+    } else txt = await res.text();
+    const e = JSON.parse(txt);
+    prog(40, 'Нууц үг шалгаж байна…');
+    const t0 = performance.now(), est = +(localStorage.getItem('taxKdfMs') || 1500);
+    const tm = setInterval(() => prog(40 + 50 * Math.min((performance.now() - t0) / est, 0.98), 'Нууц үг шалгаж байна…'), 100);
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.salt), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      localStorage.setItem('taxKdfMs', Math.round(performance.now() - t0));
+      clearInterval(tm); prog(92, 'Тайлж байна…');
+      const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.iv) }, key, b64(e.ct))));
+      prog(100, 'Бэлэн');
+      return d;
+    } finally { clearInterval(tm); }
+  }
+  // Төсөв сонголт (check): хоосон Set = бүгд. Үзүүлэлтийг сонгосон төсвүүдийн НИЙЛБЭРЭЭС тооцно.
+  let pick = new Set(), chart = false, yCum = false;
+  const KEYS = ['plan_year', 'm_plan', 'm_act', 'ytd_plan', 'ytd_act'];
+  const r1 = v => Math.round(v * 100) / 100, pp = (a, p) => p ? Math.round(a / p * 1000) / 10 : null;
+  function sumB(list, name) {
+    const t = { name }; KEYS.forEach(k => t[k] = r1(list.reduce((s, b) => s + (b[k] || 0), 0)));
+    // ХБГ (хүлээгдэж буй гүйцэтгэл): бүх сонгосон төсөвт байвал нийлбэрлэнэ
+    const ex = list.every(b => b.m_exp != null) && list.length ? r1(list.reduce((s, b) => s + b.m_exp, 0)) : null;
+    return Object.assign(t, { m_exp: ex, m_exp_pct: ex == null ? null : pp(ex, t.m_plan), m_pct: pp(t.m_act, t.m_plan), ytd_pct: pp(t.ytd_act, t.ytd_plan), m_diff: r1(t.m_act - t.m_plan), ytd_diff: r1(t.ytd_act - t.ytd_plan) });
+  }
+  // 2025 vs 2026 сар бүрийн гүйцэтгэл; энэ сарыг хамгийн сүүлийн татлагаас авна
+  function yoy(d, bs, t, mon) {
+    const H = d.hist || {}, cy = +(d.period || '').slice(0, 4) || new Date().getFullYear(), py = cy - 1;
+    const k5 = s => String(s).replace(/\s+/g, '').toLowerCase().slice(0, 5), want = new Set(bs.map(b => k5(b.name)));
+    const ytd = (y, m) => { if (y === cy && m === mon) return [t.ytd_plan, t.ytd_act];
+      const x = H[`${y}-${String(m).padStart(2, '0')}`]; if (!x) return null; let p = 0, a = 0;
+      for (const [b, v] of Object.entries(x)) if (want.has(k5(b))) { p += v[0]; a += v[1]; } return [p, a]; };
+    const val = (y, m) => { if (y === cy && m > mon) return null; const c = ytd(y, m); if (!c || yCum || m === 1) return c;
+      if (y === cy && m === mon) return [t.m_plan, t.m_act]; const q = ytd(y, m - 1); return q ? [c[0] - q[0], c[1] - q[1]] : null; };
+    const M = [...Array(12)].map((_, i) => ({ m: i + 1, p: val(py, i + 1), c: val(cy, i + 1) }));
+    if (!M.some(x => x.p)) return `<div class="tax-chart tax-yoy"><h5>Сар бүрийн гүйцэтгэл: ${py} ба ${cy}</h5><div class="lg">${py} оны өгөгдөл удахгүй нэмэгдэнэ.</div></div>`;
+    const mx = Math.max(1, ...M.flatMap(x => [x.p ? x.p[1] : 0, x.c ? Math.max(x.c[0], x.c[1]) : 0]));
+    const H2 = v => (Math.max(v, 0) / mx * 100).toFixed(1) + '%';
+    const g = x => x.p && x.c && x.p[1] > 0 ? x.c[1] / x.p[1] * 100 - 100 : null;
+    const cols = M.map(x => { const gr = g(x), live = x.m === mon;
+      const tip = `${x.m} сар${live ? ' (явц)' : ''}\n${py} гүйц: ${x.p ? big(x.p[1]) : '—'}\n${cy} гүйц: ${x.c ? big(x.c[1]) : '—'}\n${cy} төлөв: ${x.c ? big(x.c[0]) : '—'}${x.c && x.c[0] ? ` (${(x.c[1] / x.c[0] * 100).toFixed(1)}%)` : ''}${gr == null ? '' : `\nӨмнөх оноос: ${gr > 0 ? '+' : ''}${gr.toFixed(1)}%`}`;
+      return `<div class="c" title="${esc(tip)}">${gr == null ? '' : `<s class="${gr < 0 ? 'tax-r' : 'tax-g'}">${gr > 0 ? '+' : ''}${gr.toFixed(0)}%</s>`}
+        <i style="height:${x.p ? H2(x.p[1]) : 0};background:#94a3b8"></i><i style="height:${x.c ? H2(x.c[1]) : 0};background:${x.c ? col(pp(x.c[1], x.c[0])) : 'none'};${live ? 'opacity:.6;' : ''}"></i>
+        ${x.c && x.c[0] > 0 ? `<u style="bottom:${H2(x.c[0])}"></u>` : ''}</div>`; }).join('');
+    const both = M.filter(x => x.p && x.c && x.m !== mon), sp = both.reduce((s, x) => s + x.p[1], 0), sc = both.reduce((s, x) => s + x.c[1], 0);
+    const last = yCum ? both[both.length - 1] : null, A = last ? last.c[1] : sc, B = last ? last.p[1] : sp, G = B ? A / B * 100 - 100 : null;
+    return `<div class="tax-chart tax-yoy"><h5 style="display:flex;align-items:center">Сар бүрийн гүйцэтгэл: ${py} ба ${cy} (${esc(d.unit)})<span style="flex:1"></span>
+        <span class="md"><button type="button" data-ycum="0" class="${yCum ? '' : 'on'}">Сараар</button><button type="button" data-ycum="1" class="${yCum ? 'on' : ''}">Өссөн дүнгээр</button></span></h5>
+      <div class="lg"><i style="background:#94a3b8"></i>${py} гүйцэтгэл<i style="background:#16a34a"></i>${cy} гүйцэтгэл (өнгө = төлөвлөгөөний биелэлт)<i style="background:none;border-top:2px dashed #0f172a;border-radius:0;height:0"></i>${cy} төлөвлөгөө · дээрх % = өмнөх оноос өсөлт · ${mon} сар = явц</div>
+      <div class="cols">${cols}</div><div class="ax">${M.map(x => `<span>${x.m}</span>`).join('')}</div>
+      ${both.length ? `<div class="lg" style="margin-top:6px">1–${both[both.length - 1].m} сар (бүтэн сарууд): ${cy} — <b>${big(A)}</b>, ${py} — <b>${big(B)}</b>${G == null ? '' : `, өсөлт <b class="${G < 0 ? 'tax-r' : 'tax-g'}">${G > 0 ? '+' : ''}${G.toFixed(1)}%</b>`}</div>` : ''}</div>`;
+  }
+  const selName = d => pick.size && pick.size < d.budgets.length ? [...pick].join(' + ') : '';
+  function render(d) {
+    const all = !pick.size || pick.size >= d.budgets.length;
+    const bs = all ? d.budgets : d.budgets.filter(b => pick.has(b.name));
+    const t = all ? sumB(d.budgets, 'НИЙТ') : sumB(bs, selName(d));
+    const rows = all ? d.rows : d.rows.filter(r => pick.has(r.cat));
+    const mon = +((d.period || '').match(/^\d{4}\.(\d{2})/) || [])[1] || new Date().getMonth() + 1;
+    const L = d.layout || {}, W = L.widths || [16, 44, 14, 13, 13, 8, 14, 14, 8, 13, 13];
+    const rh = Math.round((L.row_h || 15) * 4 / 3);
+    const ttl = esc(d.title.replace(/\s*\(.*\)\s*$/, '')), sub = `${esc(d.period)} · ${esc(d.unit)} · шинэчилсэн ${esc(d.generated_at.slice(0, 16).replace('T', ' '))}`;
+    $t('taxTitle').innerHTML = `📊 ${ttl}<small>${sub}</small>`;
+    const chip = b => { const on = all || pick.has(b.name);
+      return `<label class="tax-chk${on ? ' on' : ''}"><input type="checkbox" data-pick="${esc(b.name)}"${on ? ' checked' : ''}>${esc(b.name)}<em class="${cl(b.ytd_pct)}">${b.ytd_pct == null ? '' : b.ytd_pct.toFixed(1) + '%'}</em></label>`; };
+    const kpi = (lead, p, a, b, c, diff, cls) => `<div class="tax-kpi ${cls}">
+        <div class="main"><span>${lead}</span><b>${p == null ? '—' : p.toFixed(1) + '%'}</b>${bar(p)}</div>
+        <div><span>${a[0]}</span><b>${big(a[1])}</b></div><div><span>${b[0]}</span><b>${big(b[1])}</b></div><div><span>${c[0]}</span><b>${big(c[1])}</b></div>
+        <div><span title="Гүйцэтгэл − Төлөвлөгөө">${diff[0]}</span><b class="${diff[1] < 0 ? 'tax-r' : 'tax-g'}">${diff[1] > 0 ? '+' : ''}${big(diff[1])}</b></div></div>`;
+    const who = all ? 'НИЙТ' : esc(t.name);
+    let h = `<div class="tax-tabs"><button type="button" data-all class="${all ? 'on' : ''}">Бүгд (НИЙТ)<em>${d.total.ytd_pct == null ? '' : d.total.ytd_pct.toFixed(1) + '%'}</em></button>
+        ${d.budgets.map(chip).join('')}<span style="flex:1"></span>
+        <button type="button" data-chart class="${chart ? 'on' : ''}">${chart ? '📋 Хүснэгт' : '📈 График'}</button></div>
+      <div class="tax-ptitle" style="display:none">📊 ${ttl}${all ? '' : ' — ' + esc(t.name)}<br><small style="font-weight:400">${sub}</small></div>
+      ${kpi(`${who} биелэлт (өссөн дүнгээр)`, t.ytd_pct, ['Жилийн төлөвлөгөө', t.plan_year], ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Давалт (+) / тасралт (−)', t.ytd_diff], '')}
+      ${kpi(`${mon} сарын биелэлт${t.m_exp_pct == null ? '' : `<small title="Хүлээгдэж буй гүйцэтгэл (ХБГ): өмнөх саруудын өссөн гүйцэтгэл × өнгөрсөн оны энэ сарын харьцаа" style="display:block;font-weight:600;margin-top:2px">Хүлээгдэж буй: ~${t.m_exp_pct.toFixed(1)}% (${big(t.m_exp)})</small>`}`, t.m_pct, ['Сарын төлөвлөгөө', t.m_plan], ['Сарын гүйцэтгэл', t.m_act], ['Сард үлдсэн (төлөвлөгөөнд хүрэх)', Math.max(t.m_plan - t.m_act, 0)], ['Сарын давалт / тасралт', t.m_diff], 'tax-kpim')}<!--kpiend-->
+      <div class="tax-note">Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></div>`;
+    {
+      const items = bs.concat(bs.length > 1 ? [t] : []);
+      const bars = (k1, k2, kp) => { const mx = Math.max(...items.map(x => Math.max(x[k1], x[k2]))) || 1;
+        return items.map(x => `<div class="r"><b>${esc(x.name)}</b><div class="bars"><i style="width:${(x[k1] / mx * 100).toFixed(1)}%;background:#94a3b8">${big(x[k1])}</i><i style="width:${(x[k2] / mx * 100).toFixed(1)}%;background:${col(x[kp])}">${big(x[k2])}</i></div><span class="pct ${cl(x[kp])}">${x[kp] == null ? '—' : x[kp].toFixed(1) + '%'}</span></div>`).join(''); };
+      const det = rows.filter(r => !r.total_row && r.ytd_plan > 0);
+      const worst = det.slice().sort((a, b) => a.ytd_diff - b.ytd_diff).slice(0, 10), mw = Math.max(...worst.map(r => -r.ytd_diff), 1);
+      const best = det.filter(r => r.ytd_diff > 0).sort((a, b) => b.ytd_diff - a.ytd_diff).slice(0, 5), mb = Math.max(...best.map(r => r.ytd_diff), 1);
+      const lst = (arr, m, c) => arr.map(r => `<div class="r"><b title="${esc(r.type)}">${esc(r.type)}</b><div class="bars"><i style="width:${Math.max(Math.abs(r.ytd_diff) / m * 100, 2).toFixed(1)}%;background:${c}">${f1(r.ytd_diff)}</i></div><span class="pct ${cl(r.ytd_pct)}">${pc(r.ytd_pct)}</span></div>`).join('');
+      h += `<div class="tax-charts">${yoy(d, bs, t, mon)}
+        <div class="tax-chart"><h5>Өссөн дүнгээр (${esc(d.unit)})</h5><div class="lg"><i style="background:#94a3b8"></i>Төлөвлөгөө<i style="background:#16a34a"></i>Гүйцэтгэл (өнгө = биелэлт)</div>${bars('ytd_plan', 'ytd_act', 'ytd_pct')}</div>
+        <div class="tax-chart"><h5>${mon} сар (${esc(d.unit)})</h5><div class="lg"><i style="background:#94a3b8"></i>Төлөвлөгөө<i style="background:#16a34a"></i>Гүйцэтгэл</div>${bars('m_plan', 'm_act', 'm_pct')}</div>
+        <div class="tax-chart"><h5>Тасралт хамгийн их 10 татвар (өссөн)</h5>${lst(worst, mw, '#dc2626')}</div>
+        <div class="tax-chart"><h5>Давалт хамгийн их 5 татвар (өссөн)</h5>${best.length ? lst(best, mb, '#16a34a') : '<div class="lg">Давалттай татвар алга</div>'}</div></div>`;
+    }
+    {
+      h += `<table class="tax-tbl"><colgroup>${W.map(w => `<col style="width:${Math.round((w || 9) * 7 + 5)}px">`).join('')}</colgroup>
+      <thead><tr><th rowspan="2">Төсвийн ангилал</th><th rowspan="2">Татварын төрөл</th><th rowspan="2">Тайлант жилийн төлөвлөгөө</th><th colspan="3">${mon} сар</th><th colspan="3">Өссөн</th><th colspan="2">Давалт, тасралт</th></tr>
+      <tr><th>Төлөв</th><th>Гүйц</th><th>Хувь</th><th>Төлөв</th><th>Гүйц</th><th>Хувь</th><th>Сар</th><th>Өссөн</th></tr></thead><tbody>`;
+      const span = {}; rows.forEach(r => span[r.cat] = (span[r.cat] || 0) + 1);
+      let prev = null;
+      for (const r of rows) {
+        const hh = r.h ? Math.round(r.h * 4 / 3) : rh, bg = r.fill ? ` style="background:${r.fill}"` : '';
+        h += `<tr class="${r.total_row || r.bold ? 'tax-sub' : ''}" style="height:${hh}px">` +
+          (r.cat !== prev ? `<td class="tax-cat" rowspan="${span[r.cat]}">${esc(r.cat)}</td>` : '') +
+          `<td${bg} title="${esc(r.type)}">${r.total_row ? 'Нийт' : esc(r.type)}</td><td class="tax-n"${bg}>${f1(r.plan_year)}</td>
+          <td class="tax-n"${bg}>${f1(r.m_plan)}</td><td class="tax-n"${bg}>${f1(r.m_act)}</td><td class="tax-n"${bg}>${pc(r.m_pct)}</td>
+          <td class="tax-n"${bg}>${f1(r.ytd_plan)}</td><td class="tax-n tax-key">${f1(r.ytd_act)}</td><td class="tax-n tax-key">${pc(r.ytd_pct)}</td>
+          <td class="tax-n"${bg}>${df(r.m_diff)}</td><td class="tax-n"${bg}>${df(r.ytd_diff)}</td></tr>`;
+        prev = r.cat;
+      }
+      h += `<tr class="tax-grand" style="height:${rh + 6}px"><td colspan="2">${all ? 'НИЙТ' : esc(t.name) + ' — ДҮН'}</td><td class="tax-n">${f1(t.plan_year)}</td><td class="tax-n">${f1(t.m_plan)}</td><td class="tax-n">${f1(t.m_act)}</td><td class="tax-n">${pc(t.m_pct)}</td><td class="tax-n">${f1(t.ytd_plan)}</td><td class="tax-n">${f1(t.ytd_act)}</td><td class="tax-n">${pc(t.ytd_pct)}</td><td class="tax-n">${df(t.m_diff)}</td><td class="tax-n">${df(t.ytd_diff)}</td></tr></tbody></table>`;
+    }
+    $t('taxSheet').innerHTML = h; $t('taxSheet').hidden = false; $t('taxForm').hidden = true; $t('taxPrint').hidden = false;
+  }
+  const open = () => {
+    $t('taxOv').hidden = false; document.body.style.overflow = 'hidden';
+    if (cache) return render(cache);
+    $t('taxForm').hidden = false; $t('taxSheet').hidden = true; $t('taxPrint').hidden = true; $t('taxErr').textContent = ''; $t('taxPw').value = '';
+    setTimeout(() => $t('taxPw').focus(), 30);
+  };
+  const close = () => { $t('taxOv').hidden = true; document.body.style.overflow = ''; };
+  $t('taxOpen').addEventListener('click', open);
+  $t('taxSheet').addEventListener('click', e => {
+    if (e.target.closest('[data-all]')) { pick = new Set(); render(cache); }
+    else if (e.target.closest('[data-chart]')) { chart = !chart; render(cache); }
+    else if (e.target.closest('[data-ycum]')) { yCum = e.target.closest('[data-ycum]').dataset.ycum === '1'; render(cache); } });
+  $t('taxSheet').addEventListener('change', e => { const c = e.target.closest('[data-pick]'); if (!c) return;
+    if (!pick.size) pick = new Set(cache.budgets.map(b => b.name));  // "бүгд"-ээс эхэлж нэгийг хасах
+    c.checked ? pick.add(c.dataset.pick) : pick.delete(c.dataset.pick);
+    if (!pick.size || pick.size >= cache.budgets.length) pick = new Set();
+    render(cache); });
+  // Хэвлэх/PDF файлын нэр = огноо цаг (жишээ: Орлогын гүйцэтгэл 2026-12-14_16-06)
+  let oldTitle = null;
+  const setName = () => { if (!cache || oldTitle !== null) return; oldTitle = document.title;
+    document.title = `Орлогын гүйцэтгэл ${cache.stamp || cache.generated_at.slice(0, 16).replace('T', '_').replace(':', '-')}${selName(cache) ? ' - ' + selName(cache) : ''}`; };
+  const resetName = () => { if (oldTitle !== null) { document.title = oldTitle; oldTitle = null; } };
+  $t('taxPrint').addEventListener('click', () => { setName(); window.print(); });
+  // Хэвлэхэд 1 хуудсанд багтаах (A4 хэвтээ ≈ 1060×720px)
+  window.addEventListener('beforeprint', () => { const el = $t('taxSheet'); if (!el || el.hidden) return; setName(); el.style.removeProperty('--tax-zoom');
+    const rows = el.querySelectorAll('tbody tr').length; const est = 95 + rows * 12.5; el.style.setProperty('--tax-zoom', Math.min(1, 700 / est).toFixed(3)); });
+  window.addEventListener('afterprint', () => { $t('taxSheet')?.style.removeProperty('--tax-zoom'); resetName(); });
+  $t('taxOv').addEventListener('click', e => { if (e.target.id === 'taxOv' || e.target.closest('.tax-close')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$t('taxOv').hidden) close(); });
+  $t('taxForm').addEventListener('submit', async e => {
+    e.preventDefault(); prog(0);
+    try { cache = await decrypt($t('taxPw').value); $t('taxErr').textContent = ''; render(cache); }
+    catch { $t('taxErr').textContent = 'Нууц үг буруу эсвэл тайлан олдсонгүй'; $t('taxPw').select(); }
+  });
+  window.__taxRender = d => { cache = d; open(); };
+  // Шинэчлэлтийн явц (tax.status.json): 30 сек тутам шалгана, хувийг үе шатны хооронд хугацаагаар ойролцоолно
+  let st = null;
+  const hm = iso => iso ? new Date(iso).toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+  function showSt() {
+    const el = $t('taxStatus'); if (!el || !st) return;
+    const age = (Date.now() - new Date(st.at)) / 1000;
+    if (st.state === 'running' && age < 900) {
+      const span = st.pct < 60 ? [st.pct, 55, 150] : [st.pct, 95, 60];  // [эхлэх %, дээд %, ойролцоо секунд]
+      const p = Math.round(span[0] + (span[1] - span[0]) * Math.min(age / span[2], 1));
+      el.innerHTML = `🔄 Шинэчилж байна… <b>${p}%</b><br><small>${esc(st.msg)}</small><div class="tax-bar"><i style="width:${p}%;background:#1565c0;transition:width 1s"></i></div>`;
+    } else if (st.state === 'running') {
+      el.innerHTML = `⚠️ ${hm(st.at)}-с хойш шинэчлэл дуусаагүй (гацсан байж магадгүй)`;
+    } else if (st.state === 'error') {
+      el.innerHTML = `<span class="tax-r">❌ ${esc(st.msg)}</span><br><small>${hm(st.at)}${st.next ? ' · дараагийн оролдлого ' + hm(st.next) : ''}</small>`;
+    } else {
+      el.innerHTML = `✅ Шинэчилсэн <b>${hm(st.at)}</b>${st.next ? `<br><small>Дараагийн шинэчлэл ${hm(st.next)}</small>` : ''}`;
+    }
+  }
+  async function pollSt() {
+    try { st = await (await fetch('tax.status.json?t=' + Date.now(), { cache: 'no-store' })).json(); showSt(); } catch {}
+  }
+  pollSt(); setInterval(pollSt, 30000); setInterval(showSt, 1000);
+})();
+</script>
+</body></html>
