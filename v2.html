@@ -13,7 +13,8 @@ header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;lette
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
 .tabs button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;min-height:38px;background:none;color:#fff;cursor:pointer}
 .tabs button.on{background:#fff;color:var(--ac)}.tabs .mi{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;min-height:38px;background:none;color:#fff;cursor:pointer}.tabs .mi.on{background:#fff;color:var(--ac)}
-header .meta{margin-left:auto;font-size:12px;opacity:.9;text-align:right}
+header .lkbtn{margin-left:auto;font:inherit;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 16px;min-height:40px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}header .lkbtn.on{background:#fff;color:var(--ac)}
+header .meta{font-size:12px;opacity:.9;text-align:right}
 header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:10px}header .meta button#rf{margin-left:0}
 .wrap{display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:16px;padding:0 20px 20px}
 .wrap.links,.wrap.fold{grid-template-columns:minmax(0,1fr)}.wrap.links #side,.wrap.fold #side{display:none}
@@ -72,6 +73,7 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
 .g{color:#15803d}.y{color:#b45309}.rd{color:#b91c1c}
 .menu{display:flex;flex-direction:column;gap:2px}.mi{font:inherit;font-weight:600;font-size:14px;text-align:left;border:0;background:none;color:#334155;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:38px}.mi:hover{background:#f1f5fb}.mi.on{background:var(--ac);color:#fff}
 .t em.at{display:block;font-style:normal;font-size:11px;color:#64748b;margin-top:6px}
+.bsel{position:relative;display:inline-block}.bsel summary{list-style:none;cursor:pointer;border:1px solid #c7d2fe;background:#eef2ff;color:#1e3a8a;border-radius:999px;padding:6px 14px;font-weight:700}.bsel summary::-webkit-details-marker{display:none}.bsel[open] summary{background:#163580;color:#fff}.bsel .lst{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:4px;min-width:280px}.bsel .lst .tax-chk,.bsel .lst button{border-radius:8px!important;justify-content:flex-start;width:100%;text-align:left}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><style id="taxCss">
@@ -190,21 +192,22 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
   }
 </style>
 <style>
+@media screen{#taxHost .tax-kpi{gap:8px;margin-bottom:8px}#taxHost .tax-kpi>div{padding:6px 12px!important;border-width:1px!important;border-left-width:5px!important;box-shadow:none!important}#taxHost .tax-kpi span{font-size:12.5px!important;margin-bottom:0}#taxHost .tax-kpi b{font-size:20px!important}#taxHost .tax-kpi .main b{font-size:26px!important}#taxHost .tax-kpi .main span small{font-size:11px}#taxHost .tax-kpi .tax-bar{height:5px;margin-top:3px}#taxHost .tax-tbl{width:100%!important;font-size:13.5px}#taxHost .tax-tbl td.tax-key{font-size:14px}}
 #taxHost .tax-ov{position:static;inset:auto;background:none;backdrop-filter:none;padding:0;z-index:auto}
 #taxHost .tax-win{height:auto;box-shadow:none;border:1px solid var(--bd);border-radius:12px}
-#taxHost .tax-scroll{overflow:visible}#taxHost [data-chart]{display:none}#taxHost .tax-kpi{display:none}#taxHost .tax-tbl{width:100%!important;font-size:13.5px}#taxHost .tax-tbl td.tax-key{font-size:14px}#taxHost .tax-scroll{padding:10px 12px 14px}#taxHost .tax-tabs{margin-bottom:8px}#taxHost #taxSheet:not([hidden]){display:flex;flex-direction:column}#taxHost .tax-charts{order:2}#taxHost .tax-charts{margin:14px 0 18px}#taxHost .tax-close{display:none}
-@media print{body>#app{display:block!important}#app>header,#side,#kpi>.ph,#tiles,#lock,#tip{display:none!important}#app .wrap{display:block!important;padding:0!important}#kpi{box-shadow:none!important;padding:0!important;border-radius:0!important;background:none!important}body{background:#fff!important}#taxHost{margin:0!important}#taxHost .tax-charts{display:none!important}#taxHost .tax-win{border:0!important}}
+#taxHost .tax-scroll{overflow:visible}#taxHost [data-chart]{display:none}#taxHost .tax-scroll{padding:10px 12px 14px}#taxHost .tax-tabs{margin-bottom:8px}#taxHost #taxSheet:not([hidden]){display:flex;flex-direction:column}#taxHost .tax-charts{display:none!important}#taxHost .tax-charts{margin:14px 0 18px}#taxHost .tax-close{display:none}
+@media print{html,body{background:#fff!important;min-height:0!important}body>#app,#app .wrap,#kpi,#taxHost,#taxHost .tax-ov,#taxHost .tax-win,#taxHost .tax-scroll{margin:0!important;padding:0!important;box-shadow:none!important}body>#app{display:block!important}#app>header,#side,#kpi>.ph,#tiles,#lock,#tip{display:none!important}#app .wrap{display:block!important;padding:0!important}#kpi{box-shadow:none!important;padding:0!important;border-radius:0!important;background:none!important}body{background:#fff!important}#taxHost{margin:0!important}#taxHost .tax-charts{display:none!important}#taxHost .tax-win{border:0!important}}
 </style>
 </head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
 <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
 <div id="app" hidden>
 <header><h1>Нэгтгэл самбар</h1>
-<nav class="tabs" role="tablist"><span id="menu" style="display:contents"></span><button id="tK" hidden></button><button id="tL">🔗 Линкүүд</button></nav>
+<nav class="tabs" role="tablist"><span id="menu" style="display:contents"></span><button id="tK" hidden></button></nav><button id="tL" class="lkbtn" type="button">🔗 Линкүүд</button>
 <div class="meta"><span id="st"></span><span id="per"></span><button id="rf" type="button" title="Хамгийн сүүлийн өгөгдлийг дахин ачаална">⟳ Дахин ачаалах</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
 <div class="wrap" id="wrap">
 
-<main class="pn" id="kpi"><div class="ph"><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div class="tiles" id="tiles"></div><div id="taxHost"></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
+<main class="pn" id="kpi"><div class="ph"><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div id="taxHost"></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
 <main class="pn" id="lnk" hidden><div class="lhead"><input id="q" placeholder="Линк хайх…" aria-label="Линк хайх"><span class="note" id="lc" style="margin:0"></span></div><div id="ll"></div></main>
 </div></div>
 <div id="tip"></div>
@@ -313,8 +316,8 @@ function draw(){
   const yp=pp(t.ytd_act,t.ytd_plan),mp=pp(t.m_act,t.m_plan),ep=t.m_exp==null?null:pp(t.m_exp,t.m_plan);
   const K=[{n:'Орлогын гүйцэтгэл (өссөн)',v:pctTxt(yp),s:`${nf(t.ytd_act)} / ${nf(t.ytd_plan)}`,p:yp},
     {n:`ХБГ (${mon} сар)`,v:pctTxt(ep),s:t.m_exp==null?'өмнөх оны өгөгдөл удахгүй':`${nf(t.m_exp)} / ${nf(t.m_plan)}`,p:ep}];
-  $('tiles').innerHTML=K.map(k=>`<div class="t"><small>${esc(k.n)}</small><b>${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${colr(k.p)}"></div>`}</div><em class="at">🕒 ${esc(at)}</em></div>`).join('');
-  const ov=$('taxOv');if(ov&&window.__taxRender){if(ov.parentNode!==$('taxHost'))$('taxHost').append(ov);window.__taxRender(D);ov.hidden=false;document.body.style.overflow='';if(!ov._mo){ov._mo=new MutationObserver(()=>{if(ov.hidden&&PW)ov.hidden=false});ov._mo.observe(ov,{attributes:true,attributeFilter:['hidden']})}}
+  if(0)K.map(k=>`<div class="t"><small>${esc(k.n)}</small><b>${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${colr(k.p)}"></div>`}</div><em class="at">🕒 ${esc(at)}</em></div>`).join('');
+  const ov=$('taxOv');if(ov&&window.__taxRender){if(ov.parentNode!==$('taxHost'))$('taxHost').append(ov);window.__taxRender(D);ov.hidden=false;document.body.style.overflow='';if(!ov._so){ov._so=new MutationObserver(wrapBud);ov._so.observe($('taxSheet'),{childList:true})}wrapBud();if(!ov._mo){ov._mo=new MutationObserver(()=>{if(ov.hidden&&PW)ov.hidden=false});ov._mo.observe(ov,{attributes:true,attributeFilter:['hidden']})}}
 }
 /* ---- Үйлдлүүд ---- */
 const tip=$('tip');
@@ -332,6 +335,16 @@ $('lf').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=
   try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab('k');draw();status();loadLinks()}
   catch(er){$('err').textContent=er.message;prog(0);$('pw').select()}finally{$('go').disabled=false}});
 setInterval(()=>{if(PW&&!document.hidden)refresh()},10*60*1000);
+
+let bOpen=false;
+function wrapBud(){const sh=$('taxSheet'),tb=sh&&sh.querySelector('.tax-tabs');if(!tb||tb.querySelector('.bsel'))return;
+  const items=[...tb.querySelectorAll('[data-all],.tax-chk')];if(!items.length)return;
+  const all=tb.querySelector('[data-all]'),on=[...tb.querySelectorAll('.tax-chk input')].filter(i=>i.checked).map(i=>i.dataset.pick);
+  const lab=all&&all.classList.contains('on')?'Бүх төсөв (НИЙТ)':on.join(' + ')||'Төсөв';
+  const d=document.createElement('details');d.className='bsel';d.open=bOpen;d.innerHTML=`<summary>Төсөв: ${esc(lab)} ▾</summary><div class="lst"></div>`;
+  items.forEach(x=>d.querySelector('.lst').append(x));tb.prepend(d);d.addEventListener('toggle',()=>{bOpen=d.open});
+}
+document.addEventListener('click',e=>{if(bOpen&&!e.target.closest('.bsel')){bOpen=false;const d=document.querySelector('.bsel');if(d)d.open=false}});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopImmediatePropagation()},true);
 $('pw').focus();
 }</script><div class="tax-ov" id="taxOv" hidden>
