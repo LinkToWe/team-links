@@ -192,10 +192,10 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
   }
 </style>
 <style>
-@media screen{#taxHost .tax-kpi{gap:8px;margin-bottom:8px}#taxHost .tax-kpi>div{padding:6px 12px!important;border-width:1px!important;border-left-width:5px!important;box-shadow:none!important}#taxHost .tax-kpi span{font-size:12.5px!important;margin-bottom:0}#taxHost .tax-kpi b{font-size:20px!important}#taxHost .tax-kpi .main b{font-size:26px!important}#taxHost .tax-kpi .main span small{font-size:11px}#taxHost .tax-kpi .tax-bar{height:5px;margin-top:3px}#taxHost .tax-tbl{width:100%!important;font-size:13.5px}#taxHost .tax-tbl td.tax-key{font-size:14px}}
+@media screen{#taxHost .tax-kpi{gap:6px;margin-bottom:6px;align-items:stretch}#taxHost .tax-kpi>div{padding:4px 10px 5px!important;border-width:1px!important;border-left-width:4px!important;box-shadow:none!important;border-radius:8px;display:flex;flex-direction:column;justify-content:center;min-width:0}#taxHost .tax-kpi span{font-size:12.5px!important;font-weight:600!important;margin:0!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#taxHost .tax-kpi b{font-size:25px!important;line-height:1.1;white-space:nowrap}#taxHost .tax-kpi .main{display:grid!important;grid-template-columns:1fr auto;column-gap:10px;align-items:center}#taxHost .tax-kpi .main span{white-space:normal}#taxHost .tax-kpi .main b{font-size:32px!important}#taxHost .tax-kpi .main .tax-bar{grid-column:1/-1;height:4px;margin-top:2px}#taxHost .tax-kpi .main span small{font-size:11px;margin-top:1px!important}#taxHost .tax-tbl{width:100%!important;font-size:13.5px}#taxHost .tax-tbl td.tax-key{font-size:14px}}
 #taxHost .tax-ov{position:static;inset:auto;background:none;backdrop-filter:none;padding:0;z-index:auto}
 #taxHost .tax-win{height:auto;box-shadow:none;border:1px solid var(--bd);border-radius:12px}
-#taxHost .tax-scroll{overflow:visible}#taxHost [data-chart]{display:none}#taxHost .tax-scroll{padding:10px 12px 14px}#taxHost .tax-tabs{margin-bottom:8px}#taxHost #taxSheet:not([hidden]){display:flex;flex-direction:column}#taxHost .tax-charts{display:none!important}#taxHost .tax-charts{margin:14px 0 18px}#taxHost .tax-close{display:none}
+#taxHost .tax-scroll{overflow:visible}#taxHost [data-chart]{display:none}#taxHost .tax-scroll{padding:10px 12px 14px}#taxHost .tax-tabs{margin-bottom:8px}#taxHost #taxSheet:not([hidden]){display:flex;flex-direction:column}@media screen{#taxHost #taxSheet:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:start}#taxHost #taxSheet>*{grid-column:1/-1}#taxHost #taxSheet>.tax-tabs{grid-column:1;grid-row:1/span 2;margin:0;align-self:stretch;flex-direction:column}#taxHost #taxSheet>.tax-kpi{grid-column:2}#taxHost #taxSheet>.tax-kpi:nth-child(3){grid-row:1}#taxHost #taxSheet>.tax-kpi:nth-child(4){grid-row:2}#taxHost .bsel summary{border-radius:10px;padding:8px 12px;max-width:190px;white-space:normal;line-height:1.3}#taxHost .tax-tbl col:nth-child(2){width:auto!important}#taxHost .tax-note{text-align:left;font-size:12.5px;margin:2px 0 6px}#taxHost .tax-note .tax-when{color:#163580;margin-right:6px}}#taxHost .tax-charts{display:none!important}#taxHost .tax-charts{margin:14px 0 18px}#taxHost .tax-close{display:none}
 @media print{html,body{background:#fff!important;min-height:0!important}body>#app,#app .wrap,#kpi,#taxHost,#taxHost .tax-ov,#taxHost .tax-win,#taxHost .tax-scroll{margin:0!important;padding:0!important;box-shadow:none!important}body>#app{display:block!important}#app>header,#side,#kpi>.ph,#tiles,#lock,#tip{display:none!important}#app .wrap{display:block!important;padding:0!important}#kpi{box-shadow:none!important;padding:0!important;border-radius:0!important;background:none!important}body{background:#fff!important}#taxHost{margin:0!important}#taxHost .tax-charts{display:none!important}#taxHost .tax-win{border:0!important}}
 </style>
 </head><body>
@@ -207,7 +207,7 @@ td.k{font-weight:700}.ctx{font-size:13px;color:#475569;font-weight:500}.tbar{dis
 <div class="meta"><span id="st"></span><span id="per"></span><button id="rf" type="button" title="Хамгийн сүүлийн өгөгдлийг дахин ачаална">⟳ Дахин ачаалах</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
 <div class="wrap" id="wrap">
 
-<main class="pn" id="kpi"><div class="ph"><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div id="taxHost"></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
+<main class="pn" id="kpi"><div class="ph" hidden><h2><span id="kh">Орлогын гүйцэтгэл</span> <span class="ctx" id="ctx"></span></h2></div><div id="taxHost"></div><button id="taxOpen" hidden></button><div id="taxStatus" hidden></div></main>
 <main class="pn" id="lnk" hidden><div class="lhead"><input id="q" placeholder="Линк хайх…" aria-label="Линк хайх"><span class="note" id="lc" style="margin:0"></span></div><div id="ll"></div></main>
 </div></div>
 <div id="tip"></div>
@@ -451,7 +451,7 @@ $('pw').focus();
     const L = d.layout || {}, W = L.widths || [16, 44, 14, 13, 13, 8, 14, 14, 8, 13, 13];
     const rh = Math.round((L.row_h || 15) * 4 / 3);
     const ttl = esc(d.title.replace(/\s*\(.*\)\s*$/, '')), sub = `${esc(d.period)} · ${esc(d.unit)} · шинэчилсэн ${esc(d.generated_at.slice(0, 16).replace('T', ' '))}`;
-    $t('taxTitle').innerHTML = `📊 ${ttl}<small>${sub}</small>`;
+    $t('taxTitle').innerHTML = `📊 ${ttl}`;
     const chip = b => { const on = all || pick.has(b.name);
       return `<label class="tax-chk${on ? ' on' : ''}"><input type="checkbox" data-pick="${esc(b.name)}"${on ? ' checked' : ''}>${esc(b.name)}<em class="${cl(b.ytd_pct)}">${b.ytd_pct == null ? '' : b.ytd_pct.toFixed(1) + '%'}</em></label>`; };
     const kpi = (lead, p, a, b, c, diff, cls) => `<div class="tax-kpi ${cls}">
@@ -465,7 +465,7 @@ $('pw').focus();
       <div class="tax-ptitle" style="display:none">📊 ${ttl}${all ? '' : ' — ' + esc(t.name)}<br><small style="font-weight:400">${sub}</small></div>
       ${kpi(`${who} биелэлт (өссөн дүнгээр)`, t.ytd_pct, ['Жилийн төлөвлөгөө', t.plan_year], ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Давалт (+) / тасралт (−)', t.ytd_diff], '')}
       ${kpi(`${mon} сарын биелэлт${t.m_exp_pct == null ? '' : `<small title="Хүлээгдэж буй гүйцэтгэл (ХБГ): өмнөх саруудын өссөн гүйцэтгэл × өнгөрсөн оны энэ сарын харьцаа" style="display:block;font-weight:600;margin-top:2px">Хүлээгдэж буй: ~${t.m_exp_pct.toFixed(1)}% (${big(t.m_exp)})</small>`}`, t.m_pct, ['Сарын төлөвлөгөө', t.m_plan], ['Сарын гүйцэтгэл', t.m_act], ['Сард үлдсэн (төлөвлөгөөнд хүрэх)', Math.max(t.m_plan - t.m_act, 0)], ['Сарын давалт / тасралт', t.m_diff], 'tax-kpim')}<!--kpiend-->
-      <div class="tax-note">Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></div>`;
+      <div class="tax-note"><b class="tax-when">🕒 ${esc(d.period)} · ${esc(d.unit)}</b> Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></div>`;
     {
       const items = bs.concat(bs.length > 1 ? [t] : []);
       const bars = (k1, k2, kp) => { const mx = Math.max(...items.map(x => Math.max(x[k1], x[k2]))) || 1;
