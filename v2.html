@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>Багийн самбар</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pn:#fff;--ink:#0b2f5e;--mut:#64748b;--bd:#e3e8f0;--ac:#1557a0;--acs:#e8efff;--up:#15803d;--dn:#b91c1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='28'%3E%3Ccircle cx='250' cy='300' r='520'/%3E%3Ccircle cx='1100' cy='700' r='620'/%3E%3C/g%3E%3C/svg%3E") center/cover fixed,linear-gradient(135deg,#0f3f99,#1a62cc) fixed #1450b4}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px;color:#fff}
+header h1{font-size:19px;margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
+.tabs button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;min-height:38px;background:none;color:#fff;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ac)}
+header .meta{margin-left:auto;font-size:12px;opacity:.9;text-align:right}
+header .meta a,header .meta button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:8px}
+.wrap{display:grid;align-items:start;grid-template-columns:250px minmax(0,1fr);gap:16px;padding:0 24px 24px;max-width:1500px;margin:auto}
+.wrap.links{grid-template-columns:minmax(0,1fr)}.wrap.links #side{display:none}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 12px 16px}}
+.pn{background:var(--pn);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+h2{font-size:13px;margin:0 0 10px;font-weight:600;color:var(--mut)}
+label.l{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px}
+input{font:inherit;font-size:16px;width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
+select{font:inherit;font-size:15px;width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:6px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.seg button,.chip{font:inherit;font-size:13px;border:0;background:none;color:var(--ink);padding:7px 0;flex:1;cursor:pointer;min-height:36px}
+.seg button.on{background:var(--ac);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{flex:none;padding:6px 10px;border:1px solid var(--bd);border-radius:99px}.chip.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+.chip em{font-style:normal;font-size:11px;margin-left:4px;opacity:.8}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:1300px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.t{text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .15s}
+.t:hover{border-color:var(--ac);transform:translateY(-1px)}.t.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac);background:var(--acs)}
+.t small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t b{display:block;font-size:20px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.t i{display:block;font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t.na b{color:#b6c2d3}.up{color:var(--up)!important}.dn{color:var(--dn)!important}
+.bar{height:4px;border-radius:2px;background:var(--bd);margin-top:6px}.bar div{height:100%;border-radius:2px}
+.cht{margin-top:16px}.cht h3{font-size:14px;margin:0 0 4px}.lg{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:1px solid var(--bd)}
+.bars .c{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;position:relative}
+.bars .c i{flex:1;max-width:28px;border-radius:4px 4px 0 0;transition:height .3s}
+.bars .c u{position:absolute;left:8%;right:8%;border-top:2px dashed #0b2f5e;opacity:.55}
+.bars .c:hover{background:var(--acs);border-radius:6px 6px 0 0}
+.bars .c s{position:absolute;top:-2px;font-size:10px;text-decoration:none;font-weight:600}
+.xl{display:flex;gap:6px;font-size:11px;color:var(--mut);margin-top:3px}.xl span{flex:1;text-align:center}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.empty{padding:40px 10px;text-align:center;color:var(--mut)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#0b2f5e;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;white-space:pre;display:none}
+.lhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}.lhead input{max-width:320px}
+.cat{font-size:12px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+.lg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.lk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 2px 8px;border:1px solid transparent;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:12px}
+.lk:hover{border-color:var(--ac);background:var(--acs)}
+.ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14);overflow:hidden;color:#fff;font-weight:700;font-size:15px}
+.ic img{width:30px;height:30px;object-fit:contain}
+.lk span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.lock{position:fixed;inset:0;z-index:5;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.lock>div{width:min(420px,100%);padding:40px 32px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+.lock h3{margin:0 0 8px;font-size:22px;line-height:1.25;text-transform:uppercase}.lock p{margin:0 0 16px;opacity:.85;font-size:13px}
+.lock form{display:flex;flex-direction:column;gap:10px}
+.lock input{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}.lock input::placeholder{color:rgba(255,255,255,.7)}
+.lock button{font:inherit;font-weight:600;font-size:15px;min-height:44px;border:0;border-radius:10px;background:#fff;color:#0f3f99;cursor:pointer}
+.lock button:disabled{opacity:.7;cursor:wait}
+.pbar{height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#fff;transition:width .15s}
+#err{min-height:18px;font-size:13px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="lock" id="lock"><div><h3>Сонгинохайрхан<br>Багийн самбар</h3><p>Линк, шүүлтүүр, гол үзүүлэлтийг харахын тулд нэвтэрнэ үү</p>
+<form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
+<div id="app" hidden>
+<header><h1>Сонгинохайрхан · Багийн самбар</h1>
+<div class="tabs" role="tablist"><button id="tK" class="on">📊 Үзүүлэлт</button><button id="tL">🔗 Линкүүд</button></div>
+<div class="meta"><span id="per"></span><br><span id="st"></span><button id="rf" type="button">Шинэчлэх</button><a href="index.html">Хуучин хуудас</a><button id="out" type="button">Гарах</button></div></header>
+<div class="wrap" id="wrap">
+<aside class="pn" id="side"><h2>Шүүлтүүр</h2>
+<label class="l">Төсөв</label><div class="chips" id="bud"></div>
+<label class="l" for="m1">Графикийн хугацаа (сар)</label><div class="row"><select id="m1" aria-label="Эхлэх сар"></select><select id="m2" aria-label="Дуусах сар"></select></div>
+<label class="l">Интервал</label><div class="seg" id="iv"><button data-v="m" class="on">Сар</button><button data-v="q">Улирал</button></div>
+<label class="l">Харах</label><div class="seg" id="cum"><button data-v="0" class="on">Сарын</button><button data-v="1">Өссөн</button></div>
+<label class="l">Нэгж</label><div class="seg" id="unit"><button data-v="1e3">Сая ₮</button><button data-v="1e6" class="on">Тэрбум ₮</button></div>
+<p class="note">Карт дээр дарж графикийг солино. Саарал карт = өгөгдөл хараахан холбогдоогүй.</p>
+</aside>
+<main class="pn" id="kpi"><h2>Гол үзүүлэлтүүд</h2><div class="tiles" id="tiles"></div><div class="cht" id="cht"></div></main>
+<main class="pn" id="lnk" hidden><div class="lhead"><input id="q" placeholder="Линк хайх…" aria-label="Линк хайх"><span class="note" id="lc" style="margin:0"></span></div><div id="ll"></div></main>
+</div></div>
+<div id="tip"></div>
+<script>{
+const GIST_OWNER='LinkToWe',GIST_ID='464f56676ff99fd3366c78f2f720ef15',GIST_FILE='links_shared.json',ITER=600000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const nf=(v,d=1)=>v==null||!isFinite(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const k5=s=>String(s).replace(/\s+/g,'').toLowerCase().slice(0,5);
+let PW='',D=null,LINKS=null,CATS=[];
+const S={pick:new Set(),iv:'m',cum:0,unit:1e6,sel:0,m1:1,m2:12,tab:localStorage.getItem('v2tab')||'k'};
+const prog=p=>{$('pb').style.width=Math.round(p)+'%'};
+
+async function decrypt(pw){
+  const r=await fetch('tax.enc.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Өгөгдөл татаж чадсангүй ('+r.status+')');
+  const e=await r.json();prog(30);
+  const t0=performance.now(),est=+(localStorage.getItem('taxKdfMs')||1500),tm=setInterval(()=>prog(30+60*Math.min((performance.now()-t0)/est,.98)),100);
+  try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    localStorage.setItem('taxKdfMs',Math.round(performance.now()-t0));
+    let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct))}catch{throw new Error('Нууц үг буруу байна')}
+    prog(100);return JSON.parse(new TextDecoder().decode(pt));
+  }finally{clearInterval(tm)}
+}
+async function status(){try{const s=await (await fetch('tax.status.json?t='+Date.now(),{cache:'no-store'})).json();
+  const at=String(s.at||'').slice(11,16);$('st').textContent=(s.state==='done'?'✓ ':s.state==='error'?'⚠ ':'⏳ ')+(s.msg||'')+(at?' · '+at:'')+(s.state!=='done'&&s.pct!=null?' ('+s.pct+'%)':'');}catch{}}
+async function loadLinks(){
+  let d=null;
+  try{const r=await fetch(`https://api.github.com/gists/${GIST_ID}`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});const f=r.ok?(await r.json()).files?.[GIST_FILE]:null;if(f&&!f.truncated)d=JSON.parse(f.content||'{}')}catch{}
+  if(!d)try{d=await (await fetch(`https://gist.githubusercontent.com/${GIST_OWNER}/${GIST_ID}/raw/${GIST_FILE}?t=${Date.now()}`,{cache:'no-store'})).json()}catch{}
+  if(!d){$('ll').innerHTML='<div class="empty">Линкийн жагсаалтыг уншиж чадсангүй. «Шинэчлэх» дарна уу.</div>';return}
+  const del=new Set((d.deleted||[]).map(u=>String(u).trim().replace(/\/+$/,'').toLowerCase()));
+  CATS=(Array.isArray(d.cats)?d.cats:[]).map(c=>Array.isArray(c)?c:[c.id,c.name]);if(!CATS.some(c=>c[0]==='oth'))CATS.push(['oth','Бусад']);
+  LINKS=(Array.isArray(d)?d:(d.links||[])).filter(l=>l&&/^https?:\/\//i.test(l.url||'')&&!del.has(String(l.url).trim().replace(/\/+$/,'').toLowerCase()))
+    .sort((a,b)=>(+a.order||0)-(+b.order||0));
+  links();
+}
+function icon(l){
+  let h='';try{h=new URL(l.url).hostname}catch{}
+  const src=/^https:\/\//i.test(l.logo||'')?l.logo:(h?'https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(h):'');
+  const col=['#1557a0','#15803d','#c2410c','#7e22ce','#0e7490','#b91c1c'][[...(l.name||h)].reduce((s,c)=>s+c.charCodeAt(0),0)%6];
+  const letter=esc((l.name||h||'?').trim().charAt(0).toUpperCase());
+  return src?`<span class="ic"><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${letter}" data-c="${col}"></span>`:`<span class="ic" style="background:${col}">${letter}</span>`;
+}
+function links(){
+  if(!LINKS)return;const q=$('q').value.trim().toLowerCase();
+  const m=l=>!q||(l.name+' '+(l.note||'')+' '+l.url).toLowerCase().includes(q);
+  let n=0;const html=CATS.map(([id,nm])=>{const f=LINKS.filter(l=>(CATS.some(c=>c[0]===l.cat)?l.cat:'oth')===id&&m(l));n+=f.length;
+    return f.length?`<div class="cat">${esc(nm)}</div><div class="lg2">${f.map(l=>l.enc
+      ?`<a class="lk" href="index.html" title="${esc(l.name)} — нууцлагдсан линк (хуучин хуудаснаас нээнэ)">${icon(l)}<span>🔒 ${esc(l.name)}</span></a>`
+      :`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.name+(l.note?' — '+l.note:''))}">${icon(l)}<span>${esc(l.name)}</span></a>`).join('')}</div>`:''}).join('');
+  $('ll').innerHTML=html||'<div class="empty">Олдсонгүй</div>';$('lc').textContent=n+' линк';
+  $('ll').querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{const s=i.parentNode;s.style.background=i.dataset.c;s.textContent=i.dataset.l},{once:true}));
+}
+
+/* ---- Татварын үзүүлэлт ---- */
+const SUM=['plan_year','m_plan','m_act','ytd_plan','ytd_act'];
+const pp=(a,p)=>p?a/p*100:null;
+function cur(){
+  const all=!S.pick.size||S.pick.size>=D.budgets.length,bs=all?D.budgets:D.budgets.filter(b=>S.pick.has(b.name));
+  const t={};SUM.forEach(k=>t[k]=bs.reduce((s,b)=>s+(+b[k]||0),0));
+  t.m_exp=bs.length&&bs.every(b=>b.m_exp!=null)?bs.reduce((s,b)=>s+b.m_exp,0):(all&&D.total.m_exp!=null?D.total.m_exp:null);
+  return{bs,t,all};
+}
+const per=()=>{const m=String(D.period||'').match(/(\d{4})\.(\d{2})/);return m?[+m[1],+m[2]]:[new Date().getFullYear(),new Date().getMonth()+1]};
+function histYtd(y,m,bs){const x=(D.hist||{})[`${y}-${String(m).padStart(2,'0')}`];if(!x)return null;const want=new Set(bs.map(b=>k5(b.name)));let p=0,a=0,hit=0;
+  for(const[b,v]of Object.entries(x))if(want.has(k5(b))){p+=v[0];a+=v[1];hit++}return hit?[p,a]:null}
+function months(bs,t){ // [{m, cy:[plan,act]|null, py:[plan,act]|null}] сарын эсвэл өссөн
+  const[cy,mon]=per(),py=cy-1;
+  const ytd=(y,m)=>y===cy&&m===mon?[t.ytd_plan,t.ytd_act]:histYtd(y,m,bs);
+  const val=(y,m)=>{if(y===cy&&m>mon)return null;const c=ytd(y,m);if(!c||S.cum||m===1)return c;if(y===cy&&m===mon)return[t.m_plan,t.m_act];const q=ytd(y,m-1);return q?[c[0]-q[0],c[1]-q[1]]:null};
+  return[...Array(12)].map((_,i)=>({m:i+1,cy:val(cy,i+1),py:val(py,i+1)}));
+}
+const money=v=>v==null?'—':nf(v/S.unit)+(S.unit===1e6?' тэрбум':' сая');
+const pctTxt=v=>v==null?'—':nf(v)+'%';
+const colr=p=>p==null?'#94a3b8':p>=100?'#16a34a':p>=90?'#d97706':'#dc2626';
+function kpis(){
+  const{bs,t}=cur(),[cy,mon]=per(),ytdP=pp(t.ytd_act,t.ytd_plan),exP=t.m_exp==null?null:pp(t.m_exp,t.m_plan);
+  const pyY=histYtd(cy-1,mon,bs),gr=pyY&&pyY[1]?(t.ytd_act/pyY[1]*100-100):null;
+  return[
+    {n:'Орлогын гүйцэтгэл',v:pctTxt(ytdP),s:`${money(t.ytd_act)} / ${nf(t.ytd_plan/S.unit)}`,p:ytdP,c:colr(ytdP),tip:'Өссөн гүйцэтгэл / өссөн төлөвлөгөө'},
+    {n:`ХБГ (${mon} сар)`,v:pctTxt(exP),s:t.m_exp==null?'түүх алга':`${money(t.m_exp)} хүлээгдэж буй`,p:exP,c:colr(exP),tip:'Хүлээгдэж буй гүйцэтгэл: өнгөрсөн оны мөн сарын харьцаагаар тооцсон'},
+    {n:'Өсөлт',v:gr==null?'—':(gr>0?'+':'')+nf(gr)+'%',s:pyY?`${cy-1} оны мөн үетэй`:'өмнөх оны түүх алга',cls:gr==null?'':gr>=0?'up':'dn',tip:'Өссөн гүйцэтгэл, өмнөх оны мөн үетэй харьцуулсан'},
+    {n:'Өрийн харьцаа',na:1},{n:'Өр барагдуулалт',na:1},{n:'Тайлан хугацаандаа',na:1},{n:'Бүртгэл',na:1},{n:'Процесс ажиллагаа',na:1},{n:'Хугацаандаа төлөлт',na:1},{n:'Цахим төлөлт',na:1}];
+}
+function draw(){
+  if(!D)return;const{bs,t,all}=cur(),[cy,mon]=per();
+  $('per').textContent=`${D.period||''} · шинэчилсэн ${String(D.generated_at||'').slice(0,16).replace('T',' ')}`;
+  $('bud').innerHTML=`<button class="chip${all?' on':''}" data-all>Бүгд</button>`+D.budgets.map(b=>`<button class="chip${!all&&S.pick.has(b.name)?' on':''}" data-b="${esc(b.name)}">${esc(b.name)}<em>${b.ytd_pct==null?'':nf(b.ytd_pct)+'%'}</em></button>`).join('');
+  const K=kpis();
+  $('tiles').innerHTML=K.map((k,i)=>k.na?`<button class="t na" data-k="${i}" title="Өгөгдлийн эх сурвалж хараахан холбогдоогүй"><small>${k.n}</small><b>—</b><i>өгөгдөл удахгүй</i><div class="bar"></div></button>`
+    :`<button class="t${i===S.sel?' on':''}" data-k="${i}" title="${esc(k.tip)}"><small>${esc(k.n)}</small><b class="${k.cls||''}">${esc(k.v)}</b><i>${esc(k.s)}</i><div class="bar">${k.p==null?'':`<div style="width:${Math.min(k.p,100)}%;background:${k.c}"></div>`}</div></button>`).join('');
+  if(K[S.sel].na){$('cht').innerHTML=`<div class="empty">«${esc(K[S.sel].n)}» үзүүлэлтийн өгөгдлийн эх сурвалж хараахан холбогдоогүй байна.</div>`;return}
+  let M=months(bs,t).filter(x=>x.m>=S.m1&&x.m<=S.m2);
+  if(S.iv==='q'){const g={};M.forEach(x=>{const q=Math.ceil(x.m/3);const o=g[q]||(g[q]={m:q+'-р ул',cy:null,py:null,n:0});
+      ['cy','py'].forEach(k=>{if(x[k]){if(S.cum)o[k]=x[k];else o[k]=o[k]?[o[k][0]+x[k][0],o[k][1]+x[k][1]]:[...x[k]]}})});M=Object.values(g)}
+  const mx=Math.max(1,...M.flatMap(x=>[x.py?x.py[1]:0,x.cy?Math.max(x.cy[0],x.cy[1]):0])),H=v=>(Math.max(v,0)/mx*100).toFixed(1)+'%';
+  const cols=M.map(x=>{const g=x.cy&&x.py&&x.py[1]>0?x.cy[1]/x.py[1]*100-100:null,lab=typeof x.m==='number'?x.m+' сар':x.m,
+    tip=`${lab}\n${cy-1} гүйцэтгэл: ${money(x.py&&x.py[1])}\n${cy} гүйцэтгэл: ${money(x.cy&&x.cy[1])}\n${cy} төлөвлөгөө: ${money(x.cy&&x.cy[0])}${x.cy?'\nБиелэлт: '+pctTxt(pp(x.cy[1],x.cy[0])):''}${g==null?'':'\nӨсөлт: '+(g>0?'+':'')+nf(g)+'%'}`;
+    return`<div class="c" data-tip="${esc(tip)}">${g==null?'':`<s class="${g<0?'dn':'up'}">${g>0?'+':''}${nf(g,0)}%</s>`}<i style="height:${x.py?H(x.py[1]):0};background:#94a3b8"></i><i style="height:${x.cy?H(x.cy[1]):0};background:${x.cy?colr(pp(x.cy[1],x.cy[0])):'none'}"></i>${x.cy&&x.cy[0]>0?`<u style="bottom:${H(x.cy[0])}"></u>`:''}</div>`}).join('');
+  const hasPy=M.some(x=>x.py);
+  $('cht').innerHTML=`<h3>${esc(K[S.sel].n)}: сар бүрийн гүйцэтгэл ${cy-1} ба ${cy}${S.cum?' (өссөн дүнгээр)':''}${all?'':' · '+esc(bs.map(b=>b.name).join(' + '))}</h3>
+   <div class="lg"><span><i style="background:#94a3b8"></i>${cy-1} гүйцэтгэл</span><span><i style="background:#16a34a"></i>${cy} гүйцэтгэл (өнгө = биелэлт)</span><span><i style="border-top:2px dashed #0b2f5e;height:0"></i>${cy} төлөвлөгөө</span>${hasPy?'':'<span>· Өмнөх оны түүх алга</span>'}</div>
+   <div class="bars">${cols}</div><div class="xl">${M.map(x=>`<span>${x.m}</span>`).join('')}</div>`;
+}
+/* ---- Үйлдлүүд ---- */
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('[data-tip]');if(!c){tip.style.display='none';return}tip.textContent=c.dataset.tip;tip.style.display='block';
+  tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.max(e.clientY-tip.offsetHeight-10,8)+'px'});
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...g.children].forEach(c=>c.classList.toggle('on',c===b));S[g.id]=g.id==='iv'?b.dataset.v:+b.dataset.v;draw()}));
+$('bud').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if('all'in b.dataset)S.pick.clear();else{const n=b.dataset.b;if(!S.pick.size)S.pick=new Set([n]);else S.pick.has(n)?S.pick.delete(n):S.pick.add(n)}draw()});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.t');if(b){S.sel=+b.dataset.k;draw()}});
+['m1','m2'].forEach(id=>{$(id).innerHTML=[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1}-р сар</option>`).join('');$(id).addEventListener('change',()=>{S.m1=Math.min(+$('m1').value,+$('m2').value);S.m2=Math.max(+$('m1').value,+$('m2').value);draw()})});
+$('m2').value='12';
+function tab(t){S.tab=t;try{localStorage.setItem('v2tab',t)}catch{}$('tK').classList.toggle('on',t==='k');$('tL').classList.toggle('on',t==='l');$('kpi').hidden=t!=='k';$('lnk').hidden=t!=='l';$('wrap').classList.toggle('links',t==='l')}
+$('tK').addEventListener('click',()=>tab('k'));$('tL').addEventListener('click',()=>tab('l'));
+$('q').addEventListener('input',links);
+async function refresh(){try{D=await decrypt(PW);draw()}catch(e){}status();loadLinks()}
+$('rf').addEventListener('click',refresh);
+$('out').addEventListener('click',()=>{PW='';D=null;LINKS=null;$('ll').innerHTML='';$('app').hidden=true;$('lock').hidden=false;$('pw').value='';prog(0);$('pw').focus()});
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('err').textContent='';prog(5);
+  try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab(S.tab);draw();status();loadLinks()}
+  catch(er){$('err').textContent=er.message;prog(0);$('pw').select()}finally{$('go').disabled=false}});
+setInterval(()=>{if(PW&&!document.hidden)refresh()},10*60*1000);
+$('pw').focus();
+}</script></body></html>
