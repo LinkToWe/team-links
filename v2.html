@@ -555,7 +555,7 @@ async function baiLoad(){if(BAI.rows||BAI.busy)return;BAI.busy=true;BAI.err='';b
       const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(PW),'PBKDF2',false,['deriveKey']);
       const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
       let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct))}catch{throw new Error('Жагсаалтыг тайлж чадсангүй')}
-      const d=JSON.parse(new TextDecoder().decode(pt));BAI.rows=d.rows||[];BAI.demo=false;BAI.at=String(d.generated_at||'').replace(/^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2}).*/,'$1.$2 $3')}
+      const d=JSON.parse(e.z?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(pt));BAI.rows=d.rows||[];BAI.demo=false;BAI.at=String(d.generated_at||'').replace(/^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2}).*/,'$1.$2 $3')}
     BAI.rows.forEach(x=>{x.k=bN(x[0])+'|'+bN(x[1])})}
   catch(er){BAI.err=er.message}finally{BAI.busy=false;baiDraw()}}
 function baiMount(){const slot=$('baiSlot');if(!slot)return;
@@ -844,7 +844,7 @@ $('q').addEventListener('input',links);
 async function refresh(){try{const n=await decrypt(PW);if(!D||n.generated_at!==D.generated_at||n.period!==D.period){const y=scrollY;D=n;draw();scrollTo(0,y)}}catch(e){}status()}
 $('out').addEventListener('click',()=>{PW='';D=null;LINKS=null;$('ll').innerHTML='';$('app').hidden=true;$('lock').hidden=false;$('pw').value='';prog(0);if(WHO){location.href='/cdn-cgi/access/logout';return}$('pw').focus()});
 $('lf').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('err').textContent='';prog(5);
-  try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab('k');draw();status();loadLinks()}
+  try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab('k');draw();status();loadLinks();setTimeout(baiLoad,2000)}
   catch(er){$('err').textContent=er.message;prog(0);$('pw').select()}finally{$('go').disabled=false}});
 setInterval(()=>{if(PW&&!document.hidden)refresh()},5*60*1000);document.addEventListener('visibilitychange',()=>{if(PW&&!document.hidden)refresh()});
 
