@@ -4,3 +4,4 @@ tools
 wrangler.jsonc
 .assetsignore
 *.md
+worker.js

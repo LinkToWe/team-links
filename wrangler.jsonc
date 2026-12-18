@@ -1,9 +1,15 @@
-// Cloudflare Workers (static assets) тохиргоо — team-links хуудсыг Cloudflare дээр байршуулна.
+// Cloudflare Workers тохиргоо — team-links хуудсыг (static assets) + push мэдэгдлийн Worker (worker.js).
 // GitHub Pages-тэй зэрэгцээ ажиллана; энэ файл GitHub Pages-т нөлөөлөхгүй.
 {
   "name": "team-links",
   "compatibility_date": "2026-12-01",
+  "main": "worker.js",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  // Push захиалгууд. ID-гүй бол wrangler (4.45+) deploy хийхдээ KV-г автоматаар үүсгэнэ.
+  "kv_namespaces": [{ "binding": "PUSH" }],
+  // Ажлын өдөр 09:30 Улаанбаатар (= 01:30 UTC)
+  "triggers": { "crons": ["30 1 * * 1-5"] }
 }

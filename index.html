@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <title>Мэдээлэл</title>
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials"><meta name="theme-color" content="#123f8c"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Мэдээлэл"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{color-scheme:light;--pn:#fff;--ink:#0b2f5e;--mut:#64748b;--bd:#e2e8f0;--ac:#1557a0;--acs:#e8efff;--up:#15803d;--dn:#b91c1c}
 *{box-sizing:border-box;min-width:0}
@@ -1852,12 +1853,13 @@ try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store',credent
 if(!email)try{const c=document.cookie.split(/;\s*/).find(x=>x.startsWith('CF_Authorization='));if(c){const b=c.split('=')[1].split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const j=JSON.parse(decodeURIComponent(escape(atob(b+'='.repeat((4-b.length%4)%4)))));email=String(j.email||'').toLowerCase()}}catch{}
 let hx='';if(email)try{hx=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{}
 const ok=loc||EDITOR_HASH.includes(hx);window.__isEd=ok;if(ok)document.dispatchEvent(new Event('v2ed'));const sh=name||(email?email.split('@')[0]:'Хэрэглэгч');
-const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зар оруулах/засах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк нэмэх, засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><hr><button type="button" data-a="mn" role="menuitem">☰ Цэс засвар</button><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
+const w=document.createElement('div');w.className='um';w.innerHTML=`<button type="button" id="umB" aria-haspopup="menu" aria-expanded="false"></button><div class="umL" id="umL" role="menu" hidden>${email?'<div class="umE"></div>':''}<button type="button" data-a="zl" role="menuitem">📢 Зар оруулах/засах</button><button type="button" data-a="lk" role="menuitem">🔗 Линк нэмэх, засах</button><div class="umM" id="umM" hidden>🔒 Зөвхөн удирдлага, админ засна</div><button type="button" data-a="pn" role="menuitem" id="umPn">🔔 Мэдэгдэл авах</button><hr><button type="button" data-a="mn" role="menuitem">☰ Цэс засвар</button><button type="button" data-a="out" role="menuitem">🚪 Гарах</button></div>`;
 meta.append(w);$('umB').textContent='👤 '+sh+' ▾';if(email){$('umB').title=email;w.querySelector('.umE').textContent=email}
 const L=$('umL'),tg=o=>{L.hidden=!o;$('umB').setAttribute('aria-expanded',o);if(!o)$('umM').hidden=true};
 $('umB').addEventListener('click',e=>{e.stopPropagation();tg(L.hidden)});document.addEventListener('click',e=>{if(!w.contains(e.target))tg(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
 L.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
 if(a==='out'){tg(false);return $('out').click()}
+if(a==='pn'){pushTg($('umPn'));return}
 if(!ok){$('umM').hidden=false;return}
 tg(false);if(a==='zl')editor();if(a==='lk')lkEditor();if(a==='mn')mnEditor()})})();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.zl-ed2'))editor()});
 })();
@@ -1875,4 +1877,21 @@ setInterval(()=>{if(document.hidden)return;h.style.opacity=0;h.style.transform='
 /* бүлгийн цэс: дэд цэс идэвхтэй бол бүлгийн нэр цагаан */
 (function(){const m=document.getElementById('menu');if(!m)return;const f=()=>m.querySelectorAll('.mg').forEach(g=>g.classList.toggle('act',!!g.querySelector('.mi.on'))),o=new MutationObserver(f);o.observe(m,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});f()})();
 </script>
+<script>
+/* ---- Утасны push мэдэгдэл (🔔 хэрэглэгчийн цэсэнд) ---- */
+const pushU8=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const pushOk=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+async function pushLbl(){const b=document.getElementById('umPn');if(!b||!pushOk())return;try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();b.textContent=s?'🔕 Мэдэгдэл унтраах':'🔔 Мэдэгдэл авах'}catch{}}
+async function pushTg(b){const say=t=>{b.textContent=t;setTimeout(pushLbl,4000)};
+ if(!pushOk())return say(/iPhone|iPad/.test(navigator.userAgent)?'ℹ Эхлээд Share → Add to Home Screen':'ℹ Энэ хөтөч мэдэгдэл дэмжихгүй');
+ try{const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
+  if(s){await fetch('/api/push/unsub',{method:'POST',body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});await s.unsubscribe();return say('🔕 Унтраалаа')}
+  if(await Notification.requestPermission()!=='granted')return say('⚠ Зөвшөөрөл өгөөгүй');
+  b.textContent='⏳ …';const k=await fetch('/api/push/key',{cache:'no-store'});if(!k.ok)throw 0;
+  s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushU8((await k.text()).trim())});
+  const q=await fetch('/api/push/sub',{method:'POST',body:JSON.stringify(s.toJSON())});if(!q.ok)throw 0;say('✅ Идэвхжлээ')
+ }catch{say('⚠ Алдаа. Дараа дахин оролдоно уу')}}
+document.addEventListener('click',e=>{if(e.target.id==='umB')pushLbl()});
+</script>
+<script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
