@@ -212,6 +212,11 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 /* ==== Нэгдсэн загвар (12-18): бүх дэд цэсний карт, хүснэгт, тоо нэг хэв маягтай ==== */
 @media screen{#rgHost .rg-card,#sarHost .sr-card,#taxHost .tax-card,#taxHost .tax-charts>.tax-chart{background:#fff!important;border:1px solid #dbe3ef!important;border-radius:12px!important;box-shadow:0 1px 3px rgba(15,23,42,.06)!important}
 #rgHost .rg-kpi>div,#taxHost .tax-kpi{border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}}
+#phHost .ht-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 0 8px}#phHost .ht-bar label{display:flex;gap:6px;align-items:center;font-weight:600;color:#0b2f5e;font-size:13.5px}#phHost .ht-bar select{font:inherit;padding:6px 8px;border:1px solid #c7d2fe;border-radius:8px;background:#fff}#phHost .ht-p{margin-left:auto;font-size:13px;color:#475569}
+#phHost .ht-d{background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:8px 12px;margin:0 0 12px}#phHost .ht-d>summary{cursor:pointer;font-weight:700;color:#0b2f5e}
+#phHost .ht-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}#phHost .ht-k>div{border-left:4px solid #1557a0;background:#f8fafc;border-radius:8px;padding:8px 10px}#phHost .ht-k h4{margin:0 0 4px;font-size:13px;color:#475569}#phHost .ht-k b{font-size:22px;color:#0b2f5e}#phHost .ht-k i{display:block;font-style:normal;font-size:12px;color:#64748b}
+#phHost .ht-ch{margin-top:8px;display:grid;gap:4px}#phHost .ht-ch .r{display:grid;grid-template-columns:260px 1fr 64px;gap:8px;align-items:center;font-size:13px}#phHost .ht-ch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#phHost .ht-ch .tr{position:relative;height:16px;background:#f1f5f9;border-radius:4px}#phHost .ht-ch .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#b91c1c}#phHost .ht-ch .tr i.g{background:#15803d}#phHost .ht-ch .tr i.y{background:#d97706}#phHost .ht-ch .tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#0b2f5e}#phHost .ht-ch b{text-align:right}
+#phHost .ht-tw{overflow-x:auto}#phHost .ht-tbl{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:0 auto;background:#fff}#phHost .ht-tbl th{background:#123f8c;color:#fff;padding:6px 8px;font-size:13.5px}#phHost .ht-tbl td{border:1px solid #aab4c2;padding:4px 8px;text-align:right;white-space:nowrap}#phHost .ht-tbl td.l{text-align:left;white-space:normal;max-width:380px}#phHost .ht-tbl:not(.ht-bt) td.l{min-width:330px}#phHost .ht-tbl tr.bh td{background:#123f8c14;color:#0b2f5e;font-weight:800;text-align:left}#phHost .ht-tbl tr.bt td{background:#e8eef8;font-weight:700}#phHost .ht-tbl tr.adj td{color:#64748b;font-style:italic;font-size:13px}#phHost .ht-bt{margin:10px 0 2px}#phHost .ht-bt th{text-align:center}#phHost .ht-bt td.l{white-space:nowrap}#phHost .ht-tbl tr.sel td{background:#fff3c4}#phHost .ht-tbl tr.tt td{background:#e2e8f0;font-weight:800;border-top:2px solid #64748b}#phHost .g{color:#15803d}#phHost .y{color:#b45309}#phHost .rd{color:#b91c1c}#phHost .ht-n{font-size:12px;color:#64748b;margin:8px 0 16px}
 #rgHost table,#sarHost table,#taxHost table,#hbgHost table,#bhHost table{font-variant-numeric:tabular-nums}
 #rgHost h5,#sarHost h5,#taxHost h5{color:#0b2f5e}
 
@@ -432,7 +437,7 @@ function stShow(){const s=S.tab==='k'?ST[secGroup(S.sec)]:null;let t='';
   const SI=window.SRCI||{},si=S.tab!=='k'?'':dm?SI.demo:SI[S.sec]||SI[g]||'';if(si)parts.push(`<details class="src-i"><summary title="Эх сурвалж, тодорхойлолт">ⓘ</summary><div>${si}</div></details>`);
   /* 12-19 Bayanaa: Хэрэглэгч-ийн доор 2 мөрөнд, баруун тийш тэгш */
   $('st').innerHTML=`<span>${parts.join(' ')}</span>${l2.length?`<span>${l2.join(' · ')}</span>`:''}`}
-window.SRCI={og:'Албан ёсны орлогын төлөвлөгөө, гүйцэтгэл. Сегментээр задрахгүй.',tseg:'Банкны гүйлгээ (16.02). Албан ёсны дүнгээс ~1% зөрнө (огнооны хоцрогдол). Зам ашигласны төлбөр ороогүй, хуваарилалт тусдаа мөр.',hbg:'ХБГ = хүлээгдэж буй гүйцэтгэл: өссөн гүйцэтгэл × өмнөх оны энэ сарын харьцаа.',bai:'Байцаагчийн хариуцсан татвар төлөгчийн хайлт (нэгтгэсэн).',demo:'Зохиомол тоо — бодит өгөгдөл холбогдоогүй.'};
+window.SRCI={og:'Албан ёсны орлогын төлөвлөгөө, гүйцэтгэл. Сегментээр задрахгүй.',tseg:'Банкны гүйлгээ (16.02). Албан ёсны дүнгээс ~1% зөрнө (огнооны хоцрогдол). Зам ашигласны төлбөр ороогүй, хуваарилалт тусдаа мөр.',hbg:'ХБГ = хүлээгдэж буй гүйцэтгэл: өссөн гүйцэтгэл × өмнөх оны энэ сарын харьцаа.',hbgt:'Албан ёсны орлогын мэдээ. Төрөл бүрийн ХБГ = өмнөх саруудын өссөн гүйцэтгэл × өмнөх оны тухайн төрлийн харьцаа, нийлбэрийг төсвийн ХБГ-тай тааруулсан.',bai:'Байцаагчийн хариуцсан татвар төлөгчийн хайлт (нэгтгэсэн).',demo:'Зохиомол тоо — бодит өгөгдөл холбогдоогүй.'};
 /* Нэвтэрсэн хэрэглэгч: linktome.org дээр Cloudflare Access-ээс и-мэйл; дотоод туршилтад байхгүй бол нуугдана */
 let WHO=null;async function who(){try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store'});if(!r.ok)return;const j=await r.json();WHO=j.email||j.name||null;if(WHO){const sh=String(j.name||'').trim()||String(WHO).split('@')[0];$('who').textContent='👤 '+sh;$('who').title=WHO;$('who').hidden=false}}catch{}}
 who();
@@ -514,7 +519,7 @@ function kpis(){
 // Цэс: [id, нэр, тэмдэг, [дэд цэс: [id, нэр], ...]] — дэд цэстэй бол эвхэгддэг бүлэг болно
 // Алба/хэлтэс: дараа нэмэгдэнэ (одоогоор зөвхөн СХД)
 const OFFICES=[['shd','СХД']];
-const SEC=[['tm','Товч мэдээ','🏠'],['bur','Бүртгэл, хайлт','🗂',[['bai','Байцаагч хайх'],['brn','Бүртгэлийн нэгтгэл'],['brs','Салбараар'],['brh','Хороогоор / байцаагчаар']]],['og','Орлогын гүйцэтгэл','📊',[['tol','Орлогын мэдээ'],['sar','Сарын гүйцэтгэл'],['tseg','Төлөлт сегментээр'],['hbg','ХБГ тооцоолуур'],['bhbg','Байцаагчийн ХБГ']]],
+const SEC=[['tm','Товч мэдээ','🏠'],['bur','Бүртгэл, хайлт','🗂',[['bai','Байцаагч хайх'],['brn','Бүртгэлийн нэгтгэл'],['brs','Салбараар'],['brh','Хороогоор / байцаагчаар']]],['og','Орлогын гүйцэтгэл','📊',[['tol','Орлогын мэдээ'],['sar','Сарын гүйцэтгэл'],['tseg','Төлөлт сегментээр'],['hbgt','ХБГ татварын төрлөөр'],['hbg','ХБГ тооцоолуур'],['bhbg','Байцаагчийн ХБГ']]],
   ['tai','Тайлагнал','📝',[['tai1','Тайлан ирүүлэлт'],['tai2','Тайлангийн төрлөөр'],['tai3','Хоцролтын бүтэц'],['tai4','Байцаагчаар']]],
   ['ham','Хамрагдалт','👥',[['ham1','Хамрагдалтын явц'],['ham2','Татварын төрлөөр'],['ham3','Хороогоор']]],
   ['or','Өр барагдуулалт','💰',[['or1','Өрийн явц, барагдуулалт'],['or2','Өрийн насжилт'],['or3','Татварын төрлөөр'],['or4','Байцаагчаар']]],
@@ -535,7 +540,7 @@ function applyMenu(cfg,redraw){const F=menuFull(cfg),out=[];MCU.clear();for(cons
 window.__menuCfg=null;try{window.__menuCfg=JSON.parse(localStorage.getItem(MENU_LS)||'null');applyMenu(window.__menuCfg,false)}catch{}
 fetch(MENU_RAW+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{const k=JSON.stringify(c||null);if(k===JSON.stringify(window.__menuCfg))return;window.__menuCfg=c;try{c?localStorage.setItem(MENU_LS,k):localStorage.removeItem(MENU_LS)}catch{}applyMenu(c,true)}).catch(()=>{});
 const RGS=new Set(['tseg','brn','brs','brh','tai1','tai2','tai3','tai4','ham1','ham2','ham3','or1','or2','or3','or4','bus1','bus2','bus3']);
-const PH={brn:'Татвар төлөгчийн бүртгэл',tai1:'Тайлан ирүүлэлт',ham1:'Татварт хамрагдалт',or1:'Өрийн үлдэгдэл, барагдуулалт',bus1:'Цахим төлөлт, буцаан олголт'};
+const PH={hbgt:'ХБГ татварын төрлөөр',brn:'Татвар төлөгчийн бүртгэл',tai1:'Тайлан ирүүлэлт',ham1:'Татварт хамрагдалт',or1:'Өрийн үлдэгдэл, барагдуулалт',bus1:'Цахим төлөлт, буцаан олголт'};
 const secName=id=>{for(const [i,n,,ch] of SEC){if(i===id)return [n];for(const [j,m] of ch||[])if(j===id)return [n,m]}return []};
 function crumb(){const p=secName(S.sec);window.__secTitle=p.join(' › ');const t=document.getElementById('taxTitle');if(t&&p.length)t.textContent=window.__secTitle}
 const NA={};
@@ -1238,8 +1243,39 @@ const tmFmt=v=>{if(v==null||v==='')return '';const[a,b]=String(v).split('.');ret
 document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('[data-tmb]');if(!t)return;TMH.b=TMH.b||{};let v=t.value;
   if(t.dataset.k==='n'){const ae=t.value.length-t.selectionStart;v=v.replace(/[^\d.\-]/g,'').replace(/(?!^)-/g,'').replace(/(\..*)\./g,'$1');t.value=tmFmt(v);const p=Math.max(t.value.length-ae,0);try{t.setSelectionRange(p,p)}catch{}}
   (TMH.b[t.dataset.tmb]||(TMH.b[t.dataset.tmb]={}))[t.dataset.k]=v;hcSave();tmCalc()});
+/* ---- ХБГ татварын төрлөөр (12-21 Bayanaa "нийтэл"): D.hbg_t (scripts/hbg_torol.py). Төрөл бүр өөрийн өмнөх оны харьцаагаар (A),
+   нийлбэрийг төсвийн албан ХБГ-тай тэнцүүлсэн (B); тохируулга мөр = тэнцүүлэхийн өмнөх зөрүү. Нийт нь сарын ХБГ %, өссөн ХБГ %-тай яг таарна. ---- */
+const HT={bd:'all',u:1e3,ok:1,oc:1};
+function htHtml(){const X=D&&D.hbg_t;if(!X||!X.rows||!X.rows.length)return '<div class="ph-empty"><b>Өгөгдөл хараахан ороогүй</b><span>Дараагийн автомат шинэчлэлтийн дараа гарна.</span></div>';
+  const U=[[1e3,'мянган ₮'],[1e6,'сая ₮'],[1e9,'тэрбум ₮']],k=HT.u/1e3,n=v=>v==null?'—':(v/k).toLocaleString('en-US',{maximumFractionDigits:HT.u===1e3?0:1,minimumFractionDigits:HT.u===1e3?0:1}),
+   pc=(a,b)=>b?a/b*100:null,pf=v=>v==null?'—':v.toFixed(1)+'%',cl=v=>v==null?'':v>=100?'g':v>=90?'y':'rd';
+  const B=[...new Set(X.rows.map(r=>r[0]))],bs=HT.bd==='all'?B:[HT.bd];
+  const sum=(R,i)=>R.reduce((a,r)=>a+(+r[i]||0),0),tot=R=>{const mp=sum(R,2),ma=sum(R,3),e=sum(R,4),yp=sum(R,5),ya=sum(R,6);return {mp,ma,e,yp,yo:ya-ma+e,mpc:pc(e,mp),ypc:pc(ya-ma+e,yp)}};
+  const all=X.rows.filter(r=>bs.includes(r[0])),T=tot(all);
+  const tr=(name,t,ex,cls)=>`<tr class="${cls||''}"><td class="l">${name}</td><td>${n(t.mp)}</td><td>${n(t.ma)}</td><td><b>${n(t.e)}</b></td><td class="${cl(t.mpc)}">${pf(t.mpc)}</td><td class="${cl(t.ypc)}">${pf(t.ypc)}</td><td>${ex}</td></tr>`;
+  let body='';
+  for(const b of bs){const R=X.rows.filter(r=>r[0]===b);
+    body+=`<tr class="bh"><td colspan="7">${esc(b)}</td></tr>`+R.map(r=>tr(esc(r[1]),tot([r]),r[7]?r[7].toFixed(1)+'%':'—')).join('');
+    body+=`<tr class="adj"><td class="l">тохируулга <small>(хуваарилсан, нийлбэрт орсон)</small></td><td></td><td></td><td>${n(X.adj[b])}</td><td></td><td></td><td></td></tr>`;
+    body+=tr(esc(b)+' нийт',tot(R),(X.rb[b]||0).toFixed(1)+'%','bt')}
+  const bt=X.bt||{},sel=`<label>Төсөв<select data-ht="bd"><option value="all">Бүгд</option>${B.map(b=>`<option${b===HT.bd?' selected':''}>${esc(b)}</option>`).join('')}</select></label>`,
+   us=`<label>Нэгж<select data-ht="u">${U.map(([v,t])=>`<option value="${v}"${v===HT.u?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  /* 12-21 Bayanaa: эхэнд 3 төсвөөр сар, өссөн (Төлөлт сегментээр-ийн KPI хүснэгт шиг) */
+  const br=(nm,t,c)=>`<tr class="${c||''}"><td class="l">${esc(nm)}</td><td>${n(t.mp)}</td><td>${n(t.ma)}</td><td><b>${n(t.e)}</b></td><td class="${cl(t.mpc)}"><b>${pf(t.mpc)}</b></td><td>${n(t.yp)}</td><td><b>${n(t.yo)}</b></td><td class="${cl(t.ypc)}"><b>${pf(t.ypc)}</b></td></tr>`;
+  const BT=`<div class="ht-tw"><table class="ht-tbl ht-bt"><thead><tr><th rowspan="2">Төсөв</th><th colspan="4">Сар</th><th colspan="3">Өссөн</th></tr><tr><th>Төлөв</th><th>Гүйц (одоо)</th><th>ХБГ</th><th>ХБГ %</th><th>Төлөв</th><th>ХБГ</th><th>ХБГ %</th></tr></thead><tbody>${B.map(b=>br(b,tot(X.rows.filter(r=>r[0]===b)),b===HT.bd?'sel':'')).join('')}${br('Нийт',tot(X.rows),'tt')}</tbody></table></div>`;
+  const kp=(h,v,sub,c)=>`<div><h4>${h}</h4><b class="${c||''}">${v}</b><i>${sub}</i></div>`,adjS=bs.reduce((a,b)=>a+(X.adj[b]||0),0);
+  const K=`<details class="ht-d"${HT.ok?' open':''} data-hto="ok"><summary>Гол үзүүлэлт</summary><div class="ht-k">${kp('Сарын ХБГ',pf(T.mpc),n(T.e)+' / төлөв '+n(T.mp),cl(T.mpc))}${kp('Өссөн ХБГ',pf(T.ypc),n(T.yo)+' / төлөв '+n(T.yp),cl(T.ypc))}${kp('Сарын гүйцэтгэл (одоо)',pf(pc(T.ma,T.mp)),n(T.ma))}${kp('Тохируулга',n(adjS),'төрлүүдийн нийлбэрийг албан ХБГ-тай тэнцүүлсэн')}</div>${BT}</details>`;
+  const top=all.filter(r=>r[2]>0).map(r=>[r[1],pc(r[4],r[2])]).sort((a,b)=>b[1]-a[1]),mx=Math.max(150,...top.map(x=>x[1]));
+  const CH=`<details class="ht-d"${HT.oc?' open':''} data-hto="oc"><summary>График: сарын ХБГ % (төлөвлөгөөтэй төрөл)</summary><div class="ht-ch">${top.map(([t,v])=>`<div class="r"><span title="${esc(t)}">${esc(t)}</span><div class="tr"><i class="${cl(v)}" style="width:${Math.min(v,mx)/mx*100}%"></i><u style="left:${100/mx*100}%"></u></div><b class="${cl(v)}">${pf(v)}</b></div>`).join('')}</div></details>`;
+  return `<div class="ht"><div class="ht-bar">${sel}${us}<span class="ht-p">${esc(X.period||'')}</span></div>${K}${CH}
+  <div class="ht-tw"><table class="ht-tbl"><thead><tr><th>Татварын төрөл</th><th>Сарын төлөв</th><th>Сарын гүйц</th><th>ХБГ</th><th>Сарын ХБГ %</th><th>Өссөн ХБГ %</th><th>Өмнөх оны харьцаа</th></tr></thead>
+  <tbody>${body}</tbody><tfoot>${tr(HT.bd==='all'?'НИЙТ':esc(HT.bd)+' нийт',T,'','tt')}</tfoot></table></div>
+  <div class="ht-n">ХБГ = сарын эцэст хүлээгдэж буй гүйцэтгэл. Төрөл бүр: өмнөх саруудын өссөн гүйцэтгэл × өмнөх оны тухайн төрлийн сарын харьцаа (жижиг төрлийг төсвийн харьцаа руу татсан), одоогийн гүйцэтгэлээс багагүй. Дараа нь нийлбэрийг төсвийн албан ХБГ-тай тэнцүүлсэн, зөрүү нь "тохируулга" мөрөнд. Өнгөрсөн ${bt.n||''} сараар шалгахад төрлийн дундаж алдаа ${bt.AB??'—'}% (зөвхөн төрлийн харьцаа ${bt.A??'—'}%, зөвхөн хуваарилалт ${bt.B??'—'}%). Жижиг төрлийн ХБГ тогтворгүй байж болно.</div></div>`}
+document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-ht]');if(!t)return;HT[t.dataset.ht]=t.dataset.ht==='u'?+t.value:t.value;phg()});
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.hto)HT[t.dataset.hto]=t.open?1:0},true);
 function phg(){const H=$('phHost');if(!D){H.innerHTML='';return}
   const top=`<div class="hb-top"><h3>${esc(window.__secTitle||'')}</h3></div>`;
+  if(S.sec==='hbgt'){H.innerHTML=top+htHtml();return setTimeout(alignSide)}
   if(S.sec!=='tm'){H.innerHTML=top+(S.sec==='bai'?'<div id="baiSlot"></div>':DEMO[S.sec]?demo(S.sec):`<div class="ph-empty"><b>🛠 Мэдээ удахгүй нэмэгдэнэ</b><span>${esc(PH[S.sec]||'')}</span></div>`);if(S.sec==='bai')baiMount();return setTimeout(alignSide)}
   const{t}=cur(),[cy,mon]=per(),yp=pp(t.ytd_act,t.ytd_plan),mp=pp(t.m_act,t.m_plan),ep=t.m_exp==null?null:pp(t.m_exp,t.m_plan),pyY=histYtd(cy-1,mon,D.budgets||[]),g=pyY&&pyY[1]?(t.ytd_act/pyY[1]*100-100):null;
   const c=(sec,n,v,sub,col)=>`<button type="button" class="tm-c" data-go="${sec}" style="border-left-color:${col||'#1557a0'}"><span>${n}</span><b style="color:${col||'#0b2f5e'}">${v}</b><i>${sub}</i></button>`;
