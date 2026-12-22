@@ -202,9 +202,9 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 #phHost .prc-w tr.h2 .act{border-color:#1557a0;background:#eaf2ff;font-weight:700;box-shadow:0 0 0 1px #1557a0}#phHost .prc-w tr.h2 th.st select{padding:4px 1px;text-align:center}#phHost .prc-fh{font-size:11px;color:#64748b;font-weight:400}#phHost .prc-w{overflow:auto;max-height:62vh;border:1px solid #e2e8f0;border-radius:10px}
 #phHost .prc-w table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}#phHost .prc-w th{position:sticky;top:0;z-index:2;background:#0b2f5e;color:#fff;font-weight:700;padding:8px;text-align:left;white-space:nowrap}#phHost .prc-w td{padding:7px 8px;border-bottom:1px solid #eef2f7;white-space:nowrap;background:#fff}
 #phHost .prc-w tbody tr{cursor:pointer}#phHost .prc-w tbody tr:hover td{background:#f4f8ff}#phHost .prc-w tr.sel td{background:#e6efff}
-#phHost .prc-w .s1,#phHost .prc-w .s2,#phHost .prc-w .s3,#phHost .prc-w .s4{position:sticky;z-index:1}#phHost .prc-w th.s1,#phHost .prc-w th.s2,#phHost .prc-w th.s3,#phHost .prc-w th.s4{z-index:3}
+#phHost .prc-w .s0,#phHost .prc-w .s1,#phHost .prc-w .s2,#phHost .prc-w .s3,#phHost .prc-w .s4{position:sticky;z-index:1}#phHost .prc-pg{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}#phHost .prc-pg button{font:13px Arial;min-width:32px;padding:4px 9px;border:1px solid #b8c6dc;border-radius:6px;background:#fff;color:#123f8c;cursor:pointer}#phHost .prc-pg button.on{background:#1557a0;color:#fff;font-weight:700;border-color:#1557a0}#phHost .prc-pg button:disabled{opacity:.4;cursor:default}#phHost .prc-pg em{font-style:normal;font-size:12.5px;color:#475569;margin-left:8px}#phHost .prc-pg span{color:#64748b}#phHost .prc-pg .prc-ps{margin-left:14px;font-size:12.5px;color:#475569;display:inline-flex;align-items:center;gap:5px}#phHost .prc-pg .prc-ps select{font:13px Arial;padding:3px 6px;border:1px solid #b8c6dc;border-radius:6px;width:auto}@media print{#phHost .prc-pg{display:none!important}}#phHost .prc-w .s0{width:1%;text-align:right;color:#64748b;white-space:nowrap}#phHost .prc-w th.s0,#phHost .prc-w th.s1,#phHost .prc-w th.s2,#phHost .prc-w th.s3,#phHost .prc-w th.s4{z-index:3}
 #phHost .prc-w .s2{max-width:200px;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#0b2f5e}#phHost .prc-w th.s2{color:#fff}#phHost .prc-w .s4{box-shadow:2px 0 0 #cbd5e1}
-#phHost .prc-w.cmp .s1,#phHost .prc-w.cmp .s2,#phHost .prc-w.cmp .s3,#phHost .prc-w.cmp .s4{position:static;box-shadow:none}
+#phHost .prc-w.cmp .s0,#phHost .prc-w.cmp .s1,#phHost .prc-w.cmp .s2,#phHost .prc-w.cmp .s3,#phHost .prc-w.cmp .s4{position:static;box-shadow:none}
 #phHost .prc-w th.st{text-align:center;min-width:40px;padding:8px 2px}#phHost .prc-w td.st{text-align:center;font-size:11.5px;padding:7px 2px;color:#0f172a}
 #phHost td.st.p0{background:#f1f5f9}#phHost td.st.p1{background:#dbeafe}#phHost td.st.p2{background:#fde7c7}#phHost td.st.p3{background:#fecaca}#phHost td.st.p4{background:#bbf7d0}#phHost td.st.p5{background:#e2e8f0}#phHost td.st.cur{font-weight:700;box-shadow:inset 0 0 0 2px #0b2f5e}
 #phHost .prc-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -853,7 +853,7 @@ function prcMount(){const slot=$('prcSlot');if(!slot)return;
     on('prcReset','click',()=>{Object.assign(PRC,{q:'',sg:'all',ins:'all',st:'all',fa:'all',fr:'',fn:'',cf:{},sk:null,sd:1});prcSync();prcDraw()});
     // Хүснэгтийн толгойн шүүлт (Excel шиг): data-cf = PRC-ийн түлхүүр эсвэл шатны дугаар
     PRC.el.addEventListener('input',e=>{const c=e.target.closest('[data-cf]');if(!c)return;const k=c.dataset.cf;if(/^\d+$/.test(k)){if(c.value==='all')delete PRC.cf[k];else PRC.cf[k]=c.value}else PRC[k]=c.value;prcDraw()});
-    PRC.el.addEventListener('click',e=>{const so=e.target.closest('[data-sk]');if(so){const k=so.dataset.sk;if(PRC.sk===k)PRC.sd=-PRC.sd;else{PRC.sk=k;PRC.sd=1}prcDraw();return}
+    PRC.el.addEventListener('change',e=>{const p=e.target.closest('[data-ps]');if(p){PRC.ps=+p.value;prcDraw()}});PRC.el.addEventListener('click',e=>{const pg=e.target.closest('[data-pg]');if(pg){PRC.pg=+pg.dataset.pg;prcDraw();return}const so=e.target.closest('[data-sk]');if(so){const k=so.dataset.sk;if(PRC.sk===k)PRC.sd=-PRC.sd;else{PRC.sk=k;PRC.sd=1}prcDraw();return}
       const v=e.target.closest('[data-vw]');if(v){PRC.vw=v.dataset.vw;if(PRC.vw==='c'){for(const k in PRC.cf)delete PRC.cf[k]}else PRC.fa='all';if(PRC.sk&&!prcCols().some(c=>c.k===PRC.sk))PRC.sk=null;PRC.el.querySelectorAll('[data-vw]').forEach(b=>b.classList.toggle('on',b===v));prcDraw();return}
       const f=e.target.closest('[data-pf]');if(f){const[k,v]=f.dataset.pf.split('|');PRC[k]=PRC[k]===v?'all':v;prcSync();prcDraw();return}
       const r=e.target.closest('tr[data-reg]');if(r){PRC.open=r.dataset.reg;prcPanel();return}
@@ -888,7 +888,7 @@ function prcDraw(){if(!PRC.el)return;const q=bN(PRC.q);
   prcTable(rows)}
 // Баганын тодорхойлолт: k=эрэмбийн түлхүүр, f=шүүлтийн төрөл (txt / sel), b=PRC-ийн холбогдох талбар
 function prcCols(){const ins=[...new Set(PRC.rows.map(x=>x.ins))].sort((a,b)=>a.localeCompare(b,'mn')),o=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
-  const C=[{k:'reg',t:'Регистр',c:'s1',f:`<input data-cf="fr" placeholder="шүүх…">`},{k:'name',t:'Нэр',c:'s2',f:`<input data-cf="fn" placeholder="шүүх…">`},
+  const C=[{k:'no',t:'№',c:'s0',f:''},{k:'reg',t:'Регистр',c:'s1',f:`<input data-cf="fr" placeholder="шүүх…">`},{k:'name',t:'Нэр',c:'s2',f:`<input data-cf="fn" placeholder="шүүх…">`},
     {k:'sg',t:'Сегмент',c:'s3',f:`<select data-cf="sg">${o('all','Бүгд')}${PRC_SG.map(x=>o(x,x)).join('')}</select>`},
     {k:'ins',t:'Байцаагч',c:'s4',f:`<select data-cf="ins">${o('all','Бүгд')}${ins.map(x=>o(x,x)).join('')}</select>`}];
   if(PRC.vw==='c')C.push({k:'cur',t:'Одоогийн шат',f:`<select data-cf="st">${o('all','Бүгд')}${o('hit','✅ Хүрсэн')}${o('no','⚪ Хөндөгдөөгүй')}${PRC_ST.map((x,i)=>o(i,i+1+'. '+x)).join('')}</select>`},
@@ -896,23 +896,27 @@ function prcCols(){const ins=[...new Set(PRC.rows.map(x=>x.ins))].sort((a,b)=>a.
   else PRC_ST.forEach((x,i)=>C.push({k:'s'+i,t:i+1,c:'st',tt:x,f:`<select data-cf="${i}" title="${esc(x)}">${o('all','·')}${o('y','✓')}${o('n','✗')}</select>`}));
   return C}
 function prcTable(rows){const C=prcCols(),W=PRC.el.querySelector('.prc-t');
-  const val=(x,k)=>k==='prog'?Object.keys(x.by).length:k==='age'?(x.cur>=11?-1:x.age??-1):k[0]==='s'&&k!=='sg'?(x.by[k.slice(1)]||''):x[k];
+  const val=(x,k)=>k==='no'?0:k==='prog'?Object.keys(x.by).length:k==='age'?(x.cur>=11?-1:x.age??-1):k[0]==='s'&&k!=='sg'?(x.by[k.slice(1)]||''):x[k];
   if(PRC.sk){const k=PRC.sk,d=PRC.sd;rows.sort((a,b)=>{const A=val(a,k),B=val(b,k);if(A===''&&B!=='')return 1;if(B===''&&A!=='')return -1;return (typeof A==='number'?A-B:String(A).localeCompare(String(B),'mn'))*d})}
   else rows.sort((a,b)=>(a.cur>=11)-(b.cur>=11)||a.hit-b.hit||(b.age??0)-(a.age??0));
-  const M=300,show=rows.slice(0,M);
+  const PS=PRC.ps||25,sig=JSON.stringify([PS,PRC.q,PRC.fr,PRC.fn,PRC.sg,PRC.ins,PRC.st,PRC.fa,PRC.cf,PRC.ct,PRC.ym,PRC.sk,PRC.sd,PRC.vw]);if(sig!==PRC.sig){PRC.sig=sig;PRC.pg=0}
+  const np=Math.max(1,Math.ceil(rows.length/PS));PRC.pg=Math.min(PRC.pg||0,np-1);const o0=PRC.all?0:PRC.pg*PS,show=PRC.all?rows:rows.slice(o0,o0+PS);
   if(PRC.hv!==PRC.vw){PRC.hv=PRC.vw;   // толгойг харагдац солигдох үед л зурна (бичиж байх үед фокус алдагдахгүй)
     W.innerHTML=`<div class="prc-m"></div><div class="prc-w${PRC.vw==='c'?' cmp':''}"><table><thead><tr class="h1">${C.map(c=>`<th class="${c.c||''}" data-sk="${c.k}"${c.tt?` title="${esc(c.tt)}"`:''}>${c.t}<em></em></th>`).join('')}</tr>
-      <tr class="h2">${C.map(c=>`<th class="${c.c||''}">${c.f}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`;prcSync()}
+      <tr class="h2">${C.map(c=>`<th class="${c.c||''}">${c.f}</th>`).join('')}</tr></thead><tbody></tbody></table></div><div class="prc-pg"></div>`;prcSync()}
   W.querySelectorAll('th[data-sk]').forEach(th=>{const on=PRC.sk===th.dataset.sk;th.classList.toggle('so',on);th.querySelector('em').textContent=on?(PRC.sd>0?' ▲':' ▼'):''});
   W.querySelectorAll('[data-cf]').forEach(c=>{const k=c.dataset.cf,v=/^\d+$/.test(k)?PRC.cf[k]||'all':PRC[k];c.classList.toggle('act',!!v&&v!=='all')});
   const nf=[PRC.q,PRC.fr,PRC.fn].filter(Boolean).length+['sg','ins','st','fa'].filter(k=>PRC[k]!=='all').length+Object.keys(PRC.cf).length;
-  W.querySelector('.prc-m').innerHTML=`<b>${rows.length}</b> / ${PRC.rows.length} ААН${rows.length>M?` (эхний ${M})`:''}${nf?` · <span class="prc-nf">${nf} шүүлт идэвхтэй</span>`:''} · ${PRC.sk?'баганаар эрэмбэлсэн':'хөндөгдөөгүй, удаан хөдөлгөөнгүй нь эхэнд'} · <span class="prc-tip">Баганын нэр дээр дарж эрэмбэлнэ, доорх нүдээр шүүнэ, мөр дээр дарж арга хэмжээ нэмнэ</span>`;
-  W.querySelector('tbody').innerHTML=show.map(x=>`<tr data-reg="${esc(x.reg)}"${PRC.open===x.reg?' class="sel"':''}><td class="s1">${esc(x.reg)}</td><td class="s2">${esc(x.name)}</td><td class="s3">${esc(x.sg)}</td><td class="s4">${esc(x.ins)}</td>${PRC.vw==='c'
+  W.querySelector('.prc-m').innerHTML=`<b>${rows.length}</b> / ${PRC.rows.length} ААН${nf?` · <span class="prc-nf">${nf} шүүлт идэвхтэй</span>`:''} · ${PRC.sk?'баганаар эрэмбэлсэн':'хөндөгдөөгүй, удаан хөдөлгөөнгүй нь эхэнд'} · <span class="prc-tip">Баганын нэр дээр дарж эрэмбэлнэ, доорх нүдээр шүүнэ, мөр дээр дарж арга хэмжээ нэмнэ</span>`;
+  W.querySelector('tbody').innerHTML=show.map((x,ix)=>`<tr data-reg="${esc(x.reg)}"${PRC.open===x.reg?' class="sel"':''}><td class="s0">${o0+ix+1}</td><td class="s1">${esc(x.reg)}</td><td class="s2">${esc(x.name)}</td><td class="s3">${esc(x.sg)}</td><td class="s4">${esc(x.ins)}</td>${PRC.vw==='c'
      ?`<td><span class="prc-pill ${prcPh(x.cur)}">${x.cur+1}. ${esc(PRC_ST[x.cur])}</span></td><td><span class="prc-dots">${PRC_ST.map((s,i)=>`<i class="${x.by[i]?prcPh(i)+(i===x.cur?' cur':''):''}" title="${i+1}. ${esc(s)}${x.by[i]?' · '+x.by[i]:''}"></i>`).join('')}</span></td><td class="ag${x.cur<11&&x.age>30?' old':''}">${esc(x.last)}<small>${x.age!=null?x.age+' хоног':''}</small></td>`
      :PRC_ST.map((s,i)=>`<td class="st${x.by[i]?' '+prcPh(i)+(i===x.cur?' cur':''):''}" title="${i+1}. ${esc(s)}${x.by[i]?' · '+x.by[i]:''}">${prcD(x.by[i])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${C.length}" class="prc-e">Олдсонгүй. Шүүлтээ сулруулна уу.</td></tr>`;
+  {const pgs=np<=10?[...Array(np).keys()]:[...new Set([0,np-1,...[-3,-2,-1,0,1,2,3].map(d=>PRC.pg+d)])].filter(i=>i>=0&&i<np).sort((a,b)=>a-b);let last=-1,hp='';
+   for(const i of pgs){if(i>last+1)hp+='<span>…</span>';hp+=`<button type="button" data-pg="${i}"${i===PRC.pg?' class="on"':''}>${i+1}</button>`;last=i}
+   W.querySelector('.prc-pg').innerHTML=(rows.length>PS&&!PRC.all?`<button type="button" data-pg="${Math.max(0,PRC.pg-1)}"${PRC.pg?'':' disabled'}>‹ Өмнөх</button>${hp}<button type="button" data-pg="${Math.min(np-1,PRC.pg+1)}"${PRC.pg<np-1?'':' disabled'}>Дараах ›</button><em>${o0+1}–${Math.min(o0+PS,rows.length)} / ${rows.length}</em>`:'')+(rows.length>10&&!PRC.all?`<label class="prc-ps">Харуулах <select data-ps>${[10,25,50,100].map(n=>`<option${n===PS?' selected':''}>${n}</option>`).join('')}</select> мөр</label>`:'')}
   // Зүүн 4 багана, толгойн 2 мөр гүйлгэхэд тогтмол үлдэнэ
   const t=W.querySelector('table'),h=t.querySelectorAll('tr.h1 th'),h1=t.querySelector('tr.h1').offsetHeight;t.querySelectorAll('tr.h2 th').forEach(c=>c.style.top=h1+'px');
-  if(PRC.vw!=='c'){let x=0;for(let i=0;i<4;i++){t.querySelectorAll('.s'+(i+1)).forEach(c=>c.style.left=x+'px');x+=h[i].offsetWidth}}}
+  if(PRC.vw!=='c'){let x=0;for(let i=0;i<5;i++){t.querySelectorAll('.s'+i).forEach(c=>c.style.left=x+'px');x+=h[i].offsetWidth}}}
 function prcPanel(){if(!PRC.el)return;const P=PRC.el.querySelector('.prc-d'),x=PRC.open&&PRC.rows.find(r=>r.reg===PRC.open);
   PRC.el.querySelectorAll('tr.sel').forEach(t=>t.classList.toggle('sel',t.dataset.reg===PRC.open));
   if(!x){P.hidden=true;return}P.hidden=false;const inf=prcInfo(x),mine=prcMine()[x.reg]||[],today=new Date().toISOString().slice(0,10);
@@ -2089,11 +2093,11 @@ tg(false);if(a==='zl')editor();if(a==='lk')lkEditor();if(a==='mn')mnEditor()})})
 /* ---- Хөл хэсэг: байгууллагын нэрийг ЭНД засна ---- */
 const ORG_NAME='СХДТХ';
 /* Холбоо барих: хаягийг '' дотор бичнэ (жишээ 'https://facebook.com/...', 'tel:+97670000000', 'mailto:x@mta.gov.mn'). Хоосон бол зөвхөн нэр нь саарал харагдана */
-const CONTACTS=[['📞 Утас: 7018-1288','tel:+97670181288'],['Facebook',''],['YouTube','']];
+const CONTACTS=[['📞 7018-1288','tel:+97670181288'],['Facebook',''],['YouTube','']];
 (function(){const app=document.getElementById('app');if(!app)return;const f=document.createElement('footer');f.className='sfoot';
 const e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const l2=CONTACTS.map(([n,u])=>/^(https:|tel:|mailto:)/i.test(u)?`<a href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`:`<span class="off">${e(n)}</span>`).join(' · ');
-f.innerHTML=`<div>© ${new Date().getFullYear()} ${e(ORG_NAME)} · Дотоод хэрэгцээнд</div><div class="l2">${l2}</div>`;app.append(f)})();
+f.innerHTML=`<div class="l1">© ${new Date().getFullYear()} ${e(ORG_NAME)} · Дотоод хэрэгцээнд<span class="l2"> · ${l2}</span></div>`;/* 12-22 Bayanaa: нэг мөрөнд */app.append(f)})();
 /* Гарчиг: МЭДЭЭЛЭЛ ↔ СХДТХ ээлжилнэ */
 (function(){const h=document.querySelector('header .ttl h1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const T=['Мэдээлэл','СХДТХ'];let i=0;h.style.transition='opacity .5s,transform .5s';
 setInterval(()=>{if(document.hidden)return;h.style.opacity=0;h.style.transform='translateY(-6px)';setTimeout(()=>{i=(i+1)%T.length;h.textContent=T[i];h.style.transform='translateY(6px)';requestAnimationFrame(()=>{h.style.opacity=1;h.style.transform='none'})},500)},4000)})();
