@@ -511,7 +511,7 @@ body.v3w #v3th{border-radius:999px}}
 .v3below{margin-top:8px!important}
 }
 @media screen and (min-width:821px){
-#kpi .rg-tw{overflow:visible!important}
+#kpi .rg-tw{overflow:visible!important;max-height:none!important}/* 12-22: 68vh өндөр + overflow:visible → урт хүснэгт доорх тайлбар, footer-тэй давхцаж байсан */
 #kpi table.rg-tbl thead th{position:sticky!important;z-index:5}
 }
 /* Бүртгэл, хайлт › Процесс: KPI картууд хэрэггүй (Bayanaa 12-21) */
@@ -782,6 +782,13 @@ body.v3w #v3th{border-radius:999px}}
 #tbOv .tb-sub{padding-left:22px}#tbOv .tb-grp{background:#eef4fb;border-radius:4px;margin-top:6px}#tbOv .tb-grp input[data-x=name]{font-weight:700}#tbOv .tb-gw{font-size:11px;color:#64748b;width:62px;text-align:center}
 @media print{#phHost #kpi .v3fe{display:none!important}}
 #tbOv .st-f{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}#tbOv .st-f input{font:13px Arial;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px;width:170px}#tbOv .st-f #tbMsg{flex:1;font-size:12.5px}
+
+/* 12-22: бүх цэсийн ⚙ Хүснэгт засах / ↺ Шүүлтүүр арилгах товч */
+#kpi :is(.rg-bar,.sr-bar,.hb-bar,.tax-bar,.ht-bar)>:is(.v3fe,.v3rf){border:1px solid #b8c6dc;background:#fff;color:#1557a0;border-radius:6px;padding:3px 10px;cursor:pointer;font:600 12px Arial;margin-left:6px;align-self:center}
+#kpi :is(.rg-bar,.sr-bar,.hb-bar,.tax-bar,.ht-bar)>.v3rf{font-size:14px;padding:2px 8px}
+@media print{#kpi .v3fe,#kpi .v3rf{display:none!important}}
+/* 12-22: хуучин «⚙ Хүснэгтийн багана» нь шинэ ⚙ Хүснэгт засахтай давхардах тул v3-д нуусан */
+#kpi .rg-tool [data-ex="col"],#kpi .rg-cp{display:none!important}
 </style>
 </head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
@@ -1549,7 +1556,7 @@ function rg(){const H=$('rgHost');if(!D){H.innerHTML='';return}
   const fl=[`${Y} он, ${RG_DAY?`1.1–${M}.${RG_DAY.d}`:`1–${M} сар`}`,RG.sg==='all'?'Бүх сегмент':RG_SG.find(s=>s[0]===RG.sg)[1],TR?(RG.bd&&RG.bd!=='all'?RG.bd:'Бүх төсөв'):RG_TS.find(x=>x[0]===RG.ts)[1]];
   const kc=a=>`<div class="rg-kpi">${a.map(([n,v,s,c])=>`<div style="border-left-color:${c||'#1557a0'}"><span>${esc(n)}</span><b>${v}</b><i>${s}</i></div>`).join('')}</div>`;
   let K='',C='',T='',ct='',tip='',X2='';RG.bdh='';RG.note=`${TR?'':'<div class="dm-note">🧪 ЖИШЭЭ загвар — зохиомол тоо. Бодит мэдээ орохоор солигдоно.</div>'}`;
-  RG.zn=TR?tsZ(Y):'';
+  RG.zn='';/* 12-22 Bayanaa: Шифр-тэй тулгалт хэсгийг цэснээс хассан (tsZ үлдсэн, хэрэгтэй бол буцааж TR?tsZ(Y):'' болго) */
   if(TR&&D.seg.d&&(RG.tv==='t'||RG.tv==='i')){({K,C,T,X2,ct,tip}=tsCat(Y,M,kc,RG.tv))}
   else if(GP[sec]){({K,C,T,X2,ct,tip}=gp(sec,Y,M,kc));if(sec==='tseg'&&TR){K=tsKpi(Y,M,kc);RG.bdh=tsBD(Y,M)}}
   else if(sec==='brn'){const A={},B={};SG.forEach(s=>{A[s[0]]=rgYear(Y,s);B[s[0]]=rgYear(Y-1,s)});
@@ -2723,12 +2730,32 @@ const v3Tbl=(()=>{const RAW=ST_RAW.replace('prc_st.json',''),LS='v3tbl_',S={};
      await window.__gSave('tbl_'+key+'.json',JSON.stringify(o,null,1),document.getElementById('tbPw').value);set(key,o);dirty=false;m.style.color='#15803d';m.textContent='✓ Хадгалагдлаа (бусдад ~5 мин дотор)';setTimeout(()=>ov.remove(),1200)}catch(er){m.style.color='#b91c1c';m.textContent=er.message;b.disabled=false}}});
   draw()}
  /* ХБГ төсвөөр (Орлогын гүйцэтгэл) */T.hbgt={grp:1,bar:()=>document.querySelector('#kpi .ht-bar'),tables:[{id:'bt',n:'Төсвөөр',el:()=>document.querySelector('#kpi table.ht-bt')},{id:'tt',n:'Татварын төрлөөр',el:()=>document.querySelector('#kpi table.ht-tt')}]};load('hbgt');
- load('prc');return{apply,editor,load,cfg:(k,d)=>{T[k]=d;load(k)}}})();window.v3Tbl=v3Tbl;
+ load('prc');return{apply,editor,load,has:k=>!!T[k],cfg:(k,d)=>{T[k]=d;load(k)}}})();window.v3Tbl=v3Tbl;
+/* 12-22: засварлагч эсэх (__isEd) хуудас зурагдсаны ДАРАА тодорхойлогддог → ⚙ Хүснэгт засах товчийг дахин нэмнэ (ХБГ төсвөөр дээр харагдахгүй байсан) */document.addEventListener('v2ed',()=>{try{v3Tbl.apply('prc');v3Tbl.apply('hbgt');v3Auto()}catch{}});
+/* 12-22 Bayanaa: БҮХ цэсийн хүснэгтэд ⚙ Хүснэгт засах (засварлагч, tbl_<цэс>.json) + ↺ Шүүлтүүр арилгах (бүгдэд) — нийтлэг v3Tbl-г дахин ашиглана.
+   Шинэ цэс нэмэхэд автоматаар орно (тусгай тохиргоо хэрэггүй). Тоо, дүнг өөрчлөхгүй. Процесс/ХБГ төсвөөр өөрийн тохиргоотой. */
+const V3_SKIP=new Set(['tm','bai','prc','hbg','bhbg']),V3_HOST='#rgHost,#sarHost,#taxHost,#phHost,#bhHost,#hbgHost',V3_BAR='.rg-bar,.sr-bar,.hb-bar,.tax-bar,.ht-bar',
+ V3_TID=[['rb-tbl','rb'],['ts-bt','bt'],['sr-tbl','sr'],['hb-tbl','hb'],['bh-tbl','bh'],['ht-bt','bt'],['ht-tt','tt']],V3_DEF={};
+function v3Host(){return[...document.querySelectorAll('#kpi :is('+V3_HOST+')')].find(h=>!h.closest('[hidden]')&&h.querySelector('table'))}
+function v3Bar(){const H=v3Host();return H&&H.querySelector(V3_BAR)}
+function v3Tabs(){const H=v3Host();if(!H)return[];const n={};return[...H.querySelectorAll('table.rg-tbl,table.tax-tbl,table.ts-bt')].filter(t=>!t.closest('.rg-cp,.rg-zn')&&t.tHead).map(t=>{
+  const sp=V3_TID.find(([c])=>t.classList.contains(c));let id=sp?sp[1]:t.classList[0];n[id]=(n[id]||0)+1;if(!sp||n[id]>1)id+=n[id]-1||'';
+  const hx=t.closest('details')?.querySelector(':scope>summary')||t.closest('.rg-ch,.tax-card,.sr-card')?.querySelector('h5,h3,.tax-title');
+  return{id,n:((hx&&([...hx.childNodes].filter(x=>x.nodeType===3).map(x=>x.nodeValue).join(' ').trim()||hx.textContent))||'Хүснэгт').replace(/\s+/g,' ').trim().slice(0,40),el:()=>t}})}
+/* ↺ Шүүлтүүр арилгах: удирдлага бүрийн анх харагдсан утга руу буцаана (сонголт бүр дахин зурдаг тул нэг нэгээр) */
+const v3Ck=(x,i)=>Object.keys(x.dataset).map(k=>k+'='+x.dataset[k]).join('&')||(x.name||x.type)+'#'+i;
+const v3Cv=x=>x.type==='checkbox'||x.type==='radio'?x.checked:x.value;
+function v3Rst(B){if(!B)return;const cs=[...B.querySelectorAll('select,input')];cs.forEach((x,i)=>{const k=v3Ck(x,i);if(!(k in V3_DEF))V3_DEF[k]=v3Cv(x)});
+ if(B.querySelector(':scope>.v3rf')||!cs.length)return;const r=document.createElement('button');r.type='button';r.className='v3rf';r.textContent='↺';r.title='Шүүлтүүрийг анхны байдалд оруулах';
+ r.addEventListener('click',()=>{let n=0;const go=()=>{const b=v3Bar()||B,x=[...b.querySelectorAll('select,input')].find((x,i)=>{const k=v3Ck(x,i);return k in V3_DEF&&v3Cv(x)!==V3_DEF[k]});
+  if(!x||++n>30)return;const d=V3_DEF[v3Ck(x,[...b.querySelectorAll('select,input')].indexOf(x))];if(typeof d==='boolean')x.checked=d;else x.value=d;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(go,60)};go()});B.append(r)}
+function v3Auto(){const mb=document.querySelector('#menu .mi.on[data-s]'),sec=mb&&mb.dataset.s;if(!sec)return;/* S нь v2-ийн блок дотор тул идэвхтэй цэсийг цэсний товчоос авна */if(sec==='hbgt'){v3Rst(document.querySelector('#kpi .ht-bar'));return}if(V3_SKIP.has(sec)||!v3Host())return;
+ if(!v3Tbl.has(sec))v3Tbl.cfg(sec,{grp:1,bar:v3Bar,get tables(){return v3Tabs()}});v3Tbl.apply(sec);v3Rst(v3Bar())}
 /* 12-22 Bayanaa: зүүн самбарыг зүүн тийш хураах/дэлгэх («/») — хүснэгт бүтэн өргөнтэй */
 function sideBtn(){const L=document.querySelector('#phHost .v3lay'),M=L&&L.querySelector('.v3main');if(!M)return;const c=localStorage.getItem('v3side')==='0';L.classList.toggle('v3lay-c',c);let b=M.querySelector(':scope>.v3sx');if(!b){b=document.createElement('button');b.type='button';b.className='v3sx';b.addEventListener('click',()=>{localStorage.setItem('v3side',L.classList.contains('v3lay-c')?'1':'0');sideBtn();setTimeout(()=>{window.prcStick&&prcStick()},30)});M.prepend(b)}
  /* 12-22 Bayanaa: шүүлтүүрийг арилгаж анхны байдалд оруулах */if(!M.querySelector(':scope>.v3rs')){const r=document.createElement('button');r.type='button';r.className='v3sx v3rs';r.textContent='↺ Шүүлтүүр арилгах';r.title='Бүх шүүлтүүр, эрэмбэ, сонголтыг анхны байдалд оруулах';r.addEventListener('click',()=>{document.querySelectorAll('#phHost .v3pf select').forEach(x=>{if(x.selectedIndex!==0){x.selectedIndex=0;x.dispatchEvent(new Event('change',{bubbles:true}))}});document.querySelectorAll('#phHost .prc-w tr.h2 input').forEach(x=>{x.value=''});Object.assign(PRC,{q:'',sg:'all',ins:'all',st:'all',fa:'all',fr:'',fn:'',cf:{},sk:null,sd:1,ct:'all',kk:'all',pg:0});typeof prcSync==='function'&&prcSync();prcDraw();setTimeout(()=>{window.prcStick&&prcStick()},30)});b.after(r)}
  const t=c?'» Самбар':'« Самбар';if(b.textContent!==t){b.textContent=t;b.title=c?'Зүүн самбарыг дэлгэх':'Зүүн самбарыг хураах (хүснэгт бүтэн өргөнтэй)'}}
-let q=0;function notes(){q=0;const k=$('kpi');if(!k)return;prcBar();prcSplit();prcPrintBtn();sideBtn();v3Tbl.apply('prc');v3Tbl.apply('hbgt');requestAnimationFrame(prcStick);
+let q=0;function notes(){q=0;const k=$('kpi');if(!k)return;prcBar();prcSplit();prcPrintBtn();sideBtn();v3Tbl.apply('prc');v3Tbl.apply('hbgt');try{v3Auto()}catch(e){console.warn('v3Auto',e)}requestAnimationFrame(prcStick);
  k.querySelectorAll('#kpi>div').forEach(h=>{const last=h.lastElementChild;
   h.querySelectorAll('.rg-demo,.bh-note').forEach(n=>after(n,h.lastElementChild));
   h.querySelectorAll('.rg-card').forEach(c=>after(c.querySelector('.rg-top>.dm-note'),c.lastElementChild));

@@ -1195,7 +1195,7 @@ function rg(){const H=$('rgHost');if(!D){H.innerHTML='';return}
   const fl=[`${Y} он, ${RG_DAY?`1.1–${M}.${RG_DAY.d}`:`1–${M} сар`}`,RG.sg==='all'?'Бүх сегмент':RG_SG.find(s=>s[0]===RG.sg)[1],TR?(RG.bd&&RG.bd!=='all'?RG.bd:'Бүх төсөв'):RG_TS.find(x=>x[0]===RG.ts)[1]];
   const kc=a=>`<div class="rg-kpi">${a.map(([n,v,s,c])=>`<div style="border-left-color:${c||'#1557a0'}"><span>${esc(n)}</span><b>${v}</b><i>${s}</i></div>`).join('')}</div>`;
   let K='',C='',T='',ct='',tip='',X2='';RG.bdh='';RG.note=`${TR?'':'<div class="dm-note">🧪 ЖИШЭЭ загвар — зохиомол тоо. Бодит мэдээ орохоор солигдоно.</div>'}`;
-  RG.zn=TR?tsZ(Y):'';
+  RG.zn='';/* 12-22 Bayanaa: Шифр-тэй тулгалт хэсгийг цэснээс хассан (tsZ үлдсэн, хэрэгтэй бол буцааж TR?tsZ(Y):'' болго) */
   if(TR&&D.seg.d&&(RG.tv==='t'||RG.tv==='i')){({K,C,T,X2,ct,tip}=tsCat(Y,M,kc,RG.tv))}
   else if(GP[sec]){({K,C,T,X2,ct,tip}=gp(sec,Y,M,kc));if(sec==='tseg'&&TR){K=tsKpi(Y,M,kc);RG.bdh=tsBD(Y,M)}}
   else if(sec==='brn'){const A={},B={};SG.forEach(s=>{A[s[0]]=rgYear(Y,s);B[s[0]]=rgYear(Y-1,s)});
