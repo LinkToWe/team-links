@@ -1490,7 +1490,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 /* 🖨 Хэвлэх (Орлогын мэдээ шиг): A4 хэвтээ, нээлттэй хэсгүүд л хэвлэгдэнэ (эвхсэн хэсэг хэвлэгдэхгүй), 1 хуудсанд багтаана, файлын нэр = цэс + огноо */
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#htPrint')))return;const o=document.title,X=D&&D.hbg_t;
   document.title=`ХБГ татварын төрлөөр ${(X&&X.period||'').slice(0,10)}`;document.body.classList.add('pr-ht');
-  const h=document.querySelector('#phHost .ht'),est=h?h.scrollHeight:700;if(h)h.style.zoom=Math.min(1,720/est).toFixed(3);
+  const h=document.querySelector('#phHost .ht'),est=h?h.scrollHeight:700;if(h)h.style.zoom=Math.min(1,720/est,1080/Math.max(1,h.scrollWidth)).toFixed(3);/* 12-22: өндөр + өргөнөөр A4 хэвтээ 1 хуудсанд */
   setTimeout(()=>{window.print();document.body.classList.remove('pr-ht');if(h)h.style.zoom='';document.title=o},50)});
 function phg(){const H=$('phHost');if(!D){H.innerHTML='';return}
   const top=`<div class="hb-top"><h3>${esc(window.__secTitle||'')}</h3></div>`;

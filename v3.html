@@ -813,6 +813,34 @@ body.v3w #v3th{border-radius:999px}}
 #kpi .rg-tool [data-ex="col"],#kpi .rg-cp{display:none!important}
 #kpi .v3fe2{margin-left:10px;border:1px solid #b8c6dc;background:#fff;color:#1557a0;border-radius:6px;padding:1px 8px;cursor:pointer;font:600 11.5px Arial;vertical-align:middle}
 @media print{#kpi .v3fe2{display:none!important}}
+/* 12-22 Bayanaa: ХБГ төсвөөр + Төлөлт сегментээр — нягт хүснэгт, том толгой, өргөн нэрийн багана; KPI жижиг, голлуулсан */
+#kpi #phHost .ht-tbl{font-size:13px}
+#kpi #phHost .ht-tbl th{font-size:14.5px!important;padding:5px 6px!important;font-weight:700}
+#kpi #phHost .ht-tbl td{padding:2px 6px!important}
+#kpi #phHost .ht-tt td,#kpi #phHost .ht-tt th{padding:2px 6px!important}
+#kpi #phHost .ht-al{width:auto!important;margin:0 auto}
+#kpi #phHost .ht-al col.c0{width:auto}
+#kpi #phHost .ht-tbl td.l{min-width:340px;max-width:460px}
+#kpi #phHost .ht-bt td.l{min-width:200px}
+#kpi #phHost .ht-tbl td.in input{height:20px;padding:1px 4px}
+#kpi #phHost .ht-tt tr.bh td{padding:3px 8px!important}
+#kpi #phHost .hk{max-width:980px;margin:6px auto 0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#kpi #phHost .hk-c{padding:6px 12px}
+#kpi #phHost .hk-c h4{font-size:14px;margin:0 0 3px}
+#kpi #phHost .hk-r{grid-template-columns:76px 66px 1fr;margin:2px 0}
+#kpi #phHost .hk-r>b{font-size:17px!important}
+#kpi #phHost .hk-b{height:8px}
+#kpi #phHost .hk-n{margin-top:4px;padding-top:4px;font-size:12px}
+#kpi #phHost .ht-adj{max-width:980px;margin:4px auto 0}
+#kpi #rgHost .ts-kpi{max-width:1100px;margin:0 auto 8px!important;gap:8px}
+#kpi #rgHost .ts-kpi>div{padding:5px 10px 5px 6px!important}
+#kpi #rgHost .ts-kpi>div>span{font-size:15px!important;padding:6px 8px;min-width:70px;max-width:104px}
+#kpi #rgHost .ts-kpi>div>b{font-size:17px!important}
+#kpi #rgHost .ts-kpi>div>i{font-size:12px}
+@media screen{#kpi #rgHost:has(.ts-kpi) .rg-tbl th{font-size:14.5px!important;padding:5px 6px!important}
+#kpi #rgHost:has(.ts-kpi) .rg-tbl td,#kpi #rgHost:has(.ts-kpi) .ts-bt td{padding:2px 6px!important}
+#kpi #rgHost:has(.ts-kpi) .rg-tbl td:first-child{min-width:180px;white-space:normal}}
+#kpi #phHost .ht-tbl.ht-al tr.tt td{font-size:13px!important}
 </style>
 </head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
@@ -1853,7 +1881,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 /* 🖨 Хэвлэх (Орлогын мэдээ шиг): A4 хэвтээ, нээлттэй хэсгүүд л хэвлэгдэнэ (эвхсэн хэсэг хэвлэгдэхгүй), 1 хуудсанд багтаана, файлын нэр = цэс + огноо */
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#htPrint')))return;const o=document.title,X=D&&D.hbg_t;
   document.title=`ХБГ татварын төрлөөр ${(X&&X.period||'').slice(0,10)}`;document.body.classList.add('pr-ht');
-  const h=document.querySelector('#phHost .ht'),est=h?h.scrollHeight:700;if(h)h.style.zoom=Math.min(1,720/est).toFixed(3);
+  const h=document.querySelector('#phHost .ht'),est=h?h.scrollHeight:700;if(h)h.style.zoom=Math.min(1,720/est,1080/Math.max(1,h.scrollWidth)).toFixed(3);/* 12-22: өндөр + өргөнөөр A4 хэвтээ 1 хуудсанд */
   setTimeout(()=>{window.print();document.body.classList.remove('pr-ht');if(h)h.style.zoom='';document.title=o},50)});
 function phg(){const H=$('phHost');if(!D){H.innerHTML='';return}
   const top=`<div class="hb-top"><h3>${esc(window.__secTitle||'')}</h3></div>`;
@@ -2732,6 +2760,7 @@ const v3Tbl=(()=>{const RAW=ST_RAW.replace('prc_st.json',''),LS='v3tbl_',S={};
    h.units.forEach(u=>{tx(u.th,nm[u.k]);inf(u.th,dd[u.k]);if(u.grp){const v=u.leaves.filter(l=>!eff(l)).length;if(u.th.colSpan!==Math.max(1,v))u.th.colSpan=Math.max(1,v);u.th.classList.toggle('v3hid',!v)}});
    h.leaves.forEach(l=>{l.th.classList.toggle('v3hid',eff(l));sw(l.th,W[l.k]);if(l.g){tx(l.th,nm[l.k]);inf(l.th,dd[l.k])}});
    const nv=h.leaves.length-hk.size;
+   /* 12-22: table-layout:fixed + colgroup % өргөн тохируулсан px-ийг үл тоодог байсан → өргөн тохируулсан үед auto болгоно */{const hw=Object.values(W).some(v=>+v>0);if(hw!==!!t.__hw){t.__hw=hw;for(const [p,v] of [['table-layout','auto'],['width','auto']])hw?t.style.setProperty(p,v,'important'):t.style.removeProperty(p);t.querySelectorAll('col').forEach(c=>hw?c.style.setProperty('width','auto','important'):c.style.removeProperty('width'))}}
    [...t.tBodies].flatMap(b=>[...b.rows]).concat(t.tFoot?[...t.tFoot.rows]:[]).forEach(tr=>{const cs=[...tr.children];if(tr.__rn==null)tr.__rn=(cs[0]?cs[0].textContent:'').trim();tr.classList.toggle('v3hid',hr.has(tr.__rn));
     if(cs.length!==h.leaves.length){if(cs.length===1&&cs[0].colSpan>1){if(cs[0].__cs==null)cs[0].__cs=cs[0].colSpan;const v=cs[0].__cs===h.leaves.length?nv:cs[0].__cs;if(cs[0].colSpan!==v)cs[0].colSpan=v}return}
     if(!tr.__k){cs.forEach((x,i)=>x.dataset.k=h.leaves[i].k);tr.__k=1}cs.forEach(x=>{x.classList.toggle('v3hid',hk.has(x.dataset.k));sw(x,W[x.dataset.k])});ord(tr,cs,x=>x.dataset.k,ks)});
