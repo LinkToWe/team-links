@@ -251,7 +251,16 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 @media screen{#rgHost .rg-card,#sarHost .sr-card,#taxHost .tax-card,#taxHost .tax-charts>.tax-chart{background:#fff!important;border:1px solid #dbe3ef!important;border-radius:12px!important;box-shadow:0 1px 3px rgba(15,23,42,.06)!important}
 #rgHost .rg-kpi>div,#taxHost .tax-kpi{border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}}
 #phHost .hb-top{position:relative}#htPrint{position:absolute;right:16px;top:8px;font:inherit;font-weight:600;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
-#phHost .ht-tbl.ht-tt td.l{white-space:nowrap;max-width:none}#phHost .ht-tt{font-size:13px}#phHost .ht-tt td,#phHost .ht-tt th{padding:3px 6px}#phHost .ht-bt{font-size:12.5px}#phHost .ht-bt td,#phHost .ht-bt th{padding:3px 5px}#phHost .ht-bt td.l{font-weight:700}#phHost .ht-bt th{white-space:nowrap;font-size:12.5px}#phHost .ht-bt td.in input{width:70px;font-size:12.5px}#phHost .ht-adj{font-size:12px;color:#64748b;margin:6px 0 0;text-align:right}#phHost .hk-i{cursor:help;border-bottom:1px dotted #94a3b8}
+#phHost .ht-tbl.ht-tt td.l{white-space:nowrap;max-width:none}#phHost .ht-tt{font-size:13px}#rgHost .ts-kpi>div{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;padding:8px 12px 8px 8px!important}
+#rgHost .ts-kpi>div>span{grid-row:1/3;color:#fff!important;font:800 19px Arial!important;padding:10px 12px;border-radius:8px;text-align:center;min-width:88px;max-width:118px;line-height:1.15;white-space:normal;letter-spacing:.3px}
+#rgHost .ts-kpi>div>b,#rgHost .ts-kpi>div>i{grid-column:2;min-width:0}#rgHost .ts-kpi>div>b{white-space:normal!important;overflow:visible;font-size:21px;line-height:1.2}
+@media print{#rgHost .ts-kpi>div>span{font-size:11px!important;padding:4px 6px;min-width:48px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#phHost .ht-tt tbody tr:not(.bh):not(.bt):not(.adj):nth-child(even) td{background:#f8fafc}
+#phHost .ht-tt tbody tr:not(.bh):not(.bt):not(.adj):hover td{background:#eaf1fb}
+#phHost .ht-tt tbody tr:not(.bh):not(.bt) td.l{padding-left:20px!important}
+#phHost .ht-tt tr.bh td{background:#dbe6f6!important;font-size:14px;border-top:2px solid #123f8c;padding:5px 8px}
+#phHost .ht-tt tr.adj td{font-size:12px;background:#fbfbfd}
+#phHost .ht-tt tr.bt td{border-bottom:2px solid #94a3b8}#phHost .ht-tt td,#phHost .ht-tt th{padding:3px 6px}#phHost .ht-bt{font-size:12.5px}#phHost .ht-bt td,#phHost .ht-bt th{padding:3px 5px}#phHost .ht-bt td.l{font-weight:700}#phHost .ht-bt th{white-space:nowrap;font-size:12.5px}#phHost .ht-bt td.in input{width:70px;font-size:12.5px}#phHost .ht-adj{font-size:12px;color:#64748b;margin:6px 0 0;text-align:right}#phHost .hk-i{cursor:help;border-bottom:1px dotted #94a3b8}
 #phHost .hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-top:8px}
 #phHost .hk-c{border:1px solid #dbe3ef;border-left:5px solid #1557a0;background:#f8fafc;border-radius:12px;padding:10px 14px}
 #phHost .hk-c h4{margin:0 0 6px;font:700 15px Arial;color:#0b2f5e;text-align:center}
@@ -802,6 +811,8 @@ body.v3w #v3th{border-radius:999px}}
 @media print{#kpi .v3fe,#kpi .v3rf{display:none!important}}
 /* 12-22: хуучин «⚙ Хүснэгтийн багана» нь шинэ ⚙ Хүснэгт засахтай давхардах тул v3-д нуусан */
 #kpi .rg-tool [data-ex="col"],#kpi .rg-cp{display:none!important}
+#kpi .v3fe2{margin-left:10px;border:1px solid #b8c6dc;background:#fff;color:#1557a0;border-radius:6px;padding:1px 8px;cursor:pointer;font:600 11.5px Arial;vertical-align:middle}
+@media print{#kpi .v3fe2{display:none!important}}
 </style>
 </head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
@@ -1463,7 +1474,9 @@ function tsKpi(Y,M,kc){const Mo=tsM()||{},TP=D.seg.tp||{},bd=RG.bd&&RG.bd!=='all
   const sh=(v,t)=>t?(v/t*100).toFixed(1)+'%':'—',bt=b=>b?Object.values(B[b]||{}).reduce((a,v)=>a+v,0):tot;
   const BL=[...bs].sort(),row=(n,b,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${esc(n)}</td>${S3.map(s=>`<td class="ttc">${cn(s[0],b)}</td><td>${rgN(b?(B[b]||{})[s[0]]||0:A[s[0]]||0)}</td><td class="ttp">${sh(b?(B[b]||{})[s[0]]||0:A[s[0]]||0,A[s[0]]||0)}</td>`).join('')}<td class="ttc">${cn('*',b)}</td><td>${rgN(bt(b))}</td><td class="ttp">${sh(bt(b),tot)}</td></tr>`;
   const T=BL.length>1||bd?`<table class="ts-bt"><thead><tr><th rowspan="2">Төсөв</th>${S3.map(s=>`<th colspan="3">${s[1]}</th>`).join('')}<th colspan="3">Нийт</th></tr><tr>${[...S3,0].map(()=>'<th class="ttc">ТТ тоо</th><th>Дүн</th><th>%</th>').join('')}</tr></thead><tbody>${BL.map(b=>row(b,b)).join('')}${bd?'':row('Нийт',null,'tot')}</tbody></table><div style="font-size:12px;color:#334155;margin-top:3px"><span class="ttc">ТТ тоо</span> (давхардалгүй татвар төлөгч, оны эхнээс) · дүн (${RGM?RGM.name:'мянган ₮'})${tp?'':' — тоо дараагийн шинэчлэлтээр гарна'}. Нийтэд тодорхойгүй сегмент, хуваарилалт орсон.</div>`:'';
-  return K+T}
+  /* 12-22 Bayanaa: сегментийн нэрийг (ЖТТХТ…) картын урд талд томоор, өнгөт блок дотор */
+  const K2=K.replace('class="rg-kpi"','class="rg-kpi ts-kpi"').replace(/<div style="border-left-color:([^"]+)"><span>/g,'<div style="border-left-color:$1"><span style="background:$1">');
+  return K2+T}
 /* Төлөлт сегментээр сарын хүснэгт (12-18 Bayanaa): өмнөх оны мөн үе хасав; сегмент бүрт ТТ тоо (тухайн сарын давхардалгүй) дүнгийн өмнө; Нийт мөрөнд оны эхнээс давхардалгүй */
 function tsMT(Y,M,A,v,cumB,SG,L){const TM=D.seg.tm,TP=D.seg.tp||{},bd=RG.bd&&RG.bd!=='all'?RG.bd:null,pre=tsTpP(),off=pre==null,k=i=>`${Y}-${String(i+1).padStart(2,'0')}`,
   n=(o,s)=>{if(off||!o)return null;const x=o[`${pre}${s}|${bd||'*'}`];return x==null?null:+x},f=x=>`<span class="ttc">${x==null?'—':x.toLocaleString('en-US')}</span>`,all=RG.sg==='all',S=all?SG:[RG_SG.find(s=>s[0]===RG.sg)],tm=i=>RG_DAY&&i===M-1?tsTd(k(i),1):TM&&TM[k(i)],cols=[['Сар',r=>`${r.i+1} сар`,r=>r.i]];
@@ -2766,8 +2779,12 @@ function v3Rst(B){if(!B)return;const cs=[...B.querySelectorAll('select,input')];
  if(B.querySelector(':scope>.v3rf')||!cs.length)return;const r=document.createElement('button');r.type='button';r.className='v3rf';r.textContent='↺';r.title='Шүүлтүүрийг анхны байдалд оруулах';
  r.addEventListener('click',()=>{let n=0;const go=()=>{const b=v3Bar()||B,x=[...b.querySelectorAll('select,input')].find((x,i)=>{const k=v3Ck(x,i);return k in V3_DEF&&v3Cv(x)!==V3_DEF[k]});
   if(!x||++n>30)return;const d=V3_DEF[v3Ck(x,[...b.querySelectorAll('select,input')].indexOf(x))];if(typeof d==='boolean')x.checked=d;else x.value=d;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(go,60)};go()});B.append(r)}
-function v3Auto(){const mb=document.querySelector('#menu .mi.on[data-s]'),sec=mb&&mb.dataset.s;if(!sec)return;/* S нь v2-ийн блок дотор тул идэвхтэй цэсийг цэсний товчоос авна */if(sec==='hbgt'){v3Rst(document.querySelector('#kpi .ht-bar'));return}if(V3_SKIP.has(sec)||!v3Host())return;
- if(!v3Tbl.has(sec))v3Tbl.cfg(sec,{grp:1,bar:v3Bar,get tables(){return v3Tabs()}});v3Tbl.apply(sec);v3Rst(v3Bar())}
+/* 12-22 Bayanaa: хүснэгт бүрийн гарчиг (summary/h5) дээр жижиг ⚙ — засах тохиргоо хүснэгтийнхээ хажууд харагдана */
+function v3CardBtn(key){if(!window.__isEd)return;const ts=key==='hbgt'?[...document.querySelectorAll('#kpi table.ht-bt,#kpi table.ht-tt')]:v3Tabs().map(x=>x.el());
+ ts.forEach(t=>{const h=t.closest('details')?.querySelector(':scope>summary')||t.closest('.rg-ch,.tax-card,.sr-card')?.querySelector('h5');if(!h||h.querySelector('.v3fe2'))return;const x=document.createElement('button');x.type='button';x.className='v3fe2';x.textContent='⚙ Хүснэгт засах';x.title='Энэ хүснэгтийн багана, нэр, өргөн, тайлбар засах';
+  x.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();v3Tbl.editor(key)});h.append(x)})}
+function v3Auto(){const mb=document.querySelector('#menu .mi.on[data-s]'),sec=mb&&mb.dataset.s;if(!sec)return;/* S нь v2-ийн блок дотор тул идэвхтэй цэсийг цэсний товчоос авна */if(sec==='hbgt'){v3Rst(document.querySelector('#kpi .ht-bar'));v3CardBtn('hbgt');return}if(V3_SKIP.has(sec)||!v3Host())return;
+ if(!v3Tbl.has(sec))v3Tbl.cfg(sec,{grp:1,bar:v3Bar,get tables(){return v3Tabs()}});v3Tbl.apply(sec);v3Rst(v3Bar());v3CardBtn(sec)}
 /* 12-22 Bayanaa: зүүн самбарыг зүүн тийш хураах/дэлгэх («/») — хүснэгт бүтэн өргөнтэй */
 function sideBtn(){const L=document.querySelector('#phHost .v3lay'),M=L&&L.querySelector('.v3main');if(!M)return;const c=localStorage.getItem('v3side')==='0';L.classList.toggle('v3lay-c',c);let b=M.querySelector(':scope>.v3sx');if(!b){b=document.createElement('button');b.type='button';b.className='v3sx';b.addEventListener('click',()=>{localStorage.setItem('v3side',L.classList.contains('v3lay-c')?'1':'0');sideBtn();setTimeout(()=>{window.prcStick&&prcStick()},30)});M.prepend(b)}
  /* 12-22 Bayanaa: шүүлтүүрийг арилгаж анхны байдалд оруулах */if(!M.querySelector(':scope>.v3rs')){const r=document.createElement('button');r.type='button';r.className='v3sx v3rs';r.textContent='↺ Шүүлтүүр арилгах';r.title='Бүх шүүлтүүр, эрэмбэ, сонголтыг анхны байдалд оруулах';r.addEventListener('click',()=>{document.querySelectorAll('#phHost .v3pf select').forEach(x=>{if(x.selectedIndex!==0){x.selectedIndex=0;x.dispatchEvent(new Event('change',{bubbles:true}))}});document.querySelectorAll('#phHost .prc-w tr.h2 input').forEach(x=>{x.value=''});Object.assign(PRC,{q:'',sg:'all',ins:'all',st:'all',fa:'all',fr:'',fn:'',cf:{},sk:null,sd:1,ct:'all',kk:'all',pg:0});typeof prcSync==='function'&&prcSync();prcDraw();setTimeout(()=>{window.prcStick&&prcStick()},30)});b.after(r)}

@@ -251,7 +251,16 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 @media screen{#rgHost .rg-card,#sarHost .sr-card,#taxHost .tax-card,#taxHost .tax-charts>.tax-chart{background:#fff!important;border:1px solid #dbe3ef!important;border-radius:12px!important;box-shadow:0 1px 3px rgba(15,23,42,.06)!important}
 #rgHost .rg-kpi>div,#taxHost .tax-kpi{border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}}
 #phHost .hb-top{position:relative}#htPrint{position:absolute;right:16px;top:8px;font:inherit;font-weight:600;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
-#phHost .ht-tbl.ht-tt td.l{white-space:nowrap;max-width:none}#phHost .ht-tt{font-size:13px}#phHost .ht-tt td,#phHost .ht-tt th{padding:3px 6px}#phHost .ht-bt{font-size:12.5px}#phHost .ht-bt td,#phHost .ht-bt th{padding:3px 5px}#phHost .ht-bt td.l{font-weight:700}#phHost .ht-bt th{white-space:nowrap;font-size:12.5px}#phHost .ht-bt td.in input{width:70px;font-size:12.5px}#phHost .ht-adj{font-size:12px;color:#64748b;margin:6px 0 0;text-align:right}#phHost .hk-i{cursor:help;border-bottom:1px dotted #94a3b8}
+#phHost .ht-tbl.ht-tt td.l{white-space:nowrap;max-width:none}#phHost .ht-tt{font-size:13px}#rgHost .ts-kpi>div{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;padding:8px 12px 8px 8px!important}
+#rgHost .ts-kpi>div>span{grid-row:1/3;color:#fff!important;font:800 19px Arial!important;padding:10px 12px;border-radius:8px;text-align:center;min-width:88px;max-width:118px;line-height:1.15;white-space:normal;letter-spacing:.3px}
+#rgHost .ts-kpi>div>b,#rgHost .ts-kpi>div>i{grid-column:2;min-width:0}#rgHost .ts-kpi>div>b{white-space:normal!important;overflow:visible;font-size:21px;line-height:1.2}
+@media print{#rgHost .ts-kpi>div>span{font-size:11px!important;padding:4px 6px;min-width:48px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#phHost .ht-tt tbody tr:not(.bh):not(.bt):not(.adj):nth-child(even) td{background:#f8fafc}
+#phHost .ht-tt tbody tr:not(.bh):not(.bt):not(.adj):hover td{background:#eaf1fb}
+#phHost .ht-tt tbody tr:not(.bh):not(.bt) td.l{padding-left:20px!important}
+#phHost .ht-tt tr.bh td{background:#dbe6f6!important;font-size:14px;border-top:2px solid #123f8c;padding:5px 8px}
+#phHost .ht-tt tr.adj td{font-size:12px;background:#fbfbfd}
+#phHost .ht-tt tr.bt td{border-bottom:2px solid #94a3b8}#phHost .ht-tt td,#phHost .ht-tt th{padding:3px 6px}#phHost .ht-bt{font-size:12.5px}#phHost .ht-bt td,#phHost .ht-bt th{padding:3px 5px}#phHost .ht-bt td.l{font-weight:700}#phHost .ht-bt th{white-space:nowrap;font-size:12.5px}#phHost .ht-bt td.in input{width:70px;font-size:12.5px}#phHost .ht-adj{font-size:12px;color:#64748b;margin:6px 0 0;text-align:right}#phHost .hk-i{cursor:help;border-bottom:1px dotted #94a3b8}
 #phHost .hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-top:8px}
 #phHost .hk-c{border:1px solid #dbe3ef;border-left:5px solid #1557a0;background:#f8fafc;border-radius:12px;padding:10px 14px}
 #phHost .hk-c h4{margin:0 0 6px;font:700 15px Arial;color:#0b2f5e;text-align:center}
@@ -1102,7 +1111,9 @@ function tsKpi(Y,M,kc){const Mo=tsM()||{},TP=D.seg.tp||{},bd=RG.bd&&RG.bd!=='all
   const sh=(v,t)=>t?(v/t*100).toFixed(1)+'%':'—',bt=b=>b?Object.values(B[b]||{}).reduce((a,v)=>a+v,0):tot;
   const BL=[...bs].sort(),row=(n,b,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${esc(n)}</td>${S3.map(s=>`<td class="ttc">${cn(s[0],b)}</td><td>${rgN(b?(B[b]||{})[s[0]]||0:A[s[0]]||0)}</td><td class="ttp">${sh(b?(B[b]||{})[s[0]]||0:A[s[0]]||0,A[s[0]]||0)}</td>`).join('')}<td class="ttc">${cn('*',b)}</td><td>${rgN(bt(b))}</td><td class="ttp">${sh(bt(b),tot)}</td></tr>`;
   const T=BL.length>1||bd?`<table class="ts-bt"><thead><tr><th rowspan="2">Төсөв</th>${S3.map(s=>`<th colspan="3">${s[1]}</th>`).join('')}<th colspan="3">Нийт</th></tr><tr>${[...S3,0].map(()=>'<th class="ttc">ТТ тоо</th><th>Дүн</th><th>%</th>').join('')}</tr></thead><tbody>${BL.map(b=>row(b,b)).join('')}${bd?'':row('Нийт',null,'tot')}</tbody></table><div style="font-size:12px;color:#334155;margin-top:3px"><span class="ttc">ТТ тоо</span> (давхардалгүй татвар төлөгч, оны эхнээс) · дүн (${RGM?RGM.name:'мянган ₮'})${tp?'':' — тоо дараагийн шинэчлэлтээр гарна'}. Нийтэд тодорхойгүй сегмент, хуваарилалт орсон.</div>`:'';
-  return K+T}
+  /* 12-22 Bayanaa: сегментийн нэрийг (ЖТТХТ…) картын урд талд томоор, өнгөт блок дотор */
+  const K2=K.replace('class="rg-kpi"','class="rg-kpi ts-kpi"').replace(/<div style="border-left-color:([^"]+)"><span>/g,'<div style="border-left-color:$1"><span style="background:$1">');
+  return K2+T}
 /* Төлөлт сегментээр сарын хүснэгт (12-18 Bayanaa): өмнөх оны мөн үе хасав; сегмент бүрт ТТ тоо (тухайн сарын давхардалгүй) дүнгийн өмнө; Нийт мөрөнд оны эхнээс давхардалгүй */
 function tsMT(Y,M,A,v,cumB,SG,L){const TM=D.seg.tm,TP=D.seg.tp||{},bd=RG.bd&&RG.bd!=='all'?RG.bd:null,pre=tsTpP(),off=pre==null,k=i=>`${Y}-${String(i+1).padStart(2,'0')}`,
   n=(o,s)=>{if(off||!o)return null;const x=o[`${pre}${s}|${bd||'*'}`];return x==null?null:+x},f=x=>`<span class="ttc">${x==null?'—':x.toLocaleString('en-US')}</span>`,all=RG.sg==='all',S=all?SG:[RG_SG.find(s=>s[0]===RG.sg)],tm=i=>RG_DAY&&i===M-1?tsTd(k(i),1):TM&&TM[k(i)],cols=[['Сар',r=>`${r.i+1} сар`,r=>r.i]];
