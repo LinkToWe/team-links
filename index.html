@@ -249,6 +249,15 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 /* ==== Нэгдсэн загвар (12-18): бүх дэд цэсний карт, хүснэгт, тоо нэг хэв маягтай ==== */
 @media screen{#rgHost .rg-card,#sarHost .sr-card,#taxHost .tax-card,#taxHost .tax-charts>.tax-chart{background:#fff!important;border:1px solid #dbe3ef!important;border-radius:12px!important;box-shadow:0 1px 3px rgba(15,23,42,.06)!important}
 #rgHost .rg-kpi>div,#taxHost .tax-kpi{border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}}
+#phHost .hb-top{position:relative}#htPrint{position:absolute;right:16px;top:8px;font:inherit;font-weight:600;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+#phHost .ht-tbl.ht-tt td.l{white-space:nowrap;max-width:none}#phHost .ht-tt{font-size:13px}#phHost .ht-tt td,#phHost .ht-tt th{padding:3px 6px}#phHost .ht-bt{font-size:12.5px}#phHost .ht-bt td,#phHost .ht-bt th{padding:3px 5px}#phHost .ht-bt td.l{font-weight:700}#phHost .ht-bt th{white-space:nowrap;font-size:12.5px}#phHost .ht-bt td.in input{width:70px;font-size:12.5px}#phHost .ht-adj{font-size:13px;color:#334155;margin:8px 0 0}#phHost .ht-hint{font-size:12px;color:#64748b;margin:4px 0 2px}#phHost .ht-k>div>i{white-space:nowrap}
+#phHost .ht-bm th{background:#7a5800}#phHost .ht-bm{margin-top:10px}#phHost .ht-bt td.in{background:#fff7e0}#phHost .ht-bt td.in input{width:90px;font:700 13px Arial;border:1px solid #e0b84d;border-radius:6px;padding:3px 6px;text-align:right;background:#fff}#phHost .ht-bt td.o{background:#f0fdf4;font-weight:700}#phHost .ht-d>summary small{font-weight:400;color:#64748b}#phHost .ht-pt{display:none}
+@media print{body.pr-ht #side,body.pr-ht header,body.pr-ht .sfoot{display:none!important}body.pr-ht #phHost .hb-top,body.pr-ht #phHost .ht-bar,body.pr-ht #phHost .ht-hint{display:none!important}body.pr-ht #phHost .ht-pt{display:flex;justify-content:space-between;font:12px Arial;margin:0 0 6px}body.pr-ht #phHost .ht-d:not([open]){display:none!important}body.pr-ht #phHost .ht-d{border:0;padding:0;margin:0 0 6px;break-inside:avoid}body.pr-ht #phHost .ht-d>summary{list-style:none;font-size:12px}body.pr-ht #phHost .ht-d>summary::-webkit-details-marker{display:none}body.pr-ht #phHost .ht-bt td.in input{border:0;background:none;width:auto}body.pr-ht #phHost *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#phHost .hb-top,#phHost .ht,#phHost .ht *,#phHost .ht input,#phHost .ht select,#htPrint{font-family:Arial,Helvetica,sans-serif!important}#phHost .ht-tbl td.chg{background:#fff3c4!important}#phHost .ht-mt{display:inline-flex;margin-left:4px;border:1px solid rgba(255,255,255,.5);border-radius:6px;overflow:hidden;vertical-align:middle}#phHost .ht-mt button{font:700 11.5px Arial;border:0;background:transparent;color:#fff;padding:2px 7px;cursor:pointer}#phHost .ht-mt button.on{background:#fff;color:#7a5800}#phHost .ht-bt th.mn{background:#7a5800}#phHost .ht-al{width:100%;table-layout:fixed;margin:0}#phHost .ht-al col.c0{width:16%}#phHost .ht-al td{font-size:12px!important;letter-spacing:-.2px}#phHost .ht-tbl.ht-al tr.tt td{font-size:11.5px!important;font-weight:700!important;padding-left:3px!important;padding-right:3px!important}#phHost .ht-al td{overflow:hidden}#phHost .ht-al col.cn{width:7.5%}#phHost .ht-al td.in small{display:block;font-size:10.5px;color:#7a5800;text-align:right}#phHost .ht-tt td.in input{padding:1px 4px;font-size:12px}#phHost .ht-tt td.in{padding:1px 3px!important}#phHost .ht-al td,#phHost .ht-al th{padding:2px 5px!important;font-size:12.5px!important;line-height:1.25}#phHost .ht-al td.l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:none}#phHost .ht-al td.nb,#phHost .ht-al th.nb{background:#fafafa;border-left-color:#e2e8f0;border-right-color:#e2e8f0}#phHost .ht-tt thead th.nb{background:#123f8c}#phHost .ht-bt.ht-al td,#phHost .ht-bt.ht-al th{padding:5px 5px!important}#phHost .ht-al td.in input{width:100%;box-sizing:border-box}#phHost .ht-tt.ht-al{margin-top:2px}#phHost .ht-d{padding:6px 8px}#phHost .ht-al col.cp{width:5%}#phHost .ht-tbl th.gl,#phHost .ht-al td:nth-child(2),#phHost .ht-al td:nth-child(8),#phHost .ht-al td:nth-child(12){border-left:2px solid #123f8c!important}#phHost .ht-al tr.bh td,#phHost .ht-al tr.adj td:nth-child(n){border-left-width:1px}#phHost .ht-tbl th.gl{border-left-color:#fff!important}#phHost .ht-al td.in input{width:100%;box-sizing:border-box;text-align:right;min-width:0}#phHost .ht-tt td.in input{height:20px}#phHost .ht-err{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:13px;font-weight:700}#phHost .ht-usr{background:#fff7e0;border:1px solid #f3d27a;color:#7a5800;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:13px}#phHost .ht-usr button{font:600 12px Arial;margin-left:8px;border:1px solid #e0b84d;background:#fff;color:#7a5800;border-radius:6px;padding:2px 8px;cursor:pointer}#phHost .ht-ex{margin:4px 0 0;padding-left:18px;font-size:12.5px}#phHost .ht-ok{color:#15803d;font-size:12.5px;margin:8px 0 4px}#phHost .ht-mb{font:600 12.5px Arial;border:1px solid #c7d2fe;background:#eef2ff;color:#123f8c;border-radius:8px;padding:5px 10px;cursor:pointer}#phHost .ht-m{margin-top:4px}#phHost .ht-m>summary{color:#475569;font-size:13.5px}#phHost .ht-ml{margin:6px 0 2px;padding-left:20px;font-size:13px;color:#334155;line-height:1.5}@media print{body.pr-ht #phHost .ht-mb{display:none!important}}#phHost .ht-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 0 8px}#phHost .ht-bar label{display:flex;gap:6px;align-items:center;font-weight:600;color:#0b2f5e;font-size:13.5px}#phHost .ht-bar select{font:inherit;padding:6px 8px;border:1px solid #c7d2fe;border-radius:8px;background:#fff}#phHost .ht-p{margin-left:auto;font-size:13px;color:#475569}
+#phHost .ht-d{background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:8px 12px;margin:0 0 12px}#phHost .ht-d>summary{cursor:pointer;font-weight:700;color:#0b2f5e}
+#phHost .ht-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}#phHost .ht-k>div{border-left:4px solid #1557a0;background:#f8fafc;border-radius:8px;padding:8px 10px}#phHost .ht-k h4{margin:0 0 4px;font-size:13px;color:#475569}#phHost .ht-k b{font-size:22px;color:#0b2f5e}#phHost .ht-k i{display:block;font-style:normal;font-size:12px;color:#64748b}
+#phHost .ht-ch{margin-top:8px;display:grid;gap:4px}#phHost .ht-ch .r{display:grid;grid-template-columns:260px 1fr 64px;gap:8px;align-items:center;font-size:13px}#phHost .ht-ch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#phHost .ht-ch .tr{position:relative;height:16px;background:#f1f5f9;border-radius:4px}#phHost .ht-ch .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#b91c1c}#phHost .ht-ch .tr i.g{background:#15803d}#phHost .ht-ch .tr i.y{background:#d97706}#phHost .ht-ch .tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#0b2f5e}#phHost .ht-ch b{text-align:right}
+#phHost .ht-tw{overflow-x:auto}#phHost .ht-tbl{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:0 auto;background:#fff}#phHost .ht-tbl th{background:#123f8c;color:#fff;padding:6px 8px;font-size:13.5px}#phHost .ht-tbl td{border:1px solid #aab4c2;padding:4px 8px;text-align:right;white-space:nowrap}#phHost .ht-tbl td.l{text-align:left;white-space:normal;max-width:380px}#phHost .ht-tbl tr.bh td{background:#123f8c14;color:#0b2f5e;font-weight:800;text-align:left}#phHost .ht-tbl tr.bt td{background:#e8eef8;font-weight:700}#phHost .ht-tbl tr.adj td{color:#64748b;font-style:italic;font-size:13px}#phHost .ht-bt{margin:10px 0 2px}#phHost .ht-tbl th{text-align:center}#phHost .ht-bt td.l{white-space:nowrap}#phHost .ht-tbl tr.sel td{background:#fff3c4}#phHost .ht-tbl tr.tt td{background:#e2e8f0;font-weight:800;border-top:2px solid #64748b}#phHost .g{color:#15803d}#phHost .y{color:#b45309}#phHost .rd{color:#b91c1c}#phHost .ht-n{font-size:12px;color:#64748b;margin:8px 0 16px}
 #rgHost table,#sarHost table,#taxHost table,#hbgHost table,#bhHost table{font-variant-numeric:tabular-nums}
 #rgHost h5,#sarHost h5,#taxHost h5{color:#0b2f5e}
 
@@ -469,7 +478,7 @@ function stShow(){const s=S.tab==='k'?ST[secGroup(S.sec)]:null;let t='';
   const SI=window.SRCI||{},si=S.tab!=='k'?'':dm?SI.demo:SI[S.sec]||SI[g]||'';if(si)parts.push(`<details class="src-i"><summary title="Эх сурвалж, тодорхойлолт">ⓘ</summary><div>${si}</div></details>`);
   /* 12-19 Bayanaa: Хэрэглэгч-ийн доор 2 мөрөнд, баруун тийш тэгш */
   $('st').innerHTML=`<span>${parts.join(' ')}</span>${l2.length?`<span>${l2.join(' · ')}</span>`:''}`}
-window.SRCI={og:'Албан ёсны орлогын төлөвлөгөө, гүйцэтгэл. Сегментээр задрахгүй.',tseg:'Банкны гүйлгээ (16.02). Албан ёсны дүнгээс ~1% зөрнө (огнооны хоцрогдол). Зам ашигласны төлбөр ороогүй, хуваарилалт тусдаа мөр.',hbg:'ХБГ = хүлээгдэж буй гүйцэтгэл: өссөн гүйцэтгэл × өмнөх оны энэ сарын харьцаа.',bai:'Байцаагчийн хариуцсан татвар төлөгчийн хайлт (нэгтгэсэн).',demo:'Зохиомол тоо — бодит өгөгдөл холбогдоогүй.'};
+window.SRCI={og:'Албан ёсны орлогын төлөвлөгөө, гүйцэтгэл. Сегментээр задрахгүй.',tseg:'Банкны гүйлгээ (16.02). Албан ёсны дүнгээс ~1% зөрнө (огнооны хоцрогдол). Зам ашигласны төлбөр ороогүй, хуваарилалт тусдаа мөр.',hbg:'ХБГ = хүлээгдэж буй гүйцэтгэл: өссөн гүйцэтгэл × өмнөх оны энэ сарын харьцаа.',hbgt:'Албан ёсны орлогын мэдээ. Төрөл бүрийн ХБГ = өмнөх саруудын өссөн гүйцэтгэл × өмнөх оны тухайн төрлийн харьцаа, нийлбэрийг төсвийн ХБГ-тай тааруулсан.',bai:'Байцаагчийн хариуцсан татвар төлөгчийн хайлт (нэгтгэсэн).',demo:'Зохиомол тоо — бодит өгөгдөл холбогдоогүй.'};
 /* Нэвтэрсэн хэрэглэгч: linktome.org дээр Cloudflare Access-ээс и-мэйл; дотоод туршилтад байхгүй бол нуугдана */
 let WHO=null;async function who(){try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store'});if(!r.ok)return;const j=await r.json();WHO=j.email||j.name||null;if(WHO){const sh=String(j.name||'').trim()||String(WHO).split('@')[0];$('who').textContent='👤 '+sh;$('who').title=WHO;$('who').hidden=false}}catch{}}
 who();
@@ -551,7 +560,7 @@ function kpis(){
 // Цэс: [id, нэр, тэмдэг, [дэд цэс: [id, нэр], ...]] — дэд цэстэй бол эвхэгддэг бүлэг болно
 // Алба/хэлтэс: дараа нэмэгдэнэ (одоогоор зөвхөн СХД)
 const OFFICES=[['shd','СХД']];
-const SEC=[['tm','Товч мэдээ','🏠'],['bur','Бүртгэл, хайлт','🗂',[['bai','Байцаагч хайх'],['prc','Процесс'],['brn','Бүртгэлийн нэгтгэл'],['brs','Салбараар'],['brh','Хороогоор / байцаагчаар']]],['og','Орлогын гүйцэтгэл','📊',[['tol','Орлогын мэдээ'],['sar','Сарын гүйцэтгэл'],['tseg','Төлөлт сегментээр'],['hbg','ХБГ тооцоолуур'],['bhbg','Байцаагчийн ХБГ']]],
+const SEC=[['tm','Товч мэдээ','🏠'],['bur','Бүртгэл, хайлт','🗂',[['bai','Байцаагч хайх'],['prc','Процесс'],['brn','Бүртгэлийн нэгтгэл'],['brs','Салбараар'],['brh','Хороогоор / байцаагчаар']]],['og','Орлогын гүйцэтгэл','📊',[['tol','Орлогын мэдээ'],['sar','Сарын гүйцэтгэл'],['tseg','Төлөлт сегментээр'],['hbgt','ХБГ татварын төрлөөр'],['hbg','ХБГ тооцоолуур'],['bhbg','Байцаагчийн ХБГ']]],
   ['tai','Тайлагнал','📝',[['tai1','Тайлан ирүүлэлт'],['tai2','Тайлангийн төрлөөр'],['tai3','Хоцролтын бүтэц'],['tai4','Байцаагчаар']]],
   ['ham','Хамрагдалт','👥',[['ham1','Хамрагдалтын явц'],['ham2','Татварын төрлөөр'],['ham3','Хороогоор']]],
   ['or','Өр барагдуулалт','💰',[['or1','Өрийн явц, барагдуулалт'],['or2','Өрийн насжилт'],['or3','Татварын төрлөөр'],['or4','Байцаагчаар']]],
@@ -572,7 +581,7 @@ function applyMenu(cfg,redraw){const F=menuFull(cfg),out=[];MCU.clear();for(cons
 window.__menuCfg=null;try{window.__menuCfg=JSON.parse(localStorage.getItem(MENU_LS)||'null');applyMenu(window.__menuCfg,false)}catch{}
 fetch(MENU_RAW+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{const k=JSON.stringify(c||null);if(k===JSON.stringify(window.__menuCfg))return;window.__menuCfg=c;try{c?localStorage.setItem(MENU_LS,k):localStorage.removeItem(MENU_LS)}catch{}applyMenu(c,true)}).catch(()=>{});
 const RGS=new Set(['tseg','brn','brs','brh','tai1','tai2','tai3','tai4','ham1','ham2','ham3','or1','or2','or3','or4','bus1','bus2','bus3']);
-const PH={brn:'Татвар төлөгчийн бүртгэл',tai1:'Тайлан ирүүлэлт',ham1:'Татварт хамрагдалт',or1:'Өрийн үлдэгдэл, барагдуулалт',bus1:'Цахим төлөлт, буцаан олголт'};
+const PH={hbgt:'ХБГ татварын төрлөөр',brn:'Татвар төлөгчийн бүртгэл',tai1:'Тайлан ирүүлэлт',ham1:'Татварт хамрагдалт',or1:'Өрийн үлдэгдэл, барагдуулалт',bus1:'Цахим төлөлт, буцаан олголт'};
 const secName=id=>{for(const [i,n,,ch] of SEC){if(i===id)return [n];for(const [j,m] of ch||[])if(j===id)return [n,m]}return []};
 function crumb(){const p=secName(S.sec);window.__secTitle=p.join(' › ');const t=document.getElementById('taxTitle');if(t&&p.length)t.textContent=window.__secTitle}
 const NA={};
@@ -1382,8 +1391,100 @@ const tmFmt=v=>{if(v==null||v==='')return '';const[a,b]=String(v).split('.');ret
 document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('[data-tmb]');if(!t)return;TMH.b=TMH.b||{};let v=t.value;
   if(t.dataset.k==='n'){const ae=t.value.length-t.selectionStart;v=v.replace(/[^\d.\-]/g,'').replace(/(?!^)-/g,'').replace(/(\..*)\./g,'$1');t.value=tmFmt(v);const p=Math.max(t.value.length-ae,0);try{t.setSelectionRange(p,p)}catch{}}
   (TMH.b[t.dataset.tmb]||(TMH.b[t.dataset.tmb]={}))[t.dataset.k]=v;hcSave();tmCalc()});
+/* ---- ХБГ татварын төрлөөр (12-21 Bayanaa "нийтэл"): D.hbg_t (scripts/hbg_torol.py). Төрөл бүр өөрийн өмнөх оны харьцаагаар (A),
+   нийлбэрийг төсвийн албан ХБГ-тай тэнцүүлсэн (B); тохируулга мөр = тэнцүүлэхийн өмнөх зөрүү. Нийт нь сарын ХБГ %, өссөн ХБГ %-тай яг таарна. ---- */
+const HT={bd:'all',u:1e3,ok:1,ot:1,oc:1};
+/* ✎ гараар оруулсан утга (мянган ₮ / %): localStorage v2hbgt = {төсөв|Нийт: {a: нэмэлт дүн, p: зорилт %}} */
+const htIn=()=>{try{return JSON.parse(localStorage.getItem('v2hbgt')||'{}')}catch{return {}}},htSave=o=>{try{localStorage.setItem('v2hbgt',JSON.stringify(o))}catch{}};
+function htHtml(){const X=D&&D.hbg_t,top=`<div class="hb-top"><h3>${esc(window.__secTitle||'ХБГ татварын төрлөөр')}</h3><button type="button" id="htPrint">🖨 Хэвлэх</button></div>`;
+  if(!X||!X.rows||!X.rows.length)return top+'<div class="ph-empty"><b>Өгөгдөл хараахан ороогүй</b><span>Дараагийн автомат шинэчлэлтийн дараа гарна.</span></div>';
+  const U=[[1e3,'мянган ₮'],[1e6,'сая ₮'],[1e9,'тэрбум ₮']],un=(U.find(x=>x[0]===HT.u)||U[0])[1],k=HT.u/1e3,
+   n=v=>v==null||isNaN(v)?'—':(v/k).toLocaleString('en-US',{maximumFractionDigits:1,minimumFractionDigits:1}),
+   pc=(a,b)=>b?a/b*100:null,pf=v=>v==null?'—':v.toFixed(1)+'%',cl=v=>v==null?'':v>=100?'g':v>=90?'y':'rd';
+  const MN=+((String(X.period||'').match(/\d{4}\.(\d{2})/)||[])[1]||0)||'',B=[...new Set(X.rows.map(r=>r[0]))],bs=HT.bd==='all'?B:[HT.bd],IN=htIn();
+  const sum=(R,i)=>R.reduce((a,r)=>a+(+r[i]||0),0),tot=R=>{const mp=sum(R,2),ma=sum(R,3),e=sum(R,4),yp=sum(R,5),ya=sum(R,6);return {mp,ma,e,yp,ya,yo:ya-ma+e,mpc:pc(e,mp),ypc:pc(ya-ma+e,yp)}};
+  const all=X.rows.filter(r=>bs.includes(r[0])),T=tot(all),adjS=bs.reduce((a,b)=>a+(X.adj[b]||0),0);
+  /* KPI: 4 хайрцаг нэг форматтай */
+  const kp=(h,p,a,pl)=>`<div><h4>${h}</h4><b class="${cl(p)}">${pf(p)}</b><i>${n(a)} / төлөв ${n(pl)}</i></div>`;
+  const KB=`<div class="ht-k">${kp(MN+' сарын гүйцэтгэл',pc(T.ma,T.mp),T.ma,T.mp)}${kp('Өссөн гүйцэтгэл',pc(T.ya,T.yp),T.ya,T.yp)}${kp(MN+' сарын ХБГ',T.mpc,T.e,T.mp)}${kp('Өссөн ХБГ',T.ypc,T.yo,T.yp)}</div>
+   <div class="ht-adj">Тохируулга: төрөл бүрийн тооцооны нийлбэрийг төсвийн албаны ХБГ-тай тэнцүүлэхэд <b>${n(adjS)}</b> ${un}-ийн зөрүүг төрлүүдэд хуваарилсан.</div>`;
+  /* KPI хүснэгт (12-21 Bayanaa): 3 төсөв + Нийт; 12 сар: Төлөв, Гүйц, Гүйц %, ✎ Нэмэлт (₮ эсвэл %), ХБГ, ХБГ % | Өссөн: Төлөв, ХБГ, ХБГ %.
+     ✎ Нэмэлт: ХБГ дээр нэмж орох дүн (₮) эсвэл сарын төлөвийн % → ХБГ ба сар/өссөн ХБГ % дахин бодогдоно. localStorage v2hbgt = {төсөв: {a, p}, _m: 'a'|'p'} */
+  /* ✎ (12-21 засвар): ХБГ дээр нэмэхгүй (ХБГ үлдэх төлөлтийг аль хэдийн агуулсан, давхардана). Өөрийн тооцоо:
+     ₮ = өнөөдрөөс сарын эцэс хүртэл нэмж орох дүн → ХБГ = Гүйц (одоо) + дүн;  % = сарын биелэлт хэдэн % хүрэх → ХБГ = Төлөв × %.
+     Төсвийн мөрөнд бичвэл төсвийн ХБГ-ийг шууд сольно; бичээгүй бол төрлүүдийн (бичсэн/бичээгүй) ХБГ-ийн нийлбэр. */
+  const im=IN._m==='p'?'p':'a',tk=r=>r[0]+'|'+r[1],has=key=>{const v=(IN[key]||{})[im];return v!==''&&v!=null&&!isNaN(+v)},
+   ovr=(key,t)=>has(key)?(im==='p'?t.mp*(+IN[key].p)/100:t.ma+(+IN[key].a)):null,
+   /* төсвийн мөрөнд бичвэл төрлүүдэд "нэмж орох"-ыг загварын үлдэх дүнгийн жингээр хуваана (доод хүснэгтийн нийлбэр = дээд мөр) */
+   eT=r=>{const t=tot([r]),b=r[0],tb=tot(X.rows.filter(x=>x[0]===b)),ob=ovr(b,tb);
+     if(ob!=null){if(t.e<0)return t.e;const R=X.rows.filter(x=>x[0]===b),neg=R.reduce((a,x)=>a+(x[4]<0?x[4]-x[3]:0),0),w=R.reduce((a,x)=>a+(x[4]>=0?Math.max(x[4]-x[3],0):0),0),need=ob-tb.ma-neg;return t.ma+(w>0?need*Math.max(t.e-t.ma,0)/w:0)}
+     const o=ovr(tk(r),t);return o==null?t.e:o},
+   eB=(b,t)=>{const o=ovr(b,t);return o!=null?o:X.rows.filter(r=>r[0]===b).reduce((a,r)=>a+eT(r),0)};
+  const inp=key=>{const o=IN[key]||{},v=im==='p'?o.p:o.a;return `<input type="text" inputmode="decimal" data-hti="${esc(key)}" data-f="${im}" value="${v==null||v===''?'':esc(im==='a'?String(+(v/k).toFixed(1)):String(v))}" placeholder="${im==='p'?'%':'0.0'}">`};
+  const tw=(t,e)=>{e=e==null?t.e:e;const yo=t.ya-t.ma+e;return {...t,e2:e,mpc2:pc(e,t.mp),yo2:yo,ypc2:pc(yo,t.yp)}};
+  const dv=v=>`<td class="${v<0?'rd':'g'}">${v>0?'+':''}${n(v)}</td>`;
+  const cells=(t,inCell)=>{const ch=Math.abs(t.e2-t.e)>0.05;return `<td>${n(t.mp)}</td><td>${n(t.ma)}</td><td class="${cl(pc(t.ma,t.mp))}">${pf(pc(t.ma,t.mp))}</td>${inCell}<td class="${ch?'chg':''}" title="${ch?'Тооцоолсон ХБГ: '+n(t.e):''}"><b>${n(t.e2)}</b></td><td class="${cl(t.mpc2)}${ch?' chg':''}"><b>${pf(t.mpc2)}</b></td><td>${n(t.yp)}</td><td>${n(t.ya)}</td><td class="${ch?'chg':''}" title="${ch?'Өссөн гүйц '+n(t.ya)+' + нэмж орох '+n(t.e2-t.ma):''}"><b>${n(t.yo2)}</b></td><td class="${cl(t.ypc2)}${ch?' chg':''}"><b>${pf(t.ypc2)}</b></td>${dv(t.e2-t.mp)}${dv(t.yo2-t.yp)}`};
+  const sumIn=t=>`<td class="in"><b>${Math.abs(t.e2-t.e)>0.05?n(t.e2-t.ma):'—'}</b></td>`;
+  const CG=`<colgroup><col class="c0"><col><col><col class="cp"><col class="cn"><col><col class="cp"><col><col><col><col class="cp"><col><col></colgroup>`;
+  const TH=first=>`<thead><tr><th rowspan="2">${first}</th><th colspan="6" class="gl">${MN} сар</th><th colspan="4" class="gl">Өссөн</th><th colspan="2" class="gl">ХБГ давалт / тасралт</th></tr><tr><th class="gl">Төлөв</th><th>Гүйц (одоо)</th><th>Гүйц %</th><th class="mn" title="₮: сарын эцэс хүртэл нэмж орох дүн (ХБГ = Гүйц + дүн). %: сарын биелэлт хэдэн % хүрэх (ХБГ = Төлөв × %)">✎ ${im==='p'?'Биелэлт %':'Нэмж орох'} ${mtog}</th><th>ХБГ</th><th>ХБГ %</th><th class="gl">Төлөв</th><th>Гүйц (одоо)</th><th>ХБГ</th><th>ХБГ %</th><th class="gl">Сар</th><th>Өссөн</th></tr></thead>`;
+  const mtog=`<span class="ht-mt"><button type="button" data-htm="a" class="${im==='a'?'on':''}">₮</button><button type="button" data-htm="p" class="${im==='p'?'on':''}">%</button></span>`;
+  let eAll=0;
+  const KR=B.map(b=>{const t=tot(X.rows.filter(r=>r[0]===b)),e=eB(b,t),byT=!has(b)&&Math.abs(e-t.e)>0.05;eAll+=e;return `<tr class="${b===HT.bd?'sel':''}"><td class="l">${esc(b)}</td>${cells(tw(t,e),`<td class="in">${inp(b)}${byT?'<small>төрлөөр засварласан</small>':''}</td>`)}</tr>`}).join('');
+  const TA=tot(X.rows);
+  /* ✎ тайлбар: өөрчилсөн төсөв бүрт сар ба өссөн хэрхэн бодогдсон (өссөн ХБГ = өссөн гүйц + нэмж орох) + өөрийгөө шалгах */
+  const EX=B.map(b=>{const t=tot(X.rows.filter(r=>r[0]===b)),x=tw(t,eB(b,t));if(Math.abs(x.e2-t.e)<=0.05)return '';const ad=x.e2-t.ma,ok=Math.abs((x.yo2-t.ya)-ad)<0.5;
+    return `<li><b>${esc(b)}</b>: сар ${n(t.ma)} + нэмж орох ${n(ad)} = <b>${n(x.e2)}</b> (${pf(x.mpc2)}); өссөн ${n(t.ya)} + ${n(ad)} = <b>${n(x.yo2)}</b> (${pf(x.ypc2)}). Албаны ХБГ ${n(t.e)} (${pf(t.mpc)} / ${pf(t.ypc)})-аас ${x.e2>=t.e?'+':''}${n(x.e2-t.e)}.${ok?'':' <span class="rd">⚠ тооцоо зөрлөө</span>'}</li>`}).join('');
+  /* Шалгалт (12-21 Bayanaa): гараар оруулаагүй үеийн нийт = албаны ХБГ (Орлогын мэдээ). Зөрвөл улаан анхааруулга; гараар өөрчилсөн бол албаны ↔ таны тооцоо */
+  const C0=X.chk||{},offM=C0.m_exp!=null&&Math.abs(TA.e-C0.m_exp)>1,usr=Math.abs(eAll-TA.e)>0.05,
+   CHK=offM?`<div class="ht-err">⚠ Төрлийн ХБГ-ийн нийлбэр (${pf(TA.mpc)}) албаны сарын ХБГ (${pf(C0.m_pct)})-тай зөрж байна — мэдэгдээрэй.</div>`
+     :usr?`<div class="ht-usr">✎ Гараар өөрчилсөн: албаны сарын ХБГ <b>${pf(TA.mpc)}</b> / өссөн <b>${pf(TA.ypc)}</b> → таны тооцоо <b>${pf(pc(eAll,TA.mp))}</b> / <b>${pf(pc(TA.ya-TA.ma+eAll,TA.yp))}</b>. <button type="button" data-htclr>Гараар оруулсныг арилгах</button>${EX?`<ul class="ht-ex">${EX}</ul>`:''}</div>`
+     :`<div class="ht-ok">✓ Нийт нь албаны ХБГ-тай таарч байна: сарын ${pf(TA.mpc)}, өссөн ${pf(TA.ypc)}.</div>`;
+  const BT=`${CHK}<div class="ht-tw"><table class="ht-tbl ht-bt ht-al">${CG}${TH('Төсөв')}
+   <tbody>${KR}<tr class="tt"><td class="l">Нийт</td>${(x=>cells(x,sumIn(x)))(tw(TA,eAll))}</tr></tbody></table></div>
+   <div class="ht-hint">✎ Өөрийн тооцоо: ${im==='p'?'<b>%</b> — сарын биелэлт хэдэн хувь хүрэхийг бичнэ (ХБГ = Төлөв × %)':'<b>₮</b> — өнөөдрөөс сарын эцэс хүртэл нэмж орох дүнг ('+un+') бичнэ (ХБГ = Гүйц + дүн)'}. Бичсэн мөрийн ХБГ, сар/өссөн ХБГ %, давалт/тасралт шар өнгөөр солигдоно. Төсвийн мөрөнд бичвэл тэр төсвийг шууд, бичээгүй бол доод хүснэгтэд төрлөөр бичсэнийг нэгтгэнэ. Нийт мөрөнд нэмж орох дүнгийн нийлбэр. Давалт/тасралт = ХБГ − төлөвлөгөө. Таны хөтөч дээр хадгалагдана.</div>`;
+  /* Төрлийн хүснэгт: KPI хүснэгттэй ижил баганатай (✎ Нэмэлт төрөл бүрт), нэг мөрөнд */
+  const tr=(name,t,cls,inCell)=>`<tr class="${cls||''}"><td class="l" title="${name}">${name}</td>${cells(t,inCell)}</tr>`;
+  let body='',eF=0;
+  for(const b of bs){const R=X.rows.filter(r=>r[0]===b),tb=tot(R),xb=tw(tb,eB(b,tb));eF+=xb.e2;
+    body+=`<tr class="bh"><td colspan="13">${esc(b)}</td></tr>`+R.map(r=>tr(esc(r[1]),tw(tot([r]),eT(r)),'',`<td class="in">${inp(tk(r))}</td>`)).join('');
+    body+=`<tr class="adj"><td class="l">тохируулга (хуваарилсан, нийлбэрт орсон)</td><td></td><td></td><td></td><td class="nb"></td><td>${n(X.adj[b])}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+    body+=tr(esc(b)+' нийт',xb,'bt',sumIn(xb))}
+  const TB=`<div class="ht-tw"><table class="ht-tbl ht-tt ht-al">${CG}${TH('Татварын төрөл')}
+   <tbody>${body}</tbody><tfoot>${(x=>tr(HT.bd==='all'?'НИЙТ':esc(HT.bd)+' нийт',x,'tt',sumIn(x)))(tw(T,eF))}</tfoot></table></div>`;
+  const tp=all.filter(r=>r[2]>0).map(r=>[r[1],pc(r[4],r[2])]).sort((a,b)=>b[1]-a[1]),mx=Math.max(150,...tp.map(x=>x[1]));
+  const CH=`<div class="ht-ch">${tp.map(([t,v])=>`<div class="r"><span title="${esc(t)}">${esc(t)}</span><div class="tr"><i class="${cl(v)}" style="width:${Math.min(v,mx)/mx*100}%"></i><u style="left:${100/mx*100}%"></u></div><b class="${cl(v)}">${pf(v)}</b></div>`).join('')}</div><div class="ht-hint">Босоо зураас = 100%.</div>`;
+  const card=(id,h,body)=>`<details class="ht-d"${HT[id]?' open':''} data-hto="${id}"><summary>${h}</summary>${body}</details>`;
+  const bt=X.bt||{},sel=`<label>Төсөв<select data-ht="bd"><option value="all">Бүгд</option>${B.map(b=>`<option${b===HT.bd?' selected':''}>${esc(b)}</option>`).join('')}</select></label>`,
+   us=`<label>Нэгж<select data-ht="u">${U.map(([v,t])=>`<option value="${v}"${v===HT.u?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  return `${top}<div class="ht"><div class="ht-pt"><b>ХБГ татварын төрлөөр${HT.bd==='all'?'':' — '+esc(HT.bd)}</b><span>${esc(X.period||'')} · ${un}</span></div>
+  <div class="ht-bar">${sel}${us}<button type="button" class="ht-mb" data-htmeth>ℹ Аргачлал</button><span class="ht-p">${esc(X.period||'')}</span></div>
+  ${card('ok','Гол үзүүлэлт',KB+BT)}${card('ot',`Хүснэгт: татварын төрлөөр <small>(${un})</small>`,TB)}${card('oc','График: сарын ХБГ % (төлөвлөгөөтэй төрөл)',CH)}
+  <details class="ht-d ht-m" id="htMeth"${HT.om?' open':''} data-hto="om"><summary>ℹ Тооцооны аргачлал</summary><ol class="ht-ml">
+   <li><b>ХБГ</b> = сарын эцэст хүлээгдэж буй гүйцэтгэл. Төсөв бүрийн албаны ХБГ = өмнөх саруудын өссөн гүйцэтгэл × өмнөх оны энэ сарын харьцаа (Орлогын мэдээтэй ижил).</li>
+   <li><b>Төрөл бүрийн ХБГ</b> = тухайн төрлийн өмнөх саруудын өссөн гүйцэтгэл × өмнөх оны тухайн төрлийн энэ сарын харьцаа. Одоогийн гүйцэтгэлээс бага гарахгүй.</li>
+   <li><b>Жижиг төрөл</b>-ийн харьцаа тогтворгүй тул төсвийн харьцаа руу дөхүүлнэ; нэг удаагийн том төлөлтийн нөлөөг хязгаарлана. Сөрөг мөр (ААН хуваарилалт) өөрийн дүнгээрээ.</li>
+   <li><b>Тэнцүүлэх:</b> төрлүүдийн нийлбэрийг төсвийн албаны ХБГ-тай яг тэнцүүлнэ; зөрүүг <b>"тохируулга"</b> мөрөнд харуулж, үлдэх төлөлтийн жингээр хуваарилна. Тиймээс нийт = албаны ХБГ (жишээ ${pf(C0.m_pct)} / ${pf(C0.ytd_pct)}).</li>
+   <li><b>Давалт / тасралт</b> = ХБГ − төлөвлөгөө (сар, өссөн).</li>
+   <li><b>✎ Гараар:</b> ₮ = өнөөдрөөс сарын эцэс хүртэл орох дүн (ХБГ = Гүйц + дүн); % = сарын биелэлт хэдэн хувь хүрэх (ХБГ = Төлөв × %).</li>
+   <li><b>Нарийвчлал:</b> өнгөрсөн ${bt.n||''} сараар шалгахад төрлийн дундаж алдаа ${bt.AB??'—'}% (зөвхөн төрлийн харьцаа ${bt.A??'—'}%, зөвхөн хуваарилалт ${bt.B??'—'}%). Жижиг төрлийн ХБГ-г чиг хандлага гэж үзнэ үү.</li>
+  </ol></details></div>`}
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('[data-ht]')){HT[t.dataset.ht]=t.dataset.ht==='u'?+t.value:t.value;return phg()}
+  if(t.closest('[data-hti]')){const o=htIn(),key=t.dataset.hti,f=t.dataset.f,raw=String(t.value).replace(/[\s,]/g,''),v=raw===''||isNaN(+raw)?'':+raw;
+    (o[key]||(o[key]={}))[f]=f==='a'&&v!==''?v*HT.u/1e3:v;htSave(o);phg()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('[data-hti]'))e.target.blur()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-htmeth]')){HT.om=1;const m=$('htMeth');if(m){m.open=true;m.scrollIntoView({behavior:'smooth',block:'start'})}}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-htclr]')){const o=htIn();htSave(o._m?{_m:o._m}:{});return phg()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-htm]');if(!b)return;const o=htIn();o._m=b.dataset.htm;htSave(o);phg()});
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.hto)HT[t.dataset.hto]=t.open?1:0},true);
+/* 🖨 Хэвлэх (Орлогын мэдээ шиг): A4 хэвтээ, нээлттэй хэсгүүд л хэвлэгдэнэ (эвхсэн хэсэг хэвлэгдэхгүй), 1 хуудсанд багтаана, файлын нэр = цэс + огноо */
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#htPrint')))return;const o=document.title,X=D&&D.hbg_t;
+  document.title=`ХБГ татварын төрлөөр ${(X&&X.period||'').slice(0,10)}`;document.body.classList.add('pr-ht');
+  const h=document.querySelector('#phHost .ht'),est=h?h.scrollHeight:700;if(h)h.style.zoom=Math.min(1,720/est).toFixed(3);
+  setTimeout(()=>{window.print();document.body.classList.remove('pr-ht');if(h)h.style.zoom='';document.title=o},50)});
 function phg(){const H=$('phHost');if(!D){H.innerHTML='';return}
   const top=`<div class="hb-top"><h3>${esc(window.__secTitle||'')}</h3></div>`;
+  if(S.sec==='hbgt'){H.innerHTML=htHtml();return setTimeout(alignSide)}
   if(S.sec!=='tm'){H.innerHTML=top+(S.sec==='bai'?'<div id="baiSlot"></div>':S.sec==='prc'?'<div id="prcSlot"></div>':DEMO[S.sec]?demo(S.sec):`<div class="ph-empty"><b>🛠 Мэдээ удахгүй нэмэгдэнэ</b><span>${esc(PH[S.sec]||'')}</span></div>`);if(S.sec==='bai')baiMount();if(S.sec==='prc')prcMount();return setTimeout(alignSide)}
   const{t}=cur(),[cy,mon]=per(),yp=pp(t.ytd_act,t.ytd_plan),mp=pp(t.m_act,t.m_plan),ep=t.m_exp==null?null:pp(t.m_exp,t.m_plan),pyY=histYtd(cy-1,mon,D.budgets||[]),g=pyY&&pyY[1]?(t.ytd_act/pyY[1]*100-100):null;
   const c=(sec,n,v,sub,col)=>`<button type="button" class="tm-c" data-go="${sec}" style="border-left-color:${col||'#1557a0'}"><span>${n}</span><b style="color:${col||'#0b2f5e'}">${v}</b><i>${sub}</i></button>`;
