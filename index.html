@@ -166,7 +166,7 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 #rgHost .rg-card.nolbl .vl{display:none}
 /* Цэгцтэй бүтэц (12-16): график/хүснэгт бүр нимгэн хүрээтэй карт, гарчиг дээр дарж эвхэнэ, эвхсэн нь хэвлэгдэхгүй */
 #rgHost .rg-bar{gap:6px 12px;padding:8px 0 6px}#rgHost .rg-bar label{font-size:12.5px;gap:5px}#rgHost .rg-bar select{font-size:12.5px;padding:5px 4px;border-radius:8px}
-#rgHost .rg-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}#rgHost .rg-top .rg-tool{margin:0 0 0 auto}#rgHost .rg-top .dm-note{margin:0}
+#rgHost .rg-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}#rgHost .rg-top .rg-tool{margin:0 0 0 auto}#rgHost .rg-top .dm-note{margin:0}#rgHost .rg-top2{margin:6px 0 6px}#rgHost .rg-top:empty{display:none}/* 12-22 Bayanaa: Хүснэгт|График|…|⚙ мөр хүснэгтийн яг дээр */
 #rgHost details.rg-zn>summary{cursor:pointer;list-style:none}#rgHost .rg-card details.rg-zn>summary h5{display:flex!important;justify-content:flex-start!important;font-size:14.5px!important;margin:0}#rgHost details.rg-zn[open]>summary h5{margin:0 0 6px!important}#rgHost details.rg-zn>summary::-webkit-details-marker{display:none}#rgHost details.rg-zn>summary h5::before{content:'▸ ';color:#64748b}#rgHost details.rg-zn[open]>summary h5::before{content:'▾ '}#rgHost details.rg-zn:not([open])>summary h5{margin:0}#rgHost .rg-zn .k{display:flex;gap:20px;flex-wrap:wrap;margin:0 0 6px;font-size:13.5px}#rgHost .rg-zn.bad>h5 small{color:#c2410c}#rgHost .rg-zn .rg-ztbl{margin:6px 0 0;min-width:0;width:100%}#rgHost .rg-zn .rg-ztbl thead th,#rgHost .rg-zn .rg-ztbl tfoot td{position:static}
 /* Bayanaa 12-17: хуудсыг гүйлгэхэд хүснэгтийн толгой сайтын наалддаг header-ийн доор түгжигдэнэ (--hh = header өндөр, stick()) */@media screen and (min-width:821px){#rgHost .rg-card .rg-tbl thead th{top:var(--hh,0px)}}
 #rgHost .rg-set{position:relative}#rgHost .rg-set>summary{list-style:none;cursor:pointer;font:500 14px Arial;color:#475569;padding:8px 14px;border-radius:8px}#rgHost .rg-set>summary::-webkit-details-marker{display:none}#rgHost .rg-set[open]>summary{background:#e2e8f0;color:#1557a0;font-weight:700}
@@ -253,7 +253,7 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
 #phHost .hb-top{position:relative}#htPrint{position:absolute;right:16px;top:8px;font:inherit;font-weight:600;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
 #phHost .ht-tbl.ht-tt td.l{white-space:nowrap;max-width:none}#phHost .ht-tt{font-size:13px}#rgHost .ts-kpi>div{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;padding:8px 12px 8px 8px!important}
 #rgHost .ts-kpi>div>span{grid-row:1/3;color:#fff!important;font:800 19px Arial!important;padding:10px 12px;border-radius:8px;text-align:center;min-width:88px;max-width:118px;line-height:1.15;white-space:normal;letter-spacing:.3px}
-#rgHost .ts-kpi>div>b,#rgHost .ts-kpi>div>i{grid-column:2;min-width:0}#rgHost .ts-kpi>div>b{white-space:normal!important;overflow:visible;font-size:21px;line-height:1.2}
+#rgHost .ts-kpi>div>b,#rgHost .ts-kpi>div>i{grid-column:2;min-width:0}#rgHost .ts-kpi>div{grid-template-columns:auto minmax(0,1fr) auto!important}#rgHost .ts-kpi .ts-dn{grid-column:3;grid-row:1/3;width:58px;height:58px}#rgHost .ts-kpi .ts-dnv{animation:tsdn .9s ease-out}@keyframes tsdn{from{stroke-dasharray:0 var(--L)}}@media print{#rgHost .ts-kpi .ts-dn{width:34px;height:34px}#rgHost .ts-kpi .ts-dnv{animation:none}}#rgHost .ts-kpi>div>b{white-space:normal!important;overflow:visible;font-size:21px;line-height:1.2}
 @media print{#rgHost .ts-kpi>div>span{font-size:11px!important;padding:4px 6px;min-width:48px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #phHost .ht-tt tbody tr:not(.bh):not(.bt):not(.adj):nth-child(even) td{background:#f8fafc}
 #phHost .ht-tt tbody tr:not(.bh):not(.bt):not(.adj):hover td{background:#eaf1fb}
@@ -347,6 +347,11 @@ header .hlogo{justify-self:start;height:84px;display:flex;justify-content:center
   .tax-kpi .main { background: linear-gradient(135deg, #123f8c, #1557a0); color: #fff; border: 0; }
   .tax-kpi .main span { color: #fff; }
   .tax-kpi .main b { font-size: 40px; color: #fff; }
+  .tax-dnw { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+  .tax-dn { width: 74px; height: 74px; flex: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+  .tax-dnv { animation: taxdn .9s ease-out; } @keyframes taxdn { from { stroke-dasharray: 0 var(--L); } }
+  @media print { .tax-dn { width: 44px; height: 44px; } .tax-dnv { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tax-dnv { animation: none; } }
   .tax-kpi .main { box-shadow: 0 4px 14px rgba(22,53,128,.35); }
   .tax-bud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
   .tax-bud b { font-size: 18px; } .tax-bud em { font-style: normal; font-size: 12px; color: var(--mute, #64748b); float: right; margin-top: 4px; }
@@ -1113,7 +1118,14 @@ function tsKpi(Y,M,kc){const Mo=tsM()||{},TP=D.seg.tp||{},bd=RG.bd&&RG.bd!=='all
   const T=BL.length>1||bd?`<table class="ts-bt"><thead><tr><th rowspan="2">Төсөв</th>${S3.map(s=>`<th colspan="3">${s[1]}</th>`).join('')}<th colspan="3">Нийт</th></tr><tr>${[...S3,0].map(()=>'<th class="ttc">ТТ тоо</th><th>Дүн</th><th>%</th>').join('')}</tr></thead><tbody>${BL.map(b=>row(b,b)).join('')}${bd?'':row('Нийт',null,'tot')}</tbody></table><div style="font-size:12px;color:#334155;margin-top:3px"><span class="ttc">ТТ тоо</span> (давхардалгүй татвар төлөгч, оны эхнээс) · дүн (${RGM?RGM.name:'мянган ₮'})${tp?'':' — тоо дараагийн шинэчлэлтээр гарна'}. Нийтэд тодорхойгүй сегмент, хуваарилалт орсон.</div>`:'';
   /* 12-22 Bayanaa: сегментийн нэрийг (ЖТТХТ…) картын урд талд томоор, өнгөт блок дотор */
   const K2=K.replace('class="rg-kpi"','class="rg-kpi ts-kpi"').replace(/<div style="border-left-color:([^"]+)"><span>/g,'<div style="border-left-color:$1"><span style="background:$1">');
-  return K2+T}
+  /* 12-22 Bayanaa: динамик дугуй — гадна = дүнгийн эзлэх %, дотор = ТТ тооны эзлэх %; Нийт картад 3 сегментийн бүтэц. Шүүлтүүр дагана */
+  const nn=x=>+String(x).replace(/,/g,'')||0,zT=nn(cn('*')),sh2=S3.map(q=>[tot?(A[q[0]]||0)/tot:0,zT?nn(cn(q[0]))/zT:0,q[3]]);
+  const arc=(r,w,a0,a1,c,o)=>{const L=2*Math.PI*r,f=Math.max(0,Math.min(a1-a0,1))*L;return f>0?`<circle class="ts-dnv" cx="22" cy="22" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${f.toFixed(2)} ${L.toFixed(2)}" stroke-dashoffset="${(-a0*L).toFixed(2)}" transform="rotate(-90 22 22)" style="--L:${L.toFixed(2)};opacity:${o}"/>`:''};
+  const trk=(r,w)=>`<circle cx="22" cy="22" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="${w}"/>`,svg=x=>`<svg class="ts-dn" viewBox="0 0 44 44" aria-hidden="true">${x}</svg>`;
+  const stk=(j,r,w,o)=>{let a0=0;return sh2.map(z=>{const g=arc(r,w,a0,a0+z[j],z[2],o);a0+=z[j];return g}).join('')};
+  const DN=[svg(trk(18,6)+stk(0,18,6,1)+trk(11,4)+stk(1,11,4,.55)),...sh2.map(z=>svg(trk(18,6)+arc(18,6,0,z[0],z[2],1)+trk(11,4)+arc(11,4,0,z[1],z[2],.55)))];
+  let di=0;const K3=K2.replace(/<\/i><\/div>/g,()=>`</i>${DN[di++]||''}</div>`);
+  return K3+T}
 /* Төлөлт сегментээр сарын хүснэгт (12-18 Bayanaa): өмнөх оны мөн үе хасав; сегмент бүрт ТТ тоо (тухайн сарын давхардалгүй) дүнгийн өмнө; Нийт мөрөнд оны эхнээс давхардалгүй */
 function tsMT(Y,M,A,v,cumB,SG,L){const TM=D.seg.tm,TP=D.seg.tp||{},bd=RG.bd&&RG.bd!=='all'?RG.bd:null,pre=tsTpP(),off=pre==null,k=i=>`${Y}-${String(i+1).padStart(2,'0')}`,
   n=(o,s)=>{if(off||!o)return null;const x=o[`${pre}${s}|${bd||'*'}`];return x==null?null:+x},f=x=>`<span class="ttc">${x==null?'—':x.toLocaleString('en-US')}</span>`,all=RG.sg==='all',S=all?SG:[RG_SG.find(s=>s[0]===RG.sg)],tm=i=>RG_DAY&&i===M-1?tsTd(k(i),1):TM&&TM[k(i)],cols=[['Сар',r=>`${r.i+1} сар`,r=>r.i]];
@@ -1291,8 +1303,8 @@ function rgCard(sec,ct,tip,fl,K,C,X2,T){const g=secName(sec)[0]||'',ttl=window._
   /* Цэгцтэй толгой: харагдацын табууд + Excel/PNG + ⚙ Тохиргоо (Тоо, Нэгж, Графикийн төрөл, Бүгд-д харуулах, Багана) нэг мөрөнд */
   const pn=[opts?`<div class="rg-ctp">${opts}</div>`:'',cts,ed?`<div class="rg-ctp"><button type="button" data-ex="col" class="${RG.cp?'on':''}">⚙ Хүснэгтийн багана (засварлагч)</button></div>`:''].filter(Boolean).join('');
   const set=pn?`<span class="sep"></span><details class="rg-set"${RG.po?' open':''}><summary data-h="Тоо харуулах, нэгж, графикийн төрөл">⚙ Тохиргоо</summary><div class="rg-pop">${pn}</div></details>`:'';
-  return `<section class="rg-card${RGO.lb?'':' nolbl'}"><div class="rg-top">${RG.note||''}${tb.replace('__SET__',set)}</div>${RG.cp&&ed?rgColPanel():''}
-  <div class="rg-body">${RG.vk&&K?`<details class="kpi-d"${RGO.kc?'':' open'}><summary>Гол үзүүлэлт</summary>${K}</details>`:''}${RG.vc?CH:''}${RG.vt?`<div class="rg-ch rg-tch"><h5>${S.sec==='tseg'?'Хүснэгт сегментээр':'Хүснэгт'}<small>${esc(RG.per||'')}</small></h5>${T}</div>${RG.bdh||''}`:''}${RG.zn||''}</div></section>`}
+  return `<section class="rg-card${RGO.lb?'':' nolbl'}">${RG.note?`<div class="rg-top">${RG.note}</div>`:''}
+  <div class="rg-body">${RG.vk&&K?`<details class="kpi-d"${RGO.kc?'':' open'}><summary>Гол үзүүлэлт</summary>${K}</details>`:''}<div class="rg-top rg-top2">${tb.replace('__SET__',set)}</div>${RG.cp&&ed?rgColPanel():''}${RG.vc?CH:''}${RG.vt?`<div class="rg-ch rg-tch"><h5>${S.sec==='tseg'?'Хүснэгт сегментээр':'Хүснэгт'}<small>${esc(RG.per||'')}</small></h5>${T}</div>${RG.bdh||''}`:''}${RG.zn||''}</div></section>`}
 // Excel: хүснэгтийг UTF-8 CSV (Excel шууд нээнэ), мянгатын таслалгүй тоо
 function rgXl(){if(!RG.lastT)return;const d=document.createElement('template');d.innerHTML=RG.lastT;const q=v=>{v=v.replace(/\s+/g,' ').replace(/[▲▼]/g,'').trim();if(/^-?[\d,]+(\.\d+)?%?$/.test(v))v=v.replace(/,/g,'');return /[",;\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
   const L=[...d.content.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>q(c.textContent)).join(','));rgDl(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),'.csv')}
@@ -1734,8 +1746,12 @@ $('pw').focus();
     $t('taxTitle').innerHTML = window.__secTitle ? esc(window.__secTitle) : ttl;
     const chip = b => { const on = all || pick.has(b.name);
       return `<label class="tax-chk${on ? ' on' : ''}"><input type="checkbox" data-pick="${esc(b.name)}"${on ? ' checked' : ''}>${esc(b.name)}<em class="${cl(b.ytd_pct)}">${b.ytd_pct == null ? '' : b.ytd_pct.toFixed(1) + '%'}</em></label>`; };
-    const kpi = (lead, p, a, b, c, diff, cls) => `<div class="tax-kpi ${cls}">
-        <div class="main"><span>${lead}</span><b>${p == null ? '—' : p.toFixed(1) + '%'}</b>${bar(p)}</div>
+    /* 12-22 Bayanaa: динамик дугуй — гадна цагираг = гүйцэтгэл %, дотор (тасархай) = ХБГ %; шүүлтүүр дагаж дахин зурагдана */
+    const dn = (p, ep) => { const C = (r, v, c, w, da, o) => { const L = 2 * Math.PI * r, f = Math.max(0, Math.min(v || 0, 100)) / 100 * L;
+        return `<circle cx="22" cy="22" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="${w}"/>${v == null ? '' : `<circle class="tax-dnv" cx="22" cy="22" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${f.toFixed(2)} ${L.toFixed(2)}" style="--L:${L.toFixed(2)};opacity:${o}" transform="rotate(-90 22 22)"${da ? ' stroke-dashoffset="0"' : ''}/>`}`; };
+      return `<svg class="tax-dn" viewBox="0 0 44 44" aria-hidden="true">${C(18, p, col(p), 6, 0, 1)}${C(11, ep, '#ffffff', 4, 1, .85)}</svg>`; };
+    const kpi = (lead, p, a, b, c, diff, cls, ep) => `<div class="tax-kpi ${cls}">
+        <div class="main"><span>${lead}</span><div class="tax-dnw">${dn(p, ep)}<b>${p == null ? '—' : p.toFixed(1) + '%'}</b></div></div>
         <div><span>${a[0]}</span><b>${big(a[1])}</b></div><div><span>${b[0]}</span><b>${big(b[1])}</b></div><div><span>${c[0]}</span><b>${big(c[1])}</b></div>
         <div><span title="Гүйцэтгэл − Төлөвлөгөө">${diff[0]}</span><b class="${diff[1] < 0 ? 'tax-r' : 'tax-g'}">${diff[1] > 0 ? '+' : ''}${big(diff[1])}</b></div></div>`;
     const who = all ? 'НИЙТ' : esc(t.name);
@@ -1745,8 +1761,8 @@ $('pw').focus();
         <button type="button" data-chart class="${chart ? 'on' : ''}">${chart ? '📋 Хүснэгт' : '📈 График'}</button></div>
       <div class="tax-ptitle" style="display:none">${ttl}${all ? '' : ' — ' + esc(t.name)}<br><small style="font-weight:400">${esc(d.period)}</small></div>
       ${window.__taxBelow ? `<section class="tax-card tax-kcard${CL0 && CL0.has('kpi') ? ' cl' : ''}" data-tk="kpi"><h5>Гол үзүүлэлт</h5>` : ''}
-      ${kpi(`${mon} сарын биелэлт${t.m_exp_pct == null ? '' : `<small title="Хүлээгдэж буй гүйцэтгэл (ХБГ): өмнөх саруудын өссөн гүйцэтгэл × өнгөрсөн оны энэ сарын харьцаа" style="display:block;font-weight:600;margin-top:2px">ХБГ: ~${t.m_exp_pct.toFixed(1)}% (${big(t.m_exp)})</small>`}`, t.m_pct, ['Сарын төлөвлөгөө', t.m_plan], ['Сарын гүйцэтгэл', t.m_act], ['Сарын үлдсэн', Math.max(t.m_plan - t.m_act, 0)], ['Сарын давалт / тасралт', t.m_diff], 'tax-kpim')}
-      ${kpi(`${all ? '' : who + ' — '}Жилийн өссөн${t.y_exp_pct == null ? '' : `<small title="Жилийн хүлээгдэж буй гүйцэтгэл: өссөн гүйцэтгэл + энэ сарын ХБГ (+ өнгөрсөн оны үлдсэн саруудын харьцаа), жилийн төлөвлөгөөнд" style="display:block;font-weight:600;margin-top:2px">ХБГ: ~${t.y_exp_pct.toFixed(1)}% (${big(t.y_exp)})</small>`}`, t.ytd_pct, ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Жилийн үлдэгдэл', t.plan_year - t.ytd_act], ['Давалт (+) / тасралт (−)', t.ytd_diff], '')}
+      ${kpi(`${mon} сарын биелэлт${t.m_exp_pct == null ? '' : `<small title="Хүлээгдэж буй гүйцэтгэл (ХБГ): өмнөх саруудын өссөн гүйцэтгэл × өнгөрсөн оны энэ сарын харьцаа" style="display:block;font-weight:600;margin-top:2px">ХБГ: ~${t.m_exp_pct.toFixed(1)}% (${big(t.m_exp)})</small>`}`, t.m_pct, ['Сарын төлөвлөгөө', t.m_plan], ['Сарын гүйцэтгэл', t.m_act], ['Сарын үлдсэн', Math.max(t.m_plan - t.m_act, 0)], t.m_exp == null ? ['Сарын давалт / тасралт', t.m_diff] : ['ХБГ-ээр давалт / тасралт', t.m_exp - t.m_plan], 'tax-kpim', t.m_exp_pct)}
+      ${kpi(`${all ? '' : who + ' — '}Жилийн өссөн${t.y_exp_pct == null ? '' : `<small title="Жилийн хүлээгдэж буй гүйцэтгэл: өссөн гүйцэтгэл + энэ сарын ХБГ (+ өнгөрсөн оны үлдсэн саруудын харьцаа), жилийн төлөвлөгөөнд" style="display:block;font-weight:600;margin-top:2px">ХБГ: ~${t.y_exp_pct.toFixed(1)}% (${big(t.y_exp)})</small>`}`, t.ytd_pct, ['Өссөн төлөвлөгөө', t.ytd_plan], ['Өссөн гүйцэтгэл', t.ytd_act], ['Жилийн үлдэгдэл', t.plan_year - t.ytd_act], t.y_exp == null ? ['Давалт (+) / тасралт (−)', t.ytd_diff] : ['Жилийн ХБГ-ээр давалт / тасралт', t.y_exp - t.plan_year], '', t.y_exp_pct)}
       ${window.__taxBelow ? '</section>' : ''}<!--kpiend-->
       <div class="tax-note"><b class="tax-when">🕒 ${esc(d.period)}</b><span class="tax-lgd">Давалт (+) = төлөвлөгөөнөөс илүү орсон, тасралт (−) = дутуу орсон. Биелэлт: <span class="tax-g">≥100%</span> · <span class="tax-y">90–100%</span> · <span class="tax-r">&lt;90%</span></span><b class="tax-unit">${esc(window.__taxU ? window.__taxU.n : d.unit)}</b></div>`;
     const charts = () => {
