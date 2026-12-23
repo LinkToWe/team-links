@@ -89,19 +89,24 @@ async function schema(db) {
 // Cloudflare Access JWT-г шалгаж и-мэйл авна (workers.dev-ээр header хуурамчаар илгээхээс хамгаална)
 let certs = null, certsAt = 0;
 const b64d = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+let whyNo = '';  // нэвтрэлт амжилтгүй болсон шалтгаан (оношлоход хариунд нэмнэ; нууц мэдээлэлгүй)
 async function accessEmail(req, env) {
-  const tok = req.headers.get('Cf-Access-Jwt-Assertion'); if (!tok) return null;
-  const [h, p, s] = tok.split('.'); if (!s) return null;
+  whyNo = '';
+  const tok = req.headers.get('Cf-Access-Jwt-Assertion'); if (!tok) { whyNo = 'Access токен алга (linktome.org хаягаар нээнэ үү, workers.dev биш)'; return null }
+  const [h, p, s] = tok.split('.'); if (!s) { whyNo = 'токен буруу'; return null }
   try {
     const hd = JSON.parse(new TextDecoder().decode(b64d(h))), pl = JSON.parse(new TextDecoder().decode(b64d(p)));
     const team = `https://${env.ACCESS_TEAM || 'linktome'}.cloudflareaccess.com`;
-    if (pl.iss !== team || !(pl.exp > Date.now() / 1e3)) return null;
+    if (pl.iss !== team) { whyNo = 'Access баг таарахгүй: ' + String(pl.iss || '').slice(0, 80); return null }
+    if (!(pl.exp > Date.now() / 1e3)) { whyNo = 'Access хугацаа дууссан — дахин нэвтэрнэ үү'; return null }
     if (!certs || Date.now() - certsAt > 3600e3) { certs = (await (await fetch(team + '/cdn-cgi/access/certs')).json()).keys; certsAt = Date.now() }
-    const jwk = certs.find(k => k.kid === hd.kid); if (!jwk) return null;
+    const jwk = certs.find(k => k.kid === hd.kid); if (!jwk) { certs = null; whyNo = 'Access түлхүүр олдсонгүй — хуудсыг дахин ачаална уу'; return null }
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64d(s), new TextEncoder().encode(h + '.' + p));
-    return ok && pl.email ? String(pl.email).toLowerCase() : null;
-  } catch { return null }
+    if (!ok) { whyNo = 'гарын үсэг таарахгүй'; return null }
+    if (!pl.email) { whyNo = 'токенд и-мэйл алга (service token?)'; return null }
+    return String(pl.email).toLowerCase();
+  } catch (e) { whyNo = 'шалгах үед алдаа: ' + String(e && e.message || e).slice(0, 80); return null }
 }
 
 // Нэг мөрийн ангилал: төлөлтийг тэмдгийн огнооноос хойш (амласан огноо + 5 хоног хүртэл) → ярьж оруулсан, бусад → өөрөө
@@ -162,7 +167,7 @@ async function hbgApi(req, env, p) {
   }
   // Локал туршилт (wrangler dev): .dev.vars-д HBG_DEV_EMAIL; зөвхөн localhost дээр
   const dev = env.HBG_DEV_EMAIL && ['localhost', '127.0.0.1'].includes(new URL(req.url).hostname) ? env.HBG_DEV_EMAIL : null;
-  const email = dev || await accessEmail(req, env); if (!email) return J({ e: 'нэвтрээгүй' }, 403);
+  const email = dev || await accessEmail(req, env); if (!email) return J({ e: 'нэвтрээгүй', why: whyNo }, 403);
   const me = await db.prepare('SELECT * FROM users WHERE email=?').bind(email).first();
   if (!me) return J({ e: 'эрх алга', email }, 403);
   const u = new URL(req.url), ym = u.searchParams.get('ym') || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 7);  // Улаанбаатарын сар
