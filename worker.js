@@ -219,6 +219,7 @@ async function hbgApi(req, env, p) {
     for (const [i, l] of L.entries()) {
       const amt = +l.amt || 0, pd = l.pdate || b.pdate, k = typeof l.k === 'string' ? l.k : '';
       if (amt < 0 || amt > 1e9 || (amt > 0 && !/^\d{4}-\d{2}-\d{2}$/.test(pd || ''))) return J({ e: 'Дүн, биелэх огноог зөв оруулна уу' }, 400);
+      if (amt > 0 && !old && pd < new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)) return J({ e: 'Биелэх огноо өнгөрсөн байна' }, 400);
       const lym = pd && pd.slice(0, 7) > cur ? pd.slice(0, 7) : cur;  // дараа сарын огноо → тэр сарын ХБГ-д
       if (k) {
         const o = await db.prepare('SELECT * FROM manual WHERE k=?').bind(k).first();
