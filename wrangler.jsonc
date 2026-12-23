@@ -10,6 +10,8 @@
   },
   // Push захиалгууд. ID-гүй бол wrangler (4.45+) deploy хийхдээ KV-г автоматаар үүсгэнэ.
   "kv_namespaces": [{ "binding": "PUSH" }],
+  // Байцаагчийн ХБГ өгөгдлийн сан. ID-гүй бол wrangler deploy хийхдээ автоматаар үүсгэнэ.
+  "d1_databases": [{ "binding": "HBG", "database_name": "hbg" }],
   // Ажлын өдөр 09:30 Улаанбаатар (= 01:30 UTC)
   "triggers": { "crons": ["30 1 * * 1-5"] }
 }
