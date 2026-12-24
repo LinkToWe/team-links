@@ -75,7 +75,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS rdpay(rd TEXT, code TEXT, a REAL, PRIMARY KEY(rd, code))`,
   `CREATE TABLE IF NOT EXISTS manual_log(ym TEXT, k TEXT, rd TEXT, sh TEXT, tosov TEXT, amt REAL, pdate TEXT, hel TEXT, note TEXT, sent_at TEXT, act TEXT, at TEXT, by TEXT)`];
 // 12-23 Шифрээр оруулах: manual-д нэмэлт баганууд (хуучин D1-д ALTER, аль хэдийн байвал алгасна)
-const ALTER = ['hel TEXT', 'sent_at TEXT', 'dr INTEGER', 'sh TEXT'];
+const ALTER = ['hel TEXT', 'sent_at TEXT', 'dr INTEGER', 'sh TEXT', 'ph TEXT', 'cn TEXT', 'ln TEXT'];  // ln = мөрийн богино тэмдэглэл  // 12-24: ph = ярьсан утас, cn = нэр/албан тушаал
 const HEL = new Set(['Утас', 'Уулзалт', 'Албан бичиг', 'Цахим']);
 let schemaOk = false;
 async function schema(db) {
@@ -215,23 +215,23 @@ async function hbgApi(req, env, p) {
     const old = !!(b && b.pdate);  // хуучин цонх (нэг огноо бүх мөрөнд)
     const L = Array.isArray(b && b.lines) ? b.lines.slice(0, 40) : [];
     const cur = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 7);
-    const now = new Date().toISOString(), nm = String(b.nm || bz.nm || '').slice(0, 120), hel = HEL.has(b.hel) ? b.hel : '', note = String(b.note || '').slice(0, 200), st = [];
+    const now = new Date().toISOString(), nm = String(b.nm || bz.nm || '').slice(0, 120), hel = HEL.has(b.hel) ? b.hel : '', note = String(b.note || '').slice(0, 200), ph = String(b.ph || '').replace(/[^\d+ \-,]/g, '').slice(0, 40), cn = String(b.cn || '').slice(0, 80), lnote = [note, ph && '📞' + ph, cn && '👤' + cn].filter(Boolean).join(' | '), st = [];
     for (const [i, l] of L.entries()) {
-      const amt = +l.amt || 0, pd = l.pdate || b.pdate, k = typeof l.k === 'string' ? l.k : '';
+      const amt = Math.round((+l.amt || 0) * 10) / 10, pd = l.pdate || b.pdate, k = typeof l.k === 'string' ? l.k : '', ln = String(l.ln || '').slice(0, 120);  // мянган ₮, 1 орон
       if (amt < 0 || amt > 1e9 || (amt > 0 && !/^\d{4}-\d{2}-\d{2}$/.test(pd || ''))) return J({ e: 'Дүн, биелэх огноог зөв оруулна уу' }, 400);
       if (amt > 0 && !old && pd < new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)) return J({ e: 'Биелэх огноо өнгөрсөн байна' }, 400);
       const lym = pd && pd.slice(0, 7) > cur ? pd.slice(0, 7) : cur;  // дараа сарын огноо → тэр сарын ХБГ-д
       if (k) {
         const o = await db.prepare('SELECT * FROM manual WHERE k=?').bind(k).first();
         if (!o || o.rd !== rd || o.b !== me.name) return J({ e: 'Энэ мөрийг засах эрхгүй' }, 403);
-        st.push(db.prepare('INSERT INTO manual_log VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(o.ym, k, o.rd, o.sh || o.torol, o.tosov, o.amt, o.pdate, o.hel, o.note, o.sent_at || o.at, amt > 0 ? 'edit' : 'del', now, email));
-        st.push(amt > 0 ? db.prepare('UPDATE manual SET ym=?, amt=?, pdate=?, hel=?, note=?, sent_at=?, dr=0 WHERE k=?').bind(lym, amt, pd, hel || o.hel, note || o.note, now, k)
+        st.push(db.prepare('INSERT INTO manual_log VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(o.ym, k, o.rd, o.sh || o.torol, o.tosov, o.amt, o.pdate, o.hel, [o.note, o.ph && '📞' + o.ph, o.cn && '👤' + o.cn, o.ln && '💬' + o.ln].filter(Boolean).join(' | '), o.sent_at || o.at, amt > 0 ? 'edit' : 'del', now, email));
+        st.push(amt > 0 ? db.prepare('UPDATE manual SET ym=?, amt=?, pdate=?, hel=?, note=?, sent_at=?, dr=0, ph=?, cn=?, ln=? WHERE k=?').bind(lym, amt, pd, hel || o.hel, note || o.note, now, ph || o.ph || '', cn || o.cn || '', ln, k)
           : db.prepare('DELETE FROM manual WHERE k=?').bind(k));
       } else if (amt > 0) {
         const sh = String(l.sh || l.torol || '').slice(0, 120), code = String(l.code || '').slice(0, 200), nk = `M|${rd}|${code.split(',')[0]}|${Date.now()}${i}`;
-        st.push(db.prepare('INSERT INTO manual(ym,k,rd,nm,code,torol,tosov,amt,pdate,b,tasag,by,at,pays,note,hel,sent_at,dr,sh) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-          .bind(old ? cur : lym, nk, rd, nm, code, String(l.torol || sh).slice(0, 120), String(l.tosov || '').slice(0, 40), amt, pd, me.name, me.tasag || bz.tasag || '', email, now, '[]', note, hel, now, 0, sh));
-        st.push(db.prepare('INSERT INTO manual_log VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(lym, nk, rd, sh, String(l.tosov || ''), amt, pd, hel, note, now, 'send', now, email));
+        st.push(db.prepare('INSERT INTO manual(ym,k,rd,nm,code,torol,tosov,amt,pdate,b,tasag,by,at,pays,note,hel,sent_at,dr,sh,ph,cn,ln) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+          .bind(old ? cur : lym, nk, rd, nm, code, String(l.torol || sh).slice(0, 120), String(l.tosov || '').slice(0, 40), amt, pd, me.name, me.tasag || bz.tasag || '', email, now, '[]', note, hel, now, 0, sh, ph, cn, ln));
+        st.push(db.prepare('INSERT INTO manual_log VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(lym, nk, rd, sh, String(l.tosov || ''), amt, pd, hel, [lnote, ln && '💬' + ln].filter(Boolean).join(' | '), now, 'send', now, email));
       }
     }
     if (!st.length) return J({ e: 'Дор хаяж 1 мөрөнд дүн оруулна уу' }, 400);
