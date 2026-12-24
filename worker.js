@@ -279,9 +279,40 @@ async function daily(db, ym, d) {
   for (let i = 0; i < st.length; i += 200) await db.batch(st.slice(i, i + 200));
 }
 
+// Зочин нэвтрэлт (12-24): linktome.org/u/ → нэвтрэх код (OTP-гүй). CF Access дээр /u/* Bypass.
+// Cloudflare secret (git-д байхгүй): GUEST = "код:2027-01-15,код2:2027-02-01", GUEST_PW = tax.enc.json-ийн нууц үг.
+// Хугацаа = Улаанбаатарын цагаар тухайн өдрийг дуустал. Код богино (3 орон) тул: IP тутамд 5 буруу оролдлого → 15 мин түгжинэ (KV PUSH, gl:<ip>).
+const G_OK = /^(tax\.enc\.json|tax\.status\.json|logo\.png)$/, G_HD = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' };
+async function guest(req, env, u) {
+  if (u.pathname === '/u') return Response.redirect(u.origin + '/u/', 302);
+  const f = u.pathname.slice(3);
+  if (f === 'until') { // нэвтрэх карт дээр "түр линк · … хүртэл"; хүчинтэй код байхгүй бол холбоосыг нууна
+    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    const ds = String(env.GUEST || '').split(',').map(x => (x.trim().split(':')[1] || '')).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today).sort();
+    return ds.length ? J({ until: ds[ds.length - 1] }) : J({ off: 1 });
+  }
+  if (f === 'login') {
+    if (req.method !== 'POST') return J({ e: 'POST' }, 405);
+    const ip = req.headers.get('cf-connecting-ip') || '?', lk = 'gl:' + ip, bad = +(await env.PUSH.get(lk)) || 0;
+    if (bad >= 5) return J({ e: '🔒 Олон удаа буруу оруулсан. 15 минутын дараа дахин оролдоно уу' }, 429);
+    const c = String(((await req.json().catch(() => ({}))) || {}).c || '').trim();
+    const ent = c && String(env.GUEST || '').split(',').map(x => x.trim().split(':')).find(x => x[0] === c);
+    if (!ent || !env.GUEST_PW) { await env.PUSH.put(lk, String(bad + 1), { expirationTtl: 900 }); await new Promise(r => setTimeout(r, 1000)); return J({ e: `Код буруу байна (${4 - bad} оролдлого үлдсэн)` }, 403) }
+    const until = ent[1] || '', today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || today > until) return J({ e: '⏳ Кодын хугацаа дууссан' }, 410);
+    return J({ pw: env.GUEST_PW, until });
+  }
+  let r;
+  if (f === '' || f === 'index.html') r = await env.ASSETS.fetch(new Request(new URL('/', u), req));
+  else if (G_OK.test(f)) r = await env.ASSETS.fetch(new Request(new URL('/' + f, u), req));
+  else return new Response('', { status: 404 });
+  const res = new Response(r.body, r); for (const k in G_HD) res.headers.set(k, G_HD[k]); return res;
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
+    if (u.pathname.startsWith('/u/')) return guest(req, env, u).catch(e => J({ e: String(e && e.message || e) }, 500));
     if (u.pathname.startsWith('/api/push/')) return api(req, env, u.pathname.slice(10));
     if (u.pathname.startsWith('/api/hbg/')) return hbgApi(req, env, u.pathname.slice(9)).catch(e => J({ e: String(e && e.message || e) }, 500));
     return env.ASSETS.fetch(req);

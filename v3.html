@@ -55,6 +55,12 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .lk span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 .lock{position:fixed;inset:0;z-index:5;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
 .lock>div{width:min(420px,100%);padding:40px 32px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+/* 12-24 өвлийн загвар C (Bayanaa): цастай нарс, картын дээд ирмэгт цас — зөвхөн нэвтрэх хэсэг */
+.lock{background:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 80px,#fff,transparent),radial-gradient(3px 3px at 90px 150px,#ffffffcc,transparent),radial-gradient(2px 2px at 200px 190px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 220px,#fff,transparent),linear-gradient(180deg,#2a62b8,#5d9be0 60%,#a9d3f2);background-size:240px 240px,240px 240px,240px 240px,240px 240px,240px 240px,cover}
+.lock::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 2 8 20h6L5 34h7L2 48h36L28 34h7l-9-14h6z' fill='%231f6b4a'/%3E%3Cpath d='M20 2 14 11h12zM12 20h16l-3-4H15zM9 34h22l-3-4H12z' fill='%23fff' opacity='.85'/%3E%3Crect x='17' y='48' width='6' height='10' fill='%236b4a2b'/%3E%3C/svg%3E") 8% 40px/46px 69px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 2 8 20h6L5 34h7L2 48h36L28 34h7l-9-14h6z' fill='%231f6b4a'/%3E%3Cpath d='M20 2 14 11h12zM12 20h16l-3-4H15zM9 34h22l-3-4H12z' fill='%23fff' opacity='.85'/%3E%3Crect x='17' y='48' width='6' height='10' fill='%236b4a2b'/%3E%3C/svg%3E") 22% 52px/36px 54px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 2 8 20h6L5 34h7L2 48h36L28 34h7l-9-14h6z' fill='%231f6b4a'/%3E%3Cpath d='M20 2 14 11h12zM12 20h16l-3-4H15zM9 34h22l-3-4H12z' fill='%23fff' opacity='.85'/%3E%3Crect x='17' y='48' width='6' height='10' fill='%236b4a2b'/%3E%3C/svg%3E") 78% 46px/42px 63px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 2 8 20h6L5 34h7L2 48h36L28 34h7l-9-14h6z' fill='%231f6b4a'/%3E%3Cpath d='M20 2 14 11h12zM12 20h16l-3-4H15zM9 34h22l-3-4H12z' fill='%23fff' opacity='.85'/%3E%3Crect x='17' y='48' width='6' height='10' fill='%236b4a2b'/%3E%3C/svg%3E") 92% 34px/52px 78px no-repeat,radial-gradient(120% 90px at 30% 100%,#fff 70%,transparent 71%),radial-gradient(120% 110px at 80% 100%,#f2f8ff 70%,transparent 71%)}
+.lock>div{position:relative;z-index:1}.lock>div::before{content:'';position:absolute;left:-2px;right:-2px;top:-10px;height:18px;border-radius:14px 14px 50% 50%;background:#fff;opacity:.95}
+.lock input::placeholder{color:rgba(255,255,255,.85)}
+@media print{.lock::after,.lock>div::before{display:none}}
 .lock h3{margin:0 0 18px;font-size:22px;line-height:1.25;text-transform:uppercase}.lock p{margin:0 0 16px;opacity:.85;font-size:13px}
 .lock form{display:flex;flex-direction:column;gap:10px}
 .lock input{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}.lock input::placeholder{color:rgba(255,255,255,.7)}
@@ -62,6 +68,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .lock button:disabled{opacity:.7;cursor:wait}
 .pbar{height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#fff;transition:width .15s}
 #err{min-height:18px;font-size:13px}
+.lock .glink{display:block;margin-top:14px;color:#fff;opacity:.9;font-size:14px;text-decoration:underline;text-underline-offset:3px}.lock .glink:hover{opacity:1}.lock .gsub{display:block;margin-top:3px;font-size:12px;opacity:.8}
 .sec{margin-top:18px}.sec h3{font-size:15px;margin:0 0 8px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
 .hb .r{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:7px 0;font-size:13px;cursor:pointer}.hb .r b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -992,7 +999,7 @@ body.v3rz #kpi .v3rzb{background:#1557a0!important;color:#fff!important}
 </style>
 </head><body>
 <div class="lock" id="lock"><div><h3>Нэвтрэх</h3>
-<form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form></div></div>
+<form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required><button id="go">Нэвтрэх</button><div class="pbar"><i id="pb"></i></div><div id="err"></div></form><a id="gLink" class="glink" href="/u/">👁 Орлогын мэдээ линк</a><span id="gSub" class="gsub">түр линк</span></div></div>
 <div class="bsnow" id="bsnow" aria-hidden="true"></div><div id="app" hidden>
 <header><canvas id="hdrSnow" aria-hidden="true"></canvas><div class="hlogo"><img src="logo.png" alt="" onerror="this.remove()"></div><div class="ttl"><h1>Мэдээлэл</h1></div>
 <nav class="tabs" role="tablist" hidden><button id="tK" hidden></button></nav>
@@ -1011,6 +1018,8 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const nf=(v,d=1)=>v==null||!isFinite(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const k5=s=>String(s).replace(/\s+/g,'').toLowerCase().slice(0,5);
 let PW='',D=null,LINKS=null,CATS=[];
+/* Зочин горим (12-24): linktome.org/u/ — нэвтрэх кодоор (OTP-гүй), зөвхөн орлогын 2 цэс; код, хугацааг worker.js шалгана */
+const GUEST=window.GUEST=/^\/u\//.test(location.pathname)||/[?&]zochin=1\b/.test(location.search);
 const S={sec:'tm',office:'shd',pick:new Set(),iv:'m',cum:1,unit:1e6,sel:0,m1:1,m2:12,tab:'k'};
 const prog=p=>{$('pb').style.width=Math.round(p)+'%'};
 
@@ -1133,6 +1142,7 @@ const SEC=[['tm','Товч мэдээ','🏠'],['bur','Бүртгэл, хайл�
   ['ham','Хамрагдалт','👥',[['ham1','Хамрагдалтын явц'],['ham2','Татварын төрлөөр'],['ham3','Хороогоор']]],
   ['or','Өр барагдуулалт','💰',[['or1','Өрийн явц, барагдуулалт'],['or2','Өрийн насжилт'],['or3','Татварын төрлөөр'],['or4','Байцаагчаар']]],
   ['bus','Бусад','📁',[['bus1','Цахим төлөлт'],['bus2','Буцаан олголт'],['bus3','Хугацаандаа төлөлт']]]];
+if(GUEST){SEC.length=0;SEC.push(['og','Орлогын гүйцэтгэл','📊',[['tol','Орлогын мэдээ'],['tseg','Төлөлт сегментээр']]])}
 /* ---- Цэсний тохиргоо (👤 → Цэс засвар): Gist menu.json — нуух/устгах, дараалал, нэр. Хоосон/байхгүй бол анхны SEC ---- */
 const SEC_DEF=JSON.parse(JSON.stringify(SEC)),MENU_RAW=`https://gist.githubusercontent.com/${'LinkToWe'}/464f56676ff99fd3366c78f2f720ef15/raw/menu.json`,MENU_LS='v2menu';
 /* бүрэн жагсаалт (нуусан, устгасныг оруулаад); тохиргоонд байхгүй шинэ цэс анхны байрлалдаа төгсгөлд нэмэгдэнэ */
@@ -1146,8 +1156,8 @@ function applyMenu(cfg,redraw){const F=menuFull(cfg),out=[];MCU.clear();for(cons
  for(const e of F){if(e.h||e.d)continue;if(e.ch){const v=e.ch.filter(x=>!x.h&&!x.d);v.forEach(reg);const c=v.map(x=>[x.id,x.n]);if(c.length){reg(e);out.push([e.id,e.n,e.ic,c])}}else{reg(e);out.push([e.id,e.n,e.ic])}}
  if(!out.length)return;SEC.length=0;SEC.push(...out);const ids=new Set();SEC.forEach(x=>{ids.add(x[0]);(x[3]||[]).forEach(y=>ids.add(y[0]))});
  if(!ids.has(S.sec)||MURL[S.sec]||SEC.some(x=>x[0]===S.sec&&x[3])){const f=[];SEC.forEach(x=>x[3]?x[3].forEach(y=>f.push(y[0])):f.push(x[0]));S.sec=f.find(i=>!MURL[i])||f[0]}if(redraw)try{draw()}catch{}}
-window.__menuCfg=null;try{window.__menuCfg=JSON.parse(localStorage.getItem(MENU_LS)||'null');applyMenu(window.__menuCfg,false)}catch{}
-fetch(MENU_RAW+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{const k=JSON.stringify(c||null);if(k===JSON.stringify(window.__menuCfg))return;window.__menuCfg=c;try{c?localStorage.setItem(MENU_LS,k):localStorage.removeItem(MENU_LS)}catch{}applyMenu(c,true)}).catch(()=>{});
+window.__menuCfg=null;if(GUEST)applyMenu(null,false);else try{window.__menuCfg=JSON.parse(localStorage.getItem(MENU_LS)||'null');applyMenu(window.__menuCfg,false)}catch{}
+if(!GUEST)fetch(MENU_RAW+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{const k=JSON.stringify(c||null);if(k===JSON.stringify(window.__menuCfg))return;window.__menuCfg=c;try{c?localStorage.setItem(MENU_LS,k):localStorage.removeItem(MENU_LS)}catch{}applyMenu(c,true)}).catch(()=>{});
 const RGS=new Set(['tseg','brn','brs','brh','tai1','tai2','tai3','tai4','ham1','ham2','ham3','or1','or2','or3','or4','bus1','bus2','bus3']);
 const PH={hbgt:'ХБГ татварын төрлөөр',brn:'Татвар төлөгчийн бүртгэл',tai1:'Тайлан ирүүлэлт',ham1:'Татварт хамрагдалт',or1:'Өрийн үлдэгдэл, барагдуулалт',bus1:'Цахим төлөлт, буцаан олголт'};
 const secName=id=>{for(const [i,n,,ch] of SEC){if(i===id)return [n];for(const [j,m] of ch||[])if(j===id)return [n,m]}return []};
@@ -2415,9 +2425,16 @@ $('q').addEventListener('input',links);
 async function refresh(){try{const n=await decrypt(PW);if(!D||n.generated_at!==D.generated_at||n.period!==D.period){const y=scrollY;D=n;draw();scrollTo(0,y)}}catch(e){}status()}
 $('out').addEventListener('click',()=>{PW='';D=null;LINKS=null;$('ll').innerHTML='';$('app').hidden=true;$('lock').hidden=false;$('pw').value='';prog(0);if(WHO){location.href='/cdn-cgi/access/logout';return}$('pw').focus()});
 $('lf').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('err').textContent='';prog(5);
-  try{const pw=$('pw').value;D=await decrypt(pw);PW=pw;/* seg.json (v2_harah) байвал сайтын хуучин D.seg-ийг дарна: шинэ талбар (tp төлөгчийн тоо) урьдчилан харахад гарна */fetch('seg.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(g&&g.m){D.seg=g;D.seg.pv=1;if(S.sec==='tseg')rg()}}).catch(()=>{});/* seg.json = зөвхөн v2_harah урьдчилан харахад */if(!(D.medee&&D.medee.days))fetch('medee.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(g&&g.days){D.medee=g;D.medee.pv=1;if(S.sec==='tm')phg()}}).catch(()=>{});$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab('k');draw();status();loadLinks();setTimeout(baiLoad,2000)}
+  try{const pw=GUEST?await gCode($('pw').value):$('pw').value;D=await decrypt(pw);PW=pw;/* seg.json (v2_harah) байвал сайтын хуучин D.seg-ийг дарна: шинэ талбар (tp төлөгчийн тоо) урьдчилан харахад гарна */fetch('seg.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(g&&g.m){D.seg=g;D.seg.pv=1;if(S.sec==='tseg')rg()}}).catch(()=>{});/* seg.json = зөвхөн v2_harah урьдчилан харахад */if(!(D.medee&&D.medee.days))fetch('medee.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(g&&g.days){D.medee=g;D.medee.pv=1;if(S.sec==='tm')phg()}}).catch(()=>{});$('pw').value='';$('lock').hidden=true;$('app').hidden=false;tab('k');draw();status();if(!GUEST){loadLinks();setTimeout(baiLoad,2000)}}
   catch(er){$('err').textContent=er.message;prog(0);$('pw').select()}finally{$('go').disabled=false}});
-setInterval(()=>{if(PW&&!document.hidden)refresh()},5*60*1000);document.addEventListener('visibilitychange',()=>{if(PW&&!document.hidden)refresh()});
+setInterval(()=>{if(PW&&!document.hidden)refresh()},5*60*1000);
+/* Зочин: код → worker (/u/login) шалгаад өгөгдлийн түлхүүр буцаана; кодыг төхөөрөмж дээр санана */
+async function gCode(c){c=String(c||'').trim();if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/^\/u\//.test(location.pathname))return c;/* v2_harah ?zochin=1: кодын оронд сайтын нууц үгээ бичнэ */const r=await fetch('login',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({c})});const j=await r.json().catch(()=>({}));
+  if(!r.ok){localStorage.removeItem('v2gc');throw new Error(j.e||('Алдаа ('+r.status+')'))}localStorage.setItem('v2gc',c);$('guestBar').textContent='👁 Зөвхөн харах горим · Орлогын цэс · Хүчинтэй: '+String(j.until).replace(/-/g,'.')+' хүртэл';return j.pw}
+if(!GUEST)fetch('/u/until',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.until)$('gSub').textContent='түр линк · '+j.until.replace(/-/g,'.')+' хүртэл';else if(j&&j.off){$('gLink').hidden=$('gSub').hidden=true}}).catch(()=>{});
+if(!GUEST&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))$('gLink').href=location.pathname+'?zochin=1';
+if(GUEST){document.body.classList.add('guest');const g=document.createElement('div');g.id='guestBar';g.textContent='👁 Зөвхөн харах горим · Орлогын цэс';$('wrap').before(g);
+  {const t=document.querySelector('#lock h3');if(t)t.textContent='Орлогын мэдээ линк'}document.title='Орлогын мэдээ';$('gLink').textContent='← Ажилтны нэвтрэх';$('gSub').hidden=true;$('gLink').href=location.pathname.startsWith('/u/')?'/':location.pathname;{const i=$('pw');i.placeholder='Нэвтрэх код';i.type='password';i.autocomplete='one-time-code';i.name='gcode';i.value='';if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){i.inputMode='numeric';i.maxLength=8}/* хөтөч сайтын нууц үгийг автоматаар бөглөхөөс сэргийлнэ */setTimeout(()=>{if(i.value&&i.value!==localStorage.getItem('v2gc'))i.value=''},400)}const c=localStorage.getItem('v2gc');if(c){$('pw').value=c;$('lf').requestSubmit()}}document.addEventListener('visibilitychange',()=>{if(PW&&!document.hidden)refresh()});
 
 let bOpen=false;
 function stick(){const h=document.querySelector('#app>header'),hh=h?h.offsetHeight:0,sd=$('side'),g=$('sgap');document.documentElement.style.setProperty('--hh',hh+'px');if(sd)sd.style.top=(hh+12-(g?g.offsetHeight:0))+'px';[...document.querySelectorAll('#taxHost .tax-tbl thead, #hbgHost .tax-tbl thead, #sarHost .tax-tbl thead')].forEach(th0=>{let y=hh;th0.querySelectorAll('tr').forEach(r=>{r.querySelectorAll('th').forEach(th=>th.style.top=y+'px');y+=r.offsetHeight})})}
@@ -2707,6 +2724,8 @@ header h1{font-size:30px!important;letter-spacing:1px!important;text-shadow:0 2p
 @keyframes bfall{to{transform:translate3d(var(--dx,20px),106vh,0)}}
 @media (prefers-reduced-motion:reduce){.bsnow,#hdrSnow{display:none}}
 .side,.side *,.side .mi,#menu,#menu *,header,header *{font-family:Arial,Helvetica,sans-serif!important}
+body.guest #zarlal,body.guest #tL,body.guest #out,body.guest #who,body.guest .um{display:none!important}
+#guestBar{margin:6px 24px;background:#fff8e1;border-left:4px solid #f0b400;border-radius:6px;padding:7px 14px;font:14px Arial;color:#5a4a00}@media print{#guestBar{display:none}}
 #zarlal{grid-column:2;grid-row:1;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:7px 14px;overflow:hidden;min-width:0}
 #wrap>aside{grid-column:1;grid-row:1/span 2}#wrap{grid-template-rows:auto 1fr}#wrap>main{grid-column:2;grid-row:2}
 #zarlal .zl-ic{flex:none;font-weight:800;color:#ffe08a;font-size:14.5px}
@@ -2935,7 +2954,7 @@ window.__lkEditor=lkEditor;
 window.__gSave=async(fn,content,pw)=>{const t=await getTok({value:pw||window.__gSavePw||''});window.__gSavePw='';const r=await fetch(GA,{method:'PATCH',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({files:{[fn]:{content}}})});
   if(r.status===401||r.status===403){sessionStorage.removeItem(TK);throw new Error('Эрх хүрэхгүй ('+r.status+'), дахин оролдоно уу')}if(!r.ok)throw new Error('Хадгалахад алдаа ('+r.status+')');return true};
 /* 👤 хэрэглэгчийн цэс: бүгдэд харагдана; засах нь зөвхөн EDITOR_HASH (+ админ нууц үг) */
-(async()=>{const meta=document.querySelector('header .meta');if(!meta)return;const loc=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);let email='',name='';
+(async()=>{const meta=document.querySelector('header .meta');if(!meta||GUEST)return;const loc=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);let email='',name='';
 try{const r=await fetch('/cdn-cgi/access/get-identity',{cache:'no-store',credentials:'include'});if(r.ok){const j=await r.json();email=String(j.email||j.user_email||(j.idp&&j.idp.email)||'').trim().toLowerCase();name=String(j.name||'').trim()}}catch{}
 /* нөөц: CF_Authorization cookie (JWT) уншигдах боломжтой бол түүний email */
 if(!email)try{const c=document.cookie.split(/;\s*/).find(x=>x.startsWith('CF_Authorization='));if(c){const b=c.split('=')[1].split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const j=JSON.parse(decodeURIComponent(escape(atob(b+'='.repeat((4-b.length%4)%4)))));email=String(j.email||'').toLowerCase()}}catch{}
